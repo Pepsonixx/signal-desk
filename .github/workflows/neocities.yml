@@ -1,0 +1,31 @@
+name: Update stock data on Neocities
+
+on:
+  schedule:
+    # every 30 min, Mon-Fri, 13:00-21:59 UTC (covers US market hours)
+    - cron: "*/30 13-21 * * 1-5"
+    # once on Saturday to capture Friday's close
+    - cron: "0 10 * * 6"
+  workflow_dispatch:      # "Run workflow" button for a manual update
+  push:
+    branches: [main]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch TradingView data
+        run: python build_data.py
+      - name: Upload to Neocities
+        env:
+          KEY: ${{ secrets.NEOCITIES_API_KEY }}
+          DIR: ${{ vars.NEOCITIES_DIR || 'stocks' }}
+        run: |
+          curl -sSf -H "Authorization: Bearer $KEY" \
+            -F "$DIR/index.html=@static/index.html" \
+            -F "$DIR/data.json=@static/data.json" \
+            https://neocities.org/api/upload

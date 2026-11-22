@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Desk – Stock Picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk for money — finding first, figures with their odds, then the evidence.
+   IDEA: an audit sheet for a portfolio: one yellow slab marks the number you care about.
+   PICTURE: the outcome curve of the portfolio — gain vs. loss area — beside the headline figure.
+   COLOUR and TYPE: white / ink #101418, a single warm-yellow slab, green up, red down; Manrope throughout.
+   LAYOUT: controls strip, finding + curve, picks list, segment grid, full screener, method. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#5b6672,#9aa5b1);
+--line:light-dark(#e3e6ea,#262d35);--card:light-dark(#f5f6f8,#161c23);--yel:#ffd84a;--yelink:#101418;
+--up:light-dark(#0b7a53,#3fcf8e);--down:light-dark(#c2372c,#ff6b5e);--upbg:light-dark(#e3f4ec,#123227);--downbg:light-dark(#fbe7e5,#3a1c1a);
+--acc:light-dark(#1f4fd1,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(22px,3.4vw,52px) max(4.5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.small{font-size:13px;color:var(--muted)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px max(4.5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
+.brand i{width:26px;height:26px;border-radius:6px;background:var(--yel);display:grid;place-items:center;font-style:normal;color:var(--yelink);font-size:15px}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block;margin-right:6px}
+.dot.live{background:var(--up)}.dot.err{background:var(--down)}.dot.demo{background:var(--yel)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* controls */
+.controls{background:var(--card);border-bottom:1px solid var(--line);padding-block:18px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.6fr);gap:16px 22px;align-items:end}
+.ctl label,.lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:3px;gap:3px}
+.seg button{flex:1;min-height:40px;border:0;background:none;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button.def::after{content:"★";font-size:10px;vertical-align:super;margin-left:2px;opacity:.7}
+input[type=number],select,input[type=search]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.chip{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.link{border:0;background:none;text-decoration:underline;color:var(--muted);padding:0 6px}
+.risknote{font-size:13px;color:var(--muted);margin-top:6px;min-height:20px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,3vw,44px);align-items:center}
+.kicker{font-weight:700;color:var(--muted);margin-bottom:10px}
+.slab{display:inline-block;background:var(--yel);color:var(--yelink);padding:6px 16px 8px;border-radius:6px;margin:18px 0 6px}
+.slab b{display:block;font-size:clamp(40px,6.4vw,72px);line-height:1;letter-spacing:-.03em;font-weight:800;white-space:nowrap}
+.slab span{font-weight:700;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
+.stat{background:var(--bg);padding:12px 14px}
+.stat .v{font-size:24px;font-weight:800;white-space:nowrap}
+.stat .k{font-size:13px;color:var(--muted)}
+.up{color:var(--up)}.down{color:var(--down)}
+.fig{position:relative;min-height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* picks */
+.picks{display:grid;gap:12px}
+.pick{display:grid;grid-template-columns:34px minmax(0,2.4fr) minmax(0,1.1fr) minmax(0,1fr) auto;gap:14px 18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.rank{font-weight:800;font-size:20px;color:var(--muted);text-align:center}
+.who{display:flex;gap:12px;align-items:flex-start}
+.logo{width:40px;height:40px;border-radius:50%;flex:none;background:var(--card);display:grid;place-items:center;font-weight:800;overflow:hidden;border:1px solid var(--line)}
+.logo img{width:100%;height:100%}
+.tick{font-weight:800;font-size:17px;text-decoration:none}
+.tick:hover,.cname:hover{text-decoration:underline}
+.cname{font-weight:600;text-decoration:none;color:var(--muted)}
+.about{font-size:14px;margin:3px 0 6px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.tag{padding:2px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.tag.s{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.why{font-size:13px;color:var(--muted);margin-top:6px}
+.alloc .amt{font-weight:800;font-size:18px;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--card);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px}
+.nums b{display:block;font-size:16px;white-space:nowrap}
+.badge{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-sb{background:var(--up);color:var(--bg)}.b-b{background:var(--upbg);color:var(--up)}.b-n{background:var(--card);color:var(--muted);border:1px solid var(--line)}.b-s{background:var(--downbg);color:var(--down)}.b-ss{background:var(--down);color:var(--bg)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted)}
+/* segments */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.scard{display:flex;flex-direction:column;justify-content:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);cursor:pointer;text-align:left}
+.scard:hover{border-color:var(--ink)}
+.scard h3{font-size:17px;margin-bottom:2px}
+.meter{position:relative;height:10px;border-radius:5px;background:var(--card);border:1px solid var(--line);margin:10px 0 6px}
+.meter i{position:absolute;top:-1px;bottom:-1px;border-radius:5px}
+.meter:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--muted)}
+/* table */
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:700;position:sticky;top:0;background:var(--card);cursor:pointer;user-select:none}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+td .tick{font-size:14px}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100%);background:var(--bg);z-index:41;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;border-left:1px solid var(--line)}
+.open .ov{display:block}.open .drawer{transform:none}
+.dh{position:sticky;top:0;background:var(--bg);padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;z-index:2}
+.db{padding:18px 20px 40px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
+.mgrid div{background:var(--bg);padding:9px 11px;font-size:12px;color:var(--muted)}
+.mgrid b{display:block;font-size:15px;color:var(--ink);white-space:nowrap}
+.frow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.fbar{position:relative;height:10px;background:var(--card);border-radius:5px}
+.fbar i{position:absolute;top:0;bottom:0;border-radius:5px}
+.fbar:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.tvbox{height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0 18px}
+.tvbox.ta{height:430px}
+.notice{border:1px solid var(--line);border-left:6px solid var(--yel);border-radius:10px;padding:14px 16px;background:var(--card);margin:16px 0}
+.notice.err{border-left-color:var(--down)}
+code{background:var(--card);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;font-size:14px}
+pre{overflow-x:auto;background:var(--card);padding:12px;border-radius:10px}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px}
+.method p{margin:.3em 0 1em}
+footer{border-top:1px solid var(--line)}
+@media(max-width:980px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pick{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}.pick .who{grid-column:2/-1}.pick .alloc{grid-column:2}.pick .nums{grid-column:3}.pick .act{grid-column:2/-1}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.tools{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.seg button{font-size:13px}.pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pick .rank{display:none}.pick .who,.pick .act{grid-column:1/-1}.pick .alloc{grid-column:1}.pick .nums{grid-column:2}.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{min-height:240px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><i>▲</i>Signal Desk</a>
+  <div class="status"><span id="status"><span class="dot"></span>Loading TradingView data…</span>
+    <button class="btn" id="refresh" type="button">Refresh</button></div>
+</header>
+
+<section class="controls band" aria-label="Portfolio settings">
+ <div class="wrap">
+  <div class="cgrid">
+   <div class="ctl"><span class="lbl">Time horizon</span><div class="seg" id="hz"></div></div>
+   <div class="ctl"><span class="lbl">Risk level</span><div class="seg" id="risk"></div><div class="risknote" id="risknote"></div></div>
+   <div class="ctl"><label for="amount">Amount to invest ($)</label><input id="amount" type="number" min="100" step="100" value="10000" inputmode="numeric"></div>
+   <div class="ctl"><label for="count">Stocks in portfolio</label><select id="count"><option>5</option><option selected>8</option><option>10</option><option>12</option><option>15</option></select></div>
+  </div>
+  <div class="chips" id="segs" aria-label="Segments"></div>
+ </div>
+</section>
+
+<main>
+ <section class="band"><div class="wrap" id="heroWrap">
+   <div class="notice" id="loading">Fetching live ratings, technicals and fundamentals from TradingView…</div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+   <h2 id="picksTitle">Recommended portfolio</h2>
+   <p class="sub" id="picksSub">Ranked by the model's expected return for the horizon and risk level you chose. Click a stock for its TradingView chart and full breakdown.</p>
+   <div class="picks" id="picks"></div>
+ </div></section>
+
+ <section class="band" style="background:var(--card)"><div class="wrap">
+   <h2>Segments at a glance</h2>
+   <p class="sub">Average model signal per segment for the selected horizon. Bar right of centre means more stocks lean up than down. Click a segment to filter the screener.</p>
+   <div class="sgrid" id="sgrid"></div>
+ </div></section>
+
+ <section class="band" id="screener"><div class="wrap">
+   <h2>All stocks</h2>
+   <p class="sub">Every stock the model watches, with TradingView's own group (sector) and industry. Click a column to sort, a row to open details.</p>
+   <div class="tools">
+     <input type="search" id="q" placeholder="Search ticker, company or industry" aria-label="Search">
+     <select id="fseg" aria-label="Filter by segment"><option value="">All segments</option></select>
+     <select id="fgrp" aria-label="Filter by TradingView group"><option value="">All TradingView groups</option></select>
+   </div>
+   <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+   <p class="small" id="tblnote"></p>
+ </div></section>
+
+ <section class="band" style="background:var(--card)"><div class="wrap">
+   <h2>How the prediction works</h2>
+   <div class="method">
+    <div><h3>1 · Data from TradingView</h3><p>For each stock the server pulls TradingView's technical ratings on several timeframes (1h, 4h, daily, weekly, monthly), moving-average and oscillator ratings, RSI, performance, volatility and beta, plus P/E, growth, margins, analyst consensus and price targets.</p></div>
+    <div><h3>2 · Seven factors</h3><p>Technicals, momentum, trend, mean-reversion (RSI), analyst view, value (P/E vs. its own segment), growth and quality. Each is compared across all stocks, then weighted for the horizon: short horizons lean on technicals, long ones on analysts, value and growth.</p></div>
+    <div><h3>3 · Expected return and risk</h3><p>Expected return = market drift × beta + an assumed modest skill (information coefficient 0.06) × the stock's signal × its volatility over the horizon. Chance of profit and the bad and good cases (1-in-20 outcomes) come from a normal distribution, using correlations of 0.65 within a segment and 0.4 across segments.</p></div>
+    <div><h3>4 · Risk level</h3><p><b>Conservative</b> keeps yearly volatility under 38% and companies above $10B, and ranks by return per unit of risk. <b>Balanced</b> caps volatility at 65%. <b>Aggressive</b> allows anything and ranks by raw expected return. Segment caps keep the portfolio diversified.</p></div>
+   </div>
+   <div class="notice err"><b>This is not financial advice.</b> These are statistical estimates from public screener data, not guarantees. Even a positive signal has a large chance of losing money over short horizons, and past patterns often stop working. Never invest money you can't afford to lose; check with a licensed advisor before acting.</div>
+   <p class="small" id="dropped"></p>
+ </div></section>
+</main>
+<footer class="band small"><div class="wrap">Data: TradingView public screener, delayed. Charts and technical gauges: TradingView widgets. Company descriptions: Signal Desk.</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Stock details" aria-hidden="true"></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>(typeof v==='number'&&isFinite(v))?v:null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fin=v=>typeof v==='number'&&isFinite(v);
+
+const HZ={
+ '1D':{label:'1 day',short:'1D',t:1/252,tvI:'240',taI:'4h',tech:[['Recommend.All|240',.5],['Recommend.All',.3],['Recommend.All|60',.2]],
+       mom:[['Perf.W',.6],['Perf.1M',.4]],w:{tech:.45,mom:.10,trend:.10,revert:.25,analyst:.05,quality:.05}},
+ '1W':{label:'1 week',short:'1W',t:5/252,tvI:'D',taI:'1D',tech:[['Recommend.All',.6],['Recommend.All|1W',.4]],
+       mom:[['Perf.W',.4],['Perf.1M',.6]],w:{tech:.40,mom:.20,trend:.15,revert:.10,analyst:.10,quality:.05}},
+ '1M':{label:'1 month',short:'1M',t:21/252,tvI:'D',taI:'1W',tech:[['Recommend.All',.3],['Recommend.All|1W',.5],['Recommend.All|1M',.2]],
+       mom:[['Perf.1M',.2],['Perf.3M',.4],['Perf.6M',.4]],w:{tech:.30,mom:.25,trend:.15,revert:.05,analyst:.15,value:.05,growth:.05}},
+ '6M':{label:'6 months',short:'6M',t:.5,tvI:'W',taI:'1W',tech:[['Recommend.All|1W',.4],['Recommend.All|1M',.6]],
+       mom:[['Perf.3M',.3],['Perf.6M',.4],['Perf.Y',.3]],w:{tech:.15,mom:.25,trend:.10,analyst:.20,value:.10,growth:.10,quality:.10}},
+ '1Y':{label:'1 year',short:'1Y',t:1,tvI:'W',taI:'1M',tech:[['Recommend.All|1W',.3],['Recommend.All|1M',.7]],
+       mom:[['Perf.3M',.3],['Perf.6M',.4],['Perf.Y',.3]],w:{tech:.10,mom:.20,trend:.05,analyst:.20,value:.15,growth:.15,quality:.15}}
+};
+const RISK={
+ cons:{label:'Conservative',maxVol:.38,minCap:10e9,a:1,b:1,segCap:.3,note:'Steadier, larger companies (volatility under 38%/yr, over $10B). Lower expected gain, lower chance of big losses.'},
+ bal:{label:'Balanced',maxVol:.65,minCap:2e9,a:.5,b:.5,segCap:.4,note:'Mix of growth and stability (volatility under 65%/yr, over $2B).'},
+ aggr:{label:'Aggressive',maxVol:9,minCap:0,a:0,b:0,segCap:.5,note:'Anything goes, including small speculative names. Highest expected gain and the widest swings.'}
+};
+const FN={tech:'Technical rating',mom:'Momentum',trend:'Trend vs. averages',revert:'RSI reversal',analyst:'Analyst view',value:'Value vs. peers',growth:'Growth',quality:'Quality & size'};
+const IC=0.06, DRIFT=0.07;
+
+let st={data:null,demo:false,h:'1M',risk:'bal',amount:10000,n:8,segs:null,q:'',fseg:'',fgrp:'',sort:{k:'mu',d:-1},rows:[],port:null};
+try{const sv=JSON.parse(localStorage.getItem('sd-settings')||'{}');for(const k of ['h','risk','amount','n'])if(sv[k]!=null)st[k]=sv[k];if(Array.isArray(sv.segs))st.segs=new Set(sv.segs)}catch(e){}
+const save=()=>{try{localStorage.setItem('sd-settings',JSON.stringify({h:st.h,risk:st.risk,amount:st.amount,n:st.n,segs:st.segs?[...st.segs]:null}))}catch(e){}};
+
+/* ---------- formatting ---------- */
+const money=(v,sign=true)=>{if(!fin(v))return '–';const s=v<0?'−':(sign?'+':'');return s+'$'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0})};
+const pct=(v,d=1,sign=true)=>{if(!fin(v))return '–';const t=Math.abs(v*100).toFixed(d);if(+t===0)return (0).toFixed(d)+'%';return (v<0?'−':(sign&&v>0?'+':''))+t+'%'};
+const pp=(v,d=1)=>{if(!fin(v))return '–';const t=Math.abs(v).toFixed(d);if(+t===0)return (0).toFixed(d)+'%';return (v<0?'−':'+')+t+'%'};
+const cap=v=>!fin(v)?'–':v>=1e12?'$'+(v/1e12).toFixed(2)+'T':v>=1e9?'$'+(v/1e9).toFixed(1)+'B':'$'+(v/1e6).toFixed(0)+'M';
+const price=v=>fin(v)?'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
+const cls=v=>fin(v)?(v>0?'up':v<0?'down':''):'';
+function techLabel(r){if(!fin(r))return['n/a','b-n'];return r>=.5?['Strong buy','b-sb']:r>=.1?['Buy','b-b']:r>-.1?['Neutral','b-n']:r>-.5?['Sell','b-s']:['Strong sell','b-ss']}
+function anLabel(m){if(!fin(m))return['n/a','b-n'];return m<=1.5?['Strong buy','b-sb']:m<=2.5?['Buy','b-b']:m<=3.5?['Hold','b-n']:m<=4.5?['Sell','b-s']:['Strong sell','b-ss']}
+const badge=([t,c])=>`<span class="badge ${c}">${t}</span>`;
+function Phi(x){const t=1/(1+.2316419*Math.abs(x));const d=.3989423*Math.exp(-x*x/2);const p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p}
+const tvUrl=s=>`https://www.tradingview.com/symbols/${s.replace(':','-')}/`;
+
+/* ---------- model ---------- */
+function Z(arr){const v=arr.filter(fin);if(v.length<3)return arr.map(x=>fin(x)?0:null);const m=v.reduce((a,b)=>a+b,0)/v.length;const sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)||1;return arr.map(x=>fin(x)?clamp((x-m)/sd,-2.5,2.5):null)}
+function mix(d,parts){let s=0,w=0;for(const[k,wt]of parts){const v=num(d[k]);if(v!=null){s+=v*wt;w+=wt}}return w?s/w:null}
+function avg(...xs){const v=xs.filter(fin);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+
+function computeRows(hk){
+ const H=HZ[hk],S=st.data.stocks;
+ const base=S.map(s=>{const d=s.d;const vm=num(d['Volatility.M']);const beta=num(d.beta_1_year);
+   let sig=vm?vm*.75/100*Math.sqrt(252):(beta?.22*Math.max(.6,beta):.35);sig=clamp(sig,.12,1.6);
+   const c=num(d.close);const pe=num(d.price_earnings_ttm);const eps=num(d.earnings_per_share_diluted_ttm);
+   const tgt=num(d.price_target_average);
+   return{s,d,sig,beta,c,tech:mix(d,H.tech),upside:(tgt&&c)?tgt/c-1:null,
+    ey:pe&&pe>0?1/pe:((eps!=null&&eps<=0)||(pe!=null&&pe<=0)?-.03:null)}});
+ const raw={
+  tech:base.map(b=>b.tech),
+  mom:base.map(b=>{const m=mix(b.d,H.mom);return m==null?null:m/100/b.sig}),
+  trend:base.map(b=>{const c=b.c,a=num(b.d.SMA50),z=num(b.d.SMA200);if(!c||(!a&&!z))return null;return avg(a?(c/a-1):null,z?(c/z-1):null)/b.sig}),
+  revert:base.map(b=>{const r=num(b.d.RSI);if(r==null)return null;let v=r>70?-(r-70)/10:r<30?(30-r)/10:0;if(hk==='1D'){const ch=num(b.d.change);if(ch!=null)v-=ch/100/(b.sig/Math.sqrt(252))*.3}return v}),
+  anMark:base.map(b=>{const m=num(b.d.recommendation_mark);return m==null?null:(3-m)}),
+  anUp:base.map(b=>b.upside==null?null:clamp(b.upside,-.5,1.5)),
+  eg:base.map(b=>{const g=num(b.d.earnings_per_share_diluted_yoy_growth_ttm);return g==null?null:clamp(g,-100,200)}),
+  rg:base.map(b=>{const g=num(b.d.total_revenue_yoy_growth_ttm);return g==null?null:clamp(g,-60,150)}),
+  roe:base.map(b=>{const g=num(b.d.return_on_equity);return g==null?null:clamp(g,-60,80)}),
+  gm:base.map(b=>num(b.d.gross_margin)),
+  size:base.map(b=>{const m=num(b.d.market_cap_basic);return m?Math.log10(m):null})
+ };
+ const z={};for(const k in raw)z[k]=Z(raw[k]);
+ // value: earnings-yield percentile within the stock's own segment
+ const val=base.map(()=>null);const bySeg={};
+ base.forEach((b,i)=>{if(b.ey!=null)(bySeg[b.s.segment]=bySeg[b.s.segment]||[]).push(i)});
+ for(const k in bySeg){const ix=bySeg[k].sort((a,b)=>base[a].ey-base[b].ey);ix.forEach((i,r)=>val[i]=ix.length>1?(r/(ix.length-1)-.5)*2.4:0)}
+ const rows=base.map((b,i)=>{
+   const f={tech:z.tech[i],mom:z.mom[i],trend:z.trend[i],revert:z.revert[i],analyst:avg(z.anMark[i],z.anUp[i]),value:val[i],
+     growth:avg(z.eg[i],z.rg[i]),quality:avg(z.roe[i],z.gm[i],z.size[i])};
+   let s=0,w=0;for(const k in H.w){if(fin(f[k])){s+=f[k]*H.w[k];w+=H.w[k]}}
+   return{...b,f,S:w?s/w:0,cover:w}});
+ const zS=Z(rows.map(r=>r.S));
+ rows.forEach((r,i)=>{r.z=zS[i]||0;r.sh=r.sig*Math.sqrt(H.t);
+   r.mu=DRIFT*H.t*clamp(r.beta??1,.5,2)+IC*r.z*r.sh;r.pUp=Phi(r.mu/r.sh)});
+ return rows;
+}
+
+function build(){
+ const R=RISK[st.risk],H=HZ[st.h],N=st.n;
+ const pool=st.rows.filter(r=>st.segs.has(r.s.segment)&&r.z>0&&r.mu>0&&r.sig<=R.maxVol&&(!fin(r.d.market_cap_basic)||r.d.market_cap_basic>=R.minCap));
+ pool.forEach(r=>r.rk=r.mu/Math.pow(r.sh,R.a));pool.sort((a,b)=>b.rk-a.rk);
+ const segN=Math.max(1,Math.floor(N*R.segCap)),cnt={},pick=[];
+ for(const r of pool){if(pick.length>=N)break;if((cnt[r.s.segment]||0)>=segN)continue;cnt[r.s.segment]=(cnt[r.s.segment]||0)+1;pick.push(r)}
+ for(const r of pool){if(pick.length>=N)break;if(!pick.includes(r))pick.push(r)}
+ if(!pick.length)return{pick:[]};
+ let w=pick.map(r=>Math.max(r.z,.15)/Math.pow(r.sig,R.b));
+ const capW=Math.min(.35,2.2/pick.length);
+ for(let it=0;it<6;it++){const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t);if(Math.max(...w)<=capW+1e-9)break;
+   const over=w.map(x=>x>capW);const ex=w.reduce((a,x,i)=>a+(over[i]?x-capW:0),0);const rest=w.reduce((a,x,i)=>a+(over[i]?0:x),0)||1;
+   w=w.map((x,i)=>over[i]?capW:x+ex*x/rest)}
+ const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t);
+ pick.forEach((r,i)=>r.w=w[i]);
+ let mu=0,v=0;
+ pick.forEach((a,i)=>{mu+=a.w*a.mu;pick.forEach((b,j)=>{const rho=i===j?1:(a.s.segment===b.s.segment?.65:.4);v+=a.w*b.w*a.sh*b.sh*rho})});
+ const sd=Math.sqrt(v);
+ return{pick,mu,sd,pUp:Phi(mu/sd),bad:mu-1.645*sd,good:mu+1.645*sd,H,R};
+}
+
+/* ---------- reasons ---------- */
+function reasons(r){
+ const d=r.d,H=HZ[st.h],out=[];
+ const items=Object.keys(H.w).filter(k=>fin(r.f[k])).map(k=>[k,r.f[k]*H.w[k]]).sort((a,b)=>b[1]-a[1]);
+ for(const[k,v]of items){if(v<=.02||out.length>=2)break;
+  if(k==='tech')out.push(`TradingView rates it ${techLabel(r.tech)[0].toLowerCase()} on the ${H.label} view`);
+  else if(k==='mom')out.push(`strong recent run (${pp(num(d['Perf.3M']))} in 3 months)`);
+  else if(k==='trend')out.push('trading above its 50- and 200-day averages');
+  else if(k==='revert')out.push(`oversold, RSI ${fin(d.RSI)?d.RSI.toFixed(0):'–'}`);
+  else if(k==='analyst')out.push(r.upside!=null?`analysts' target ${pct(r.upside,0)} above price`:`analysts rate it ${anLabel(num(d.recommendation_mark))[0].toLowerCase()}`);
+  else if(k==='value')out.push(`cheap vs. ${r.s.segment} peers (P/E ${fin(d.price_earnings_ttm)?d.price_earnings_ttm.toFixed(0):'–'})`);
+  else if(k==='growth')out.push(`earnings growing ${pp(num(d.earnings_per_share_diluted_yoy_growth_ttm),0)} a year`);
+  else if(k==='quality')out.push('large, profitable business');}
+ return out.length?out.join(' · '):'Mild positive signals across factors';
+}
+
+/* ---------- rendering ---------- */
+function logo(r){const id=r.d.logoid;const t=esc(r.s.tv.split(':')[1]||'?');
+ return `<span class="logo">${id?`<img alt="" loading="lazy" src="https://s3-symbol-logo.tradingview.com/${esc(id)}.svg" onerror="this.replaceWith(document.createTextNode('${t[0]}'))">`:t[0]}</span>`}
+function grp(r){return [r.d.sector,r.d.industry].filter(Boolean).map(esc).join(' › ')}
+
+function renderControls(){
+ $('#hz').innerHTML=Object.entries(HZ).map(([k,v])=>`<button type="button" data-h="${k}" class="${k==='1M'?'def':''}" aria-pressed="${st.h===k}" title="${v.label}">${v.label}</button>`).join('');
+ $('#risk').innerHTML=Object.entries(RISK).map(([k,v])=>`<button type="button" data-r="${k}" aria-pressed="${st.risk===k}">${v.label}</button>`).join('');
+ $('#risknote').textContent=RISK[st.risk].note;
+ $('#amount').value=st.amount;$('#count').value=String(st.n);
+ const segs=Object.keys(st.data?st.data.segments:{});
+ $('#segs').innerHTML='<span class="lbl" style="margin:0 6px 0 0">Segments</span>'+segs.map(s=>`<button type="button" class="chip" data-seg="${esc(s)}" aria-pressed="${!!(st.segs&&st.segs.has(s))}">${esc(s)}</button>`).join('')+
+  '<button type="button" class="chip link" data-seg="*all">All</button><button type="button" class="chip link" data-seg="*none">None</button>';
+}
+
+function drawCurve(P){
+ const s=$('#curve');if(!s||!P||!P.pick.length)return;
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const A=st.amount,mu=P.mu*A,sd=P.sd*A,pad=14,top=34,bot=40;
+ const x0=mu-3.6*sd,x1=mu+3.6*sd,X=v=>pad+(v-x0)/(x1-x0)*(W-2*pad);
+ const pdf=v=>Math.exp(-(((v-mu)/sd)**2)/2);const Y=p=>H-bot-p*(H-bot-top);
+ const n=120;let loss='',gain='',line='';
+ for(let i=0;i<=n;i++){const v=x0+(x1-x0)*i/n;const pt=`${X(v).toFixed(1)},${Y(pdf(v)).toFixed(1)} `;line+=pt;if(v<=0)loss+=pt;if(v>=0)gain+=pt}
+ const zx=X(0),inR=zx>pad&&zx<W-pad;
+ if(inR){loss+=`${zx},${Y(pdf(0))} `;gain=`${zx},${Y(pdf(0))} `+gain}
+ const base=H-bot;
+ const poly=(pts,c)=>pts.trim()?`<polygon points="${pts.trim().split(' ')[0].split(',')[0]},${base} ${pts} ${pts.trim().split(' ').pop().split(',')[0]},${base}" fill="${c}"/>`:'';
+ const small=W<420;
+ const mark=(v,lab,c,y,anchor)=>`<line x1="${X(v)}" x2="${X(v)}" y1="${y===top-8?top-2:Y(pdf(v))}" y2="${base}" stroke="${c}" stroke-width="1.5" stroke-dasharray="${y===top-8?'0':'3 3'}"/><text x="${clamp(X(v),pad+4,W-pad-4)}" y="${y}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="${c}">${lab}</text>`;
+ s.innerHTML=`${poly(loss,'var(--downbg)')}${poly(gain,'var(--upbg)')}
+  <polyline points="${line}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="${pad}" x2="${W-pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>
+  ${inR?`<line x1="${zx}" x2="${zx}" y1="${top}" y2="${base}" stroke="var(--muted)"/><text x="${zx}" y="${base+16}" text-anchor="middle" font-size="12" fill="var(--muted)">$0</text>`:''}
+  ${mark(mu,'Expected '+money(mu),'var(--ink)',top-8,'middle')}
+  ${mark(P.bad*A,small?money(P.bad*A):'Bad case '+money(P.bad*A),'var(--down)',base+32,'end')}
+  ${mark(P.good*A,small?money(P.good*A):'Good case '+money(P.good*A),'var(--up)',base+32,'start')}`;
+}
+
+function renderHero(P){
+ const H=HZ[st.h],R=RISK[st.risk],A=st.amount;
+ if(!P.pick.length){$('#heroWrap').innerHTML=`<div class="empty"><h2>No stock passes these filters</h2><p>Nothing in the selected segments has a positive ${H.label} signal within the ${R.label.toLowerCase()} risk limits. Try more segments, a different horizon or a higher risk level.</p></div>`;return}
+ $('#heroWrap').innerHTML=`<div class="hero">
+  <div><div class="kicker">Best ${H.label} portfolio · ${R.label} risk · ${P.pick.length} stocks</div>
+   <h1>${P.mu>0?'Expected to grow':'Expected to shrink'} by ${pct(P.mu,1,false)} over ${H.label}, with a ${Math.round(P.pUp*100)}% chance of ending in profit</h1>
+   <div class="slab"><b>${money(P.mu*A)}</b><span>expected on ${money(A,false)} invested</span></div>
+   <div class="stats">
+    <div class="stat"><div class="v up">${Math.round(P.pUp*100)}%</div><div class="k">Chance of profit</div></div>
+    <div class="stat"><div class="v down">${Math.round((1-P.pUp)*100)}%</div><div class="k">Chance of losing money</div></div>
+    <div class="stat"><div class="v down">${money(P.bad*A)}</div><div class="k">Bad case (1 in 20 is worse) · ${pct(P.bad)}</div></div>
+    <div class="stat"><div class="v up">${money(P.good*A)}</div><div class="k">Good case (1 in 20 is better) · ${pct(P.good)}</div></div>
+   </div></div>
+  <div><div class="fig" role="img" aria-label="Distribution of possible outcomes"><svg id="curve"></svg></div>
+   <div class="legend"><span><i style="background:var(--upbg);border:1px solid var(--up)"></i>Outcomes with a gain</span><span><i style="background:var(--downbg);border:1px solid var(--down)"></i>Outcomes with a loss</span><span>Volatility over ${H.label}: ±${pct(P.sd,1,false)}</span></div></div></div>`;
+ drawCurve(P);
+}
+
+function renderPicks(P){
+ const H=HZ[st.h],A=st.amount;
+ $('#picksTitle').textContent=`Recommended ${H.label} portfolio`;
+ $('#picksSub').textContent=(P.pick.length&&P.pick.length<st.n?`Only ${P.pick.length} of the ${st.n} stocks you asked for pass the ${RISK[st.risk].label.toLowerCase()} risk limits with a positive signal, so each gets a bigger share. `:'')+"Ranked by the model's expected return for the horizon and risk level you chose. Click a stock for its TradingView chart and full breakdown.";
+ if(!P.pick.length){$('#picks').innerHTML='';return}
+ $('#picks').innerHTML=P.pick.map((r,i)=>{const d=r.d;return `<article class="pick">
+  <div class="rank">${i+1}</div>
+  <div class="who">${logo(r)}<div>
+    <a class="tick" href="${tvUrl(r.s.tv)}" target="_blank" rel="noopener">${esc(r.s.tv.split(':')[1])}</a>
+    <a class="cname" href="${esc(r.s.url)}" target="_blank" rel="noopener">${esc(r.s.name)} ↗</a>
+    <div class="about">${esc(r.s.about)}</div>
+    <div class="tags"><span class="tag s">${esc(r.s.segment)}</span>${grp(r)?`<span class="tag">${grp(r)}</span>`:''}<span class="tag">${cap(num(d.market_cap_basic))}</span></div>
+    <div class="why">Why: ${esc(reasons(r))}</div></div></div>
+  <div class="alloc"><div class="small">Put in · ${pct(r.w,0,false)}</div><div class="amt">${money(r.w*A,false)}</div><div class="bar"><i style="width:${(r.w*100/Math.max(...P.pick.map(p=>p.w))).toFixed(0)}%"></i></div>
+    <div class="small" style="margin-top:6px">${price(num(d.close))} · <span class="${cls(num(d.change))}">${pp(num(d.change),2)}</span> today</div></div>
+  <div class="nums">
+    <div>Expected<b class="${cls(r.mu)}">${pct(r.mu)}</b></div><div>Chance up<b>${Math.round(r.pUp*100)}%</b></div>
+    <div>Bad case<b class="down">${pct(r.mu-1.645*r.sh,0)}</b></div><div>Technicals<b>${badge(techLabel(r.tech))}</b></div>
+  </div>
+  <div class="act"><button class="btn" type="button" data-open="${esc(r.s.tv)}">Chart & details</button></div></article>`}).join('');
+}
+
+function renderSegments(){
+ const segs=Object.keys(st.data.segments);
+ $('#sgrid').innerHTML=segs.map(sg=>{const rs=st.rows.filter(r=>r.s.segment===sg);if(!rs.length)return '';
+  const m=rs.reduce((a,r)=>a+r.z,0)/rs.length,best=rs.slice().sort((a,b)=>b.mu-a.mu)[0],ups=rs.filter(r=>r.z>0).length;
+  const w=clamp(Math.abs(m)/1.2,0,1)*50;
+  return `<button type="button" class="scard" data-fseg="${esc(sg)}"><h3>${esc(sg)}</h3><div class="small">${esc(st.data.segments[sg])}</div>
+   <div class="meter"><i style="${m>=0?`left:50%;width:${w}%;background:var(--up)`:`left:${50-w}%;width:${w}%;background:var(--down)`}"></i></div>
+   <div class="small">${ups} of ${rs.length} lean up · top: <b style="color:var(--ink)">${esc(best.s.tv.split(':')[1])}</b> <span class="${cls(best.mu)}">${pct(best.mu)}</span></div></button>`}).join('');
+}
+
+const COLS=[
+ {k:'name',l:'Stock',g:r=>r.s.tv.split(':')[1],f:r=>`<a class="tick" href="${tvUrl(r.s.tv)}" target="_blank" rel="noopener">${esc(r.s.tv.split(':')[1])}</a> <span class="small">${esc(r.s.name)}</span>`},
+ {k:'seg',l:'Segment',g:r=>r.s.segment,f:r=>esc(r.s.segment)},
+ {k:'grp',l:'TradingView group › industry',g:r=>r.d.sector||'',f:r=>`<span class="small">${grp(r)||'–'}</span>`},
+ {k:'px',l:'Price',n:1,g:r=>num(r.d.close),f:r=>price(num(r.d.close))},
+ {k:'ch',l:'Today',n:1,g:r=>num(r.d.change),f:r=>`<span class="${cls(num(r.d.change))}">${pp(num(r.d.change),2)}</span>`},
+ {k:'p1m',l:'1M perf.',n:1,g:r=>num(r.d['Perf.1M']),f:r=>`<span class="${cls(num(r.d['Perf.1M']))}">${pp(num(r.d['Perf.1M']))}</span>`},
+ {k:'tech',l:'Technicals',g:r=>r.tech,f:r=>badge(techLabel(r.tech))},
+ {k:'an',l:'Analysts',g:r=>-(num(r.d.recommendation_mark)??9),f:r=>badge(anLabel(num(r.d.recommendation_mark)))},
+ {k:'upside',l:'To target',n:1,g:r=>r.upside,f:r=>`<span class="${cls(r.upside)}">${pct(r.upside,0)}</span>`},
+ {k:'pe',l:'P/E',n:1,g:r=>num(r.d.price_earnings_ttm),f:r=>fin(r.d.price_earnings_ttm)?r.d.price_earnings_ttm.toFixed(1):'–'},
+ {k:'mc',l:'Market cap',n:1,g:r=>num(r.d.market_cap_basic),f:r=>cap(num(r.d.market_cap_basic))},
+ {k:'vol',l:'Volatility/yr',n:1,g:r=>r.sig,f:r=>pct(r.sig,0,false)},
+ {k:'z',l:'Signal',n:1,g:r=>r.z,f:r=>`<b class="${cls(r.z)}">${(r.z>0?'+':'')+r.z.toFixed(2)}</b>`},
+ {k:'mu',l:'Expected',n:1,g:r=>r.mu,f:r=>`<b class="${cls(r.mu)}">${pct(r.mu)}</b>`},
+ {k:'pup',l:'Chance up',n:1,g:r=>r.pUp,f:r=>Math.round(r.pUp*100)+'%'}
+];
+function renderTable(){
+ const H=HZ[st.h];const q=st.q.trim().toLowerCase();
+ let rs=st.rows.filter(r=>(!st.fseg||r.s.segment===st.fseg)&&(!st.fgrp||r.d.sector===st.fgrp)&&(!q||[r.s.tv,r.s.name,r.s.segment,r.d.sector,r.d.industry,r.s.about].join(' ').toLowerCase().includes(q)));
+ const c=COLS.find(c=>c.k===st.sort.k)||COLS[13];
+ rs.sort((a,b)=>{const x=c.g(a),y=c.g(b);if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*st.sort.d});
+ $('#tbl thead').innerHTML='<tr>'+COLS.map(c=>`<th class="${c.n?'n':''}" data-k="${c.k}" aria-sort="${st.sort.k===c.k?(st.sort.d>0?'ascending':'descending'):'none'}">${c.k==='mu'||c.k==='pup'?c.l+' ('+H.short+')':c.l}</th>`).join('')+'</tr>';
+ $('#tbl tbody').innerHTML=rs.map(r=>`<tr data-open="${esc(r.s.tv)}">${COLS.map(c=>`<td class="${c.n?'n':''}">${c.f(r)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${COLS.length}">No stocks match.</td></tr>`;
+ $('#tblnote').textContent=`${rs.length} of ${st.rows.length} stocks. "Expected" and "Chance up" are for ${H.label}.`;
+}
+
+function fillFilters(){
+ const segs=Object.keys(st.data.segments);
+ $('#fseg').innerHTML='<option value="">All segments</option>'+segs.map(s=>`<option ${st.fseg===s?'selected':''}>${esc(s)}</option>`).join('');
+ const g=[...new Set(st.data.stocks.map(s=>s.d.sector).filter(Boolean))].sort();
+ $('#fgrp').innerHTML='<option value="">All TradingView groups</option>'+g.map(s=>`<option ${st.fgrp===s?'selected':''}>${esc(s)}</option>`).join('');
+}
+
+function render(){
+ if(!st.data)return;
+ st.rows=computeRows(st.h);st.port=build();
+ renderControls();renderHero(st.port);renderPicks(st.port);renderSegments();renderTable();
+}
+
+/* ---------- drawer with TradingView widgets ---------- */
+function tvWidget(el,file,cfg){el.innerHTML='';const box=document.createElement('div');box.className='tradingview-widget-container';box.style.height='100%';
+ const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';inner.style.height='100%';box.appendChild(inner);
+ const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/'+file;sc.async=true;sc.text=JSON.stringify(cfg);box.appendChild(sc);el.appendChild(box)}
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+function openStock(sym){
+ const r=st.rows.find(x=>x.s.tv===sym);if(!r)return;const d=r.d,H=HZ[st.h];
+ const fac=Object.keys(FN).map(k=>{const v=r.f[k];const used=H.w[k];const w=fin(v)?clamp(Math.abs(v)/2.5,0,1)*50:0;
+  return `<div class="frow"><span>${FN[k]}${used?'':' <span class="small">(not used)</span>'}</span><div class="fbar"><i style="${!fin(v)?'':v>=0?`left:50%;width:${w}%;background:var(--up)`:`left:${50-w}%;width:${w}%;background:var(--down)`}"></i></div><span class="small" style="text-align:right">${fin(v)?(Math.abs(v)<.05?'0.0':(v>0?'+':'−')+Math.abs(v).toFixed(1)):'n/a'}</span></div>`}).join('');
+ const M=(k,v)=>`<div>${k}<b>${v}</b></div>`;
+ $('#drawer').innerHTML=`<div class="dh"><div class="who">${logo(r)}<div><h2 style="margin:0">${esc(r.s.name)}</h2>
+   <div class="small"><a href="${tvUrl(r.s.tv)}" target="_blank" rel="noopener">${esc(r.s.tv)} on TradingView ↗</a> · <a href="${esc(r.s.url)}" target="_blank" rel="noopener">Company website ↗</a></div></div></div>
+   <button class="btn" type="button" id="close" aria-label="Close">Close</button></div>
+  <div class="db"><p style="margin-top:0">${esc(r.s.about)}</p>
+   <div class="tags"><span class="tag s">${esc(r.s.segment)}</span>${grp(r)?`<span class="tag">TradingView: ${grp(r)}</span>`:''}</div>
+   <div class="mgrid">
+    ${M('Price',price(num(d.close)))}${M('Today',`<span class="${cls(num(d.change))}">${pp(num(d.change),2)}</span>`)}${M('Market cap',cap(num(d.market_cap_basic)))}
+    ${M('Expected ('+H.short+')',`<span class="${cls(r.mu)}">${pct(r.mu)}</span>`)}${M('Chance up',Math.round(r.pUp*100)+'%')}${M('Bad case',`<span class="down">${pct(r.mu-1.645*r.sh,0)}</span>`)}
+    ${M('Tech rating (daily)',badge(techLabel(num(d['Recommend.All']))))}${M('Tech rating (weekly)',badge(techLabel(num(d['Recommend.All|1W']))))}${M('Tech rating (monthly)',badge(techLabel(num(d['Recommend.All|1M']))))}
+    ${M('Moving averages',badge(techLabel(num(d['Recommend.MA']))))}${M('Oscillators',badge(techLabel(num(d['Recommend.Other']))))}${M('RSI (14)',fin(d.RSI)?d.RSI.toFixed(0):'–')}
+    ${M('Analysts',badge(anLabel(num(d.recommendation_mark))))}${M('Avg. price target',price(num(d.price_target_average)))}${M('Upside to target',`<span class="${cls(r.upside)}">${pct(r.upside,0)}</span>`)}
+    ${M('P/E (TTM)',fin(d.price_earnings_ttm)?d.price_earnings_ttm.toFixed(1):'–')}${M('EPS growth YoY',pp(num(d.earnings_per_share_diluted_yoy_growth_ttm),0))}${M('Revenue growth',pp(num(d.total_revenue_yoy_growth_ttm),0))}
+    ${M('Volatility / yr',pct(r.sig,0,false))}${M('Beta (1Y)',fin(d.beta_1_year)?d.beta_1_year.toFixed(2):'–')}${M('Next earnings',fin(d.earnings_release_next_date)?new Date(d.earnings_release_next_date*1000).toLocaleDateString():'–')}
+    ${M('1M / 6M / 1Y',`${pp(num(d['Perf.1M']),0)} / ${pp(num(d['Perf.6M']),0)} / ${pp(num(d['Perf.Y']),0)}`)}${M('52-week high',price(num(d.price_52_week_high)))}${M('Dividend yield',fin(d.dividend_yield_recent)?d.dividend_yield_recent.toFixed(2)+'%':'–')}
+   </div>
+   <h3 style="margin:18px 0 6px">What drives the ${H.label} signal</h3>${fac}
+   <h3 style="margin:22px 0 4px">Price chart</h3><div class="tvbox" id="tvchart"></div>
+   <h3 style="margin:0 0 4px">TradingView technical gauge</h3><div class="tvbox ta" id="tvta"></div>
+   ${st.demo?'<p class="notice">Demo mode: the TradingView widgets above still show the real market.</p>':''}
+  </div>`;
+ document.body.classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#close').focus();
+ const th=dark()?'dark':'light';
+ tvWidget($('#tvchart'),'embed-widget-advanced-chart.js',{autosize:true,symbol:r.s.tv,interval:H.tvI,timezone:'Etc/UTC',theme:th,style:'1',locale:'en',allow_symbol_change:false,hide_side_toolbar:true,save_image:false,calendar:false,support_host:'https://www.tradingview.com'});
+ tvWidget($('#tvta'),'embed-widget-technical-analysis.js',{interval:H.taI,width:'100%',height:'100%',isTransparent:true,symbol:r.s.tv,showIntervalTabs:true,displayMode:'single',locale:'en',colorTheme:th});
+}
+function closeDrawer(){document.body.classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');setTimeout(()=>{if(!document.body.classList.contains('open'))$('#drawer').innerHTML=''},300)}
+
+/* ---------- data loading ---------- */
+function setStatus(kind,text){$('#status').innerHTML=`<span class="dot ${kind}"></span>${text}`}
+async function load(force){
+ setStatus('', force?'Refreshing from TradingView…':'Loading TradingView data…');
+ try{
+  let j=null,stat=false;
+  try{const r=await fetch('/api/data'+(force?'?refresh=1':''),{cache:'no-store'});j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'HTTP '+r.status)}
+  catch(e1){ // static hosting (e.g. Neocities): read the data file the GitHub Action publishes
+   try{const r2=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r2.ok)throw 0;j=await r2.json();stat=true}catch(e2){throw e1}}
+  if(!j||!j.stocks||!j.stocks.length)throw new Error('No stocks returned');
+  st.data=j;st.demo=false;st.static=stat;
+  if(!st.segs)st.segs=new Set(Object.keys(j.segments));
+  const ago=Math.round((Date.now()-j.updated)/60000),when=new Date(j.updated).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'});
+  setStatus(stat&&ago>90?'demo':'live',`${stat?'TradingView data from '+when+(ago<60?' ('+ago+' min ago)':''):'Live · TradingView · '+when} · ${j.stocks.length} stocks`);
+  $('#dropped').textContent=(j.dropped_columns?.length?`TradingView did not provide: ${j.dropped_columns.join(', ')} — those factors are skipped. `:'')+(j.missing?.length?`Not found: ${j.missing.join(', ')}.`:'');
+  fillFilters();render();
+ }catch(e){showError(e)}
+}
+function showError(e){
+ setStatus('err','Not connected');
+ const viaFile=location.protocol==='file:';
+ $('#heroWrap').innerHTML=`<div class="notice err"><h2>Can't load TradingView data</h2>
+  <p>${viaFile?'You opened the page as a file. It needs the small local server, which fetches TradingView data for it:':esc(e.message||String(e))}</p>
+  <pre>cd signaldesk\npython3 server.py</pre><p>Then open <code>http://localhost:8000</code>. On Windows use <code>python server.py</code>. No API key or account is needed. Run <code>python3 server.py --check</code> to test the connection.</p>
+  ${viaFile?'':'<button class="btn" type="button" id="demo">Explore with demo data</button> <span class="small">Synthetic numbers, not real market data.</span>'}</div>`;
+ const b=$('#demo');if(b)b.onclick=loadDemo;
+}
+async function loadDemo(){
+ try{const r=await fetch('/api/universe');const u=await r.json();
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const g=()=>{let s=0;for(let i=0;i<6;i++)s+=rnd();return (s-3)/1.2};
+  u.stocks=u.stocks.map(s=>{const vol=1.4+rnd()*4.5,t=clamp(g()*.45,-1,1),c=20+rnd()*600;return{...s,d:{close:c,change:g()*vol*.6,market_cap_basic:Math.pow(10,9+rnd()*3.4),sector:'(demo) Sector',industry:'(demo) Industry',
+   'Recommend.All':clamp(t+g()*.2,-1,1),'Recommend.MA':clamp(t+g()*.3,-1,1),'Recommend.Other':clamp(g()*.25,-1,1),'Recommend.All|60':clamp(t+g()*.4,-1,1),'Recommend.All|240':clamp(t+g()*.3,-1,1),'Recommend.All|1W':clamp(t+g()*.25,-1,1),'Recommend.All|1M':clamp(t*.8+g()*.3,-1,1),
+   RSI:clamp(50+t*15+g()*8,15,88),'Perf.W':g()*vol*2,'Perf.1M':g()*vol*4+t*5,'Perf.3M':g()*vol*7+t*9,'Perf.6M':g()*vol*10+t*12,'Perf.Y':g()*vol*14+t*15,
+   SMA50:c*(1-t*.05+g()*.03),SMA200:c*(1-t*.1+g()*.06),'Volatility.M':vol,beta_1_year:.6+vol/3,price_earnings_ttm:rnd()<.2?null:8+rnd()*70,earnings_per_share_diluted_ttm:rnd()<.15?-1:3,
+   earnings_per_share_diluted_yoy_growth_ttm:g()*30+10,total_revenue_yoy_growth_ttm:g()*15+10,return_on_equity:g()*15+15,gross_margin:30+rnd()*50,recommendation_mark:clamp(2+g()*.6,1,4.5),price_target_average:c*(1.08+g()*.12)}}});
+  u.updated=Date.now();st.data=u;st.demo=true;if(!st.segs)st.segs=new Set(Object.keys(u.segments));
+  setStatus('demo','DEMO · synthetic numbers, not market data');$('#dropped').textContent='';fillFilters();render();
+ }catch(e){setStatus('err','Demo needs the local server running')}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-h],[data-r],[data-seg],[data-open],[data-fseg],th[data-k]');if(!t)return;
+ if(t.closest('a'))return;
+ if(t.dataset.h){st.h=t.dataset.h;save();render()}
+ else if(t.dataset.r){st.risk=t.dataset.r;save();render()}
+ else if(t.dataset.seg){const v=t.dataset.seg;if(v==='*all')st.segs=new Set(Object.keys(st.data.segments));else if(v==='*none')st.segs=new Set();else{if(!st.segs)st.segs=new Set();st.segs.has(v)?st.segs.delete(v):st.segs.add(v)}save();render()}
+ else if(t.dataset.open)openStock(t.dataset.open);
+ else if(t.dataset.fseg){st.fseg=t.dataset.fseg;fillFilters();renderTable();$('#screener').scrollIntoView({behavior:'smooth'})}
+ else if(t.dataset.k){st.sort={k:t.dataset.k,d:st.sort.k===t.dataset.k?-st.sort.d:(COLS.find(c=>c.k===t.dataset.k).n?-1:1)};renderTable()}
+});
+$('#drawer').addEventListener('click',e=>{if(e.target.id==='close')closeDrawer()});
+$('#ov').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('#amount').addEventListener('input',e=>{const v=+e.target.value;if(v>0){st.amount=v;save();if(st.data){renderHero(st.port);renderPicks(st.port)}}});
+$('#count').addEventListener('change',e=>{st.n=+e.target.value;save();render()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;renderTable()});
+$('#fseg').addEventListener('change',e=>{st.fseg=e.target.value;renderTable()});
+$('#fgrp').addEventListener('change',e=>{st.fgrp=e.target.value;renderTable()});
+$('#refresh').addEventListener('click',()=>st.demo?loadDemo():load(true));
+const curveRO=new ResizeObserver(()=>drawCurve(st.port));curveRO.observe(document.body);
+setInterval(()=>{if(!document.hidden&&st.data&&!st.demo)load(true)},5*60*1000);
+renderControls();load(false);
+}
+</script>
+</body>
+</html>
