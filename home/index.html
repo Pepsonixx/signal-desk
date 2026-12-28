@@ -220,6 +220,39 @@ dialog::backdrop{background:#000d}
 .zn.live .z-r{opacity:0;translate:0 24px;transition:opacity 1.2s,translate 1.4s cubic-bezier(.16,1,.3,1)}
 .zn.live .z-r.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.zn *{animation:none!important;transition:none!important}.zn.live .z-r{opacity:1;translate:0 0}.zn.live .z-say span{opacity:1}}
+
+/* wide screens: the demo gets its own desktop layout */
+@container (min-width:700px){
+  .z-hero{align-items:center;justify-content:flex-start;text-align:left}
+  .zn .z-bg{left:auto;width:50%;object-position:50% 40%;translate:none}
+  .z-hero::after{display:none}
+  .z-head{width:50%;padding:0 48px}
+  .z-h{font-size:min(5.6cqw,84px)}
+  .z-head p{margin-top:28px}
+  .zn .z-nav{grid-template-columns:auto 1fr auto;width:50%;padding:26px 48px}
+  .zn .z-nav .z-logo{order:-1}
+  .zn .z-nav button:first-child{justify-self:end;margin-right:28px}
+  .z-say{padding:160px 40px;text-align:center}
+  .z-say p{font-size:min(4.6cqw,60px);max-width:19em;margin:0 auto!important}
+  .z-flour{padding:72px 48px;text-align:center}
+  .zn .z-flour h2{font-size:56px}
+  .zn .z-flour ul{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:900px;margin:44px auto 0}
+  .z-item{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0;border:0}
+  .zn .z-item img{width:100%;height:auto;aspect-ratio:1}
+  .zn .z-info h3{font-size:28px}
+  .z-qty{flex-direction:row-reverse;gap:16px;justify-content:center}
+  .z-qty span{min-width:24px;text-align:center}
+  .z-day{padding:150px 48px 130px;max-width:1180px;margin:0 auto}
+  .zn .z-day h2{font-size:56px;margin-bottom:56px}
+  .z-day dl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .z-day dl>div{display:block}
+  .z-day dt{font-size:96px;margin-bottom:18px}
+  .z-visit{padding:140px 48px 0}
+  .zn .z-visit h2{font-size:min(8cqw,120px)}
+  .z-hours{max-width:560px;margin:64px auto 0}
+  .z-mark{font-size:30cqw}
+  .z-bag{width:380px;margin:0 24px 0 auto}
+}
 /* ---------- old bakery web ---------- */
 .ow{background:#f7e7b4 repeating-linear-gradient(45deg,#0000 0 8px,#e8c97a55 8px 16px);color:#3b1d00;min-height:100%;font:16px/1.35 "Times New Roman",Times,serif;text-align:center;padding:14px 10px 30px}
 .ow .h{font:bold italic 29px/1.15 "Times New Roman",serif;color:#b30000;text-shadow:2px 2px #ffd400}
@@ -283,6 +316,49 @@ canvas{pointer-events:none}
 @media (max-height:640px){.hero{gap:8px}.hero h1{font-size:clamp(38px,11.5vw,56px)}.pitch{font-size:15px}.hero .btn{min-height:50px}.hero .stage{min-height:170px}.phone{min-height:160px}.chip{bottom:4%}.arch{padding:18px 14px 14px;border-radius:70px 70px 26px 26px}.name{height:64px}.fake{display:none}.sub{display:none}}
 @media (max-height:500px){.hero{min-height:0;padding-bottom:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (min-width:900px) and (min-height:560px){
+  .hero.col{max-width:1120px;height:100svh;min-height:600px;padding:28px 40px 92px;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr auto auto auto 1fr;column-gap:48px;row-gap:20px}
+  .hero .who{grid-column:1/-1;grid-row:1;padding:0}
+  .hero h1{grid-column:1;grid-row:3;font-size:clamp(64px,8.4vw,124px);padding:0}
+  .hero .pitch{grid-column:1;grid-row:4;font-size:22px;padding:0}
+  .hero .btn{grid-column:1;grid-row:5;max-width:420px}
+  .hero .stage{grid-column:2;grid-row:2/-1;margin:0;min-height:0}
+  .hero .phone{width:min(100%,360px);max-height:none}
+  .deck.col{max-width:1080px;padding:0 40px}
+  .deck .card{padding:44px}
+  .deck .slot:not(:last-child){margin-bottom:14svh}
+
+  .card.compare{display:grid;grid-template-columns:300px 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:44px;padding:28px}
+  .compare h2{grid-column:1;grid-row:2;font-size:52px}
+  .compare p{grid-column:1;grid-row:3;margin-top:14px}
+  .compare .btn{grid-column:1;grid-row:4;margin-top:22px}
+  .compare .cmp{grid-column:2;grid-row:1/-1;margin:0;height:min(600px,calc(100svh - 180px))}
+
+  .hand{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px;overflow:visible!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  .hand .step{width:auto!important;transform:none!important;opacity:1!important;min-height:270px}
+  .card .dots,.swipe{display:none}
+
+  .card.price{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-content:center;border-radius:240px 240px 34px 34px;padding:56px 56px 44px}
+  .price h2,.price>s,.price .sum,.price .kc{grid-column:1}
+  .price h2{grid-row:1}.price>s{grid-row:2}.price .sum{grid-row:3}.price .kc{grid-row:4}
+  .price ul{grid-column:2;grid-row:1/4;align-self:center}
+  .price .btn{grid-column:2;grid-row:4}
+
+  #otazky .card{display:grid;grid-template-columns:1fr 1.5fr;column-gap:48px;align-content:start}
+  #otazky h2{grid-column:1;grid-row:1/span 12;font-size:52px}
+  #otazky .q,#otazky .a{grid-column:2}
+
+  #kontakt .card{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-content:center}
+  #kontakt h2,#kontakt .lead,#kontakt .chips{grid-column:1}
+  #kontakt h2{grid-row:1;font-size:64px}#kontakt .lead{grid-row:2}#kontakt .chips{grid-row:3/span 2;align-content:start}
+  #kontakt .note{grid-column:2;grid-row:1/3;align-self:end}
+  #kontakt .btn{grid-column:2;grid-row:3}#kontakt .hint{grid-column:2;grid-row:4}#kontakt .copy{grid-column:2;grid-row:5}
+
+  dialog{max-width:none;width:min(1200px,calc(100% - 64px));height:calc(100% - 48px);border-radius:18px;overflow:hidden}
+  .card.arch.price{border-radius:120px 120px 34px 34px}
+  .price>s{justify-self:center}
+}
 </style>
 </head>
 <body>
@@ -315,7 +391,7 @@ canvas{pointer-events:none}
 </div></section>
 <section class="slot" id="postup"><div class="card paper">
   <h2>Vy jen řeknete, co děláte</h2>
-  <p class="lead">Zbytek udělám já. Přejíždějte do strany.</p>
+  <p class="lead">Zbytek udělám já. <span class="swipe">Přejíždějte do strany.</span></p>
   <div class="hand" id="hand">
     <article class="step on"><i>1</i><h3>Napíšete mi</h3><p>Pár vět o tom, co děláte. Ničemu rozumět nemusíte.</p></article>
     <article class="step"><i>2</i><h3>Návrh zdarma</h3><p>Udělám ho s vaším názvem a nabídkou a pošlu vám ho do telefonu.</p></article>
