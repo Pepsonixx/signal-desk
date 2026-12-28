@@ -433,7 +433,7 @@ canvas{pointer-events:none}
   <div class="chips" id="chips"><button data-l="Kadeřnictví" data-t="vaše kadeřnictví">Kadeřnictví</button><button data-l="Kosmetika" data-t="vaši kosmetiku">Kosmetika</button><button data-l="Kavárna" data-t="vaši kavárnu">Kavárna</button><button data-l="Obchod" data-t="váš obchod">Obchod</button><button data-l="Autoservis" data-t="váš autoservis">Autoservis</button><button data-l="Řemeslo" data-t="vaše řemeslo">Řemeslo</button><button data-l="" data-t="">Jiné</button></div>
   <p class="note" aria-live="polite">Udělám vám návrh pro <span id="say">váš podnik</span>. Zdarma.</p>
   <a class="btn" id="send">Napište mi e-mail</a>
-  <span class="hint">Zdarma a bez závazků.</span>
+  <span class="hint">Čím lépe zprávu vyplníte, tím lepší bude návrh. Zdarma a bez závazků.</span>
   <button class="copy" id="copy"></button>
 </div></section>
 </main>
@@ -1492,7 +1492,7 @@ function fitH1() { const h = $("h1"), b = h.children[1]; h.style.fontSize = ""; 
 document.fonts.ready.then(fitH1);
 function letter() {
   $("say").textContent = (trade || "váš podnik") + (pro ? " „" + pro + "“" : "");
-  $("send").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Návrh webu zdarma" + (pro ? " – " + pro : "")) + "&body=" + encodeURIComponent(["Dobrý den,", "mám zájem o návrh webu zdarma.", "(Čím víc toho vyplním, tím lépe návrh sedne.)", "", "Název podniku: " + (pro || ""), "Co děláme: " + (label || ""), "Adresa: ", "Otevírací doba: ", "Telefon: ", "Oblíbené barvy: ", "Současný web, Instagram nebo Facebook: ", "Služby a ceny: ", "Web, který se mi líbí: ", "Co má web hlavně umět: "].join("\r\n"));
+  $("send").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Návrh webu zdarma" + (pro ? " – " + pro : "")) + "&body=" + encodeURIComponent(["Dobrý den,", "mám zájem o návrh webu zdarma.", "", "Název podniku: " + (pro || ""), "Co děláme: " + (label || ""), "Adresa: ", "Otevírací doba: ", "Telefon: ", "Oblíbené barvy: ", "Současný web, Instagram nebo Facebook: ", "Služby a ceny: ", "Web, který se mi líbí: ", "Co má web hlavně umět: "].join("\r\n"));
 }
 
 /* cards stack: each one sticks, the one underneath sinks back */
