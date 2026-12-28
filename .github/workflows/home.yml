@@ -14,4 +14,4 @@ jobs:
           set -euo pipefail
           auth=(-H "Authorization: Bearer $KEY")
           curl -sSf "${auth[@]}" https://neocities.org/api/info | grep -q '"sitename": *"pepsonixxx"'
-          curl -sSf "${auth[@]}" -F "index.html=@home/index.html" https://neocities.org/api/upload
+          curl -sSf "${auth[@]}" -F "pc.html=@home/pc.html" -F "index.html=@home/index.html" https://neocities.org/api/upload
