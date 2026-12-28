@@ -177,23 +177,19 @@ dialog::backdrop{background:#000d}
 .z-say span{transition:opacity .5s}
 .zn.live .z-say span{opacity:.14}.zn.live .z-say span.in{opacity:1}
 .z-flour{background:var(--f);color:var(--ink)}
-.z-p{padding:44px 28px;text-align:center}
-.z-pic{overflow:hidden;aspect-ratio:4/5;background:#e7e3dc}
-.zn .z-pic img{width:100%;height:100%;object-fit:cover}
-.zn .z-cap h3{font-size:38px;margin:24px 0 4px}
-.z-cap p{color:#726b62;margin-bottom:8px}
-.z-count{display:none}
-.zn.live .z-show{height:calc(var(--vh)*3)}
-.zn.live .z-stage{position:sticky;top:0;height:var(--vh);overflow:hidden}
-.zn.live .z-p{position:absolute;inset:0;padding:28px 28px 0;display:flex;flex-direction:column;background:var(--f);clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.18,1)}
-.zn.live .z-p.on,.zn.live .z-p.past{clip-path:inset(0)}
-.zn.live .z-p:nth-child(2){z-index:1}.zn.live .z-p:nth-child(3){z-index:2}
-.zn.live .z-pic{flex:1;min-height:0;aspect-ratio:auto}
-.zn.live .z-pic img{scale:1.18;transition:scale 1.8s cubic-bezier(.16,1,.3,1)}
-.zn.live .z-p.on .z-pic img{scale:1}
-.zn.live .z-cap{flex:none;padding-bottom:96px}
-.zn.live .z-count{display:flex;gap:6px;position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:74px}
-.z-count i{width:26px;height:1px;background:#16141233;transition:background .5s}.z-count i.on{background:var(--ink)}
+.z-flour{padding:64px 22px 56px}
+.zn .z-flour h2{font-size:38px}
+.zn .z-how{color:#726b62;margin-top:10px}
+.zn .z-flour ul{list-style:none;margin:30px 0 0;padding:0}
+.z-item{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;padding:18px 0;border-top:1px solid #1614121f}
+.zn .z-item img{width:84px;height:104px;object-fit:cover}
+.zn .z-info h3{font-size:21px;line-height:1.15}
+.z-info p{color:#726b62;font-size:12px}.z-info b{display:block;font-weight:600;margin-top:8px}
+.z-qty{display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
+.zn .z-qty button{width:44px;height:44px;border:1px solid #16141240;border-radius:50%;font-size:22px;line-height:1;transition:background .25s,color .25s,transform .25s}
+.zn .z-qty button:active{transform:scale(.9)}
+.zn .z-plus{background:var(--ink);color:var(--f)}
+.z-qty span{min-height:24px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
 .z-day{padding:110px 28px 80px}
 .zn .z-day h2{font-size:44px;margin-bottom:44px}
 .z-day dl>div{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:start;padding:28px 0;border-top:1px solid #f6f4f01f}
@@ -213,7 +209,7 @@ dialog::backdrop{background:#000d}
 .z-mark{font-size:39cqw;line-height:.8;margin-top:90px;opacity:.95}
 .z-fine{font-size:11px;color:#6f6a62;padding:34px 0 90px}
 .z-bag{position:sticky;bottom:12px;z-index:8;margin:0 14px;padding-bottom:12px}
-.zn .z-bar{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:54px;padding:0 20px;background:var(--f);color:var(--ink);border:1px solid #16141226;box-shadow:0 14px 40px #0006;animation:zrise .7s cubic-bezier(.16,1,.3,1)}
+.zn .z-bar{display:flex;width:100%;justify-content:space-between;align-items:center;min-height:58px;padding:0 20px;font-size:15px;font-weight:600;background:var(--ink);color:var(--f);border:1px solid #16141226;box-shadow:0 14px 40px #0006;animation:zrise .7s cubic-bezier(.16,1,.3,1)}
 @keyframes zrise{from{transform:translateY(100px);opacity:0}}
 .z-sheet{background:var(--f);color:var(--ink);padding:22px 20px;border:1px solid #16141226;border-bottom:0;animation:zrise .6s cubic-bezier(.16,1,.3,1)}
 .zn .z-sheet h4{font:300 26px Zc,serif}
@@ -238,7 +234,7 @@ dialog::backdrop{background:#000d}
 .ow td{border:1px solid #999;padding:3px}
 
 
-.deck .slot:not(:last-child){margin-bottom:52svh}
+.deck .slot:not(:last-child){margin-bottom:16svh}
 .compare{padding-top:22px}
 .compare h2{font-size:clamp(32px,9.5vw,48px)}
 .compare .cmp{height:clamp(200px,calc(100svh - 360px),500px);cursor:pointer}
@@ -385,23 +381,19 @@ canvas{pointer-events:none}
   <div class="z-say"><p data-words>Pečeme z mouky, vody, soli a kvásku. Nic dalšího v našem chlebu nenajdete. Jen dva dny času.</p></div>
 
   <div class="z-flour" data-sec="menu">
-    <div class="z-show">
-      <div class="z-stage">
-        <article class="z-p on">
-          <div class="z-pic"><img data-s="loaf" alt="Kváskový bochník"></div>
-          <div class="z-cap"><h3>Kváskový bochník</h3><p>Pšenice a žito, 800 gramů</p><button class="z-add z-link" data-n="1" data-p="115">Přidat za 115 Kč</button></div>
-        </article>
-        <article class="z-p">
-          <div class="z-pic"><img data-s="hands" alt="Semínkový chléb"></div>
-          <div class="z-cap"><h3>Semínkový chléb</h3><p>Mák a len, 600 gramů</p><button class="z-add z-link" data-p="95">Přidat za 95 Kč</button></div>
-        </article>
-        <article class="z-p">
-          <div class="z-pic"><img data-s="buns" alt="Skořicové šneky"></div>
-          <div class="z-cap"><h3>Skořicový šnek</h3><p>Máslové těsto a poleva</p><button class="z-add z-link" data-p="55">Přidat za 55 Kč</button></div>
-        </article>
-        <div class="z-count" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-      </div>
-    </div>
+    <h2>Objednávka na zítra</h2>
+    <p class="z-how">Přidejte si, co chcete, a ráno si to vyzvedněte.</p>
+    <ul>
+      <li class="z-item" data-p="115"><img data-s="loaf" alt="Kváskový bochník">
+        <div class="z-info"><h3>Kváskový bochník</h3><p>800 g, pšenice a žito</p><b>115 Kč</b></div>
+        <div class="z-qty"><button class="z-minus" aria-label="Ubrat: Kváskový bochník" hidden>−</button><span hidden>0</span><button class="z-plus" aria-label="Přidat: Kváskový bochník">+</button></div></li>
+      <li class="z-item" data-p="95"><img data-s="hands" alt="Semínkový chléb">
+        <div class="z-info"><h3>Semínkový chléb</h3><p>600 g, mák a len</p><b>95 Kč</b></div>
+        <div class="z-qty"><button class="z-minus" aria-label="Ubrat: Semínkový chléb" hidden>−</button><span hidden>0</span><button class="z-plus" aria-label="Přidat: Semínkový chléb">+</button></div></li>
+      <li class="z-item" data-p="55"><img data-s="buns" alt="Skořicové šneky">
+        <div class="z-info"><h3>Skořicový šnek</h3><p>s polevou</p><b>55 Kč</b></div>
+        <div class="z-qty"><button class="z-minus" aria-label="Ubrat: Skořicový šnek" hidden>−</button><span hidden>0</span><button class="z-plus" aria-label="Přidat: Skořicový šnek">+</button></div></li>
+    </ul>
   </div>
 
   <div class="z-day">
@@ -1381,7 +1373,7 @@ function bakery(zn, scroller) {
   zn.style.setProperty("--vh", scroller.clientHeight + "px");
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {root:scroller, threshold:.15});
   all(".z-r").forEach(e => io.observe(e));
-  const words = all(".z-say span"), items = all(".z-p"), ticks = all(".z-count i"), show = q(".z-show"), shop = q(".z-shop");
+  const words = all(".z-say span"), shop = q(".z-shop");
   const lim = v => Math.max(0, Math.min(1, v));
   scroller.onscroll = () => {
     const vh = scroller.clientHeight, top = scroller.getBoundingClientRect().top, at = e => e.getBoundingClientRect().top - top;
@@ -1389,18 +1381,19 @@ function bakery(zn, scroller) {
     zn.style.setProperty("--py", Math.min(scroller.scrollTop * .3, 200) + "px");
     const read = lim((vh * .8 - at(say)) / (say.offsetHeight + vh * .25));
     words.forEach((w, i) => w.classList.toggle("in", i < read * words.length));
-    const n = Math.max(0, Math.min(2, Math.floor((-at(show) + vh * .35) / vh)));
-    items.forEach((it, i) => { it.classList.toggle("on", i === n); it.classList.toggle("past", i < n); });
-    ticks.forEach((t, i) => t.classList.toggle("on", i === n));
     const p = lim((vh - at(shop)) / vh);
     shop.style.setProperty("--cut", `${(1 - p) * 12}% ${(1 - p) * 9}%`); shop.style.setProperty("--zoom", 1.2 - p * .2);
   };
   scroller.onscroll();
   all("[data-go]").forEach(b => b.onclick = () => scroller.scrollTo({top: scroller.scrollTop + q(`[data-sec=${b.dataset.go}]`).getBoundingClientRect().top - scroller.getBoundingClientRect().top, behavior:"smooth"}));
-  let count = 0, sum = 0; const bag = q(".z-bag"), sheet = q(".z-sheet"), send = q(".z-send");
-  all(".z-add").forEach(b => { const label = b.textContent; b.onclick = () => { count++; sum += +b.dataset.p; bag.hidden = false; send.textContent = "Rezervovat";
-    q("[data-qty]").textContent = `Košík (${count})`; q("[data-sum]").textContent = `${sum} Kč`; b.textContent = "Přidáno"; setTimeout(() => b.textContent = label, 1100); }; });
-  q(".z-bar").onclick = () => sheet.hidden = !sheet.hidden;
+  const bag = q(".z-bag"), sheet = q(".z-sheet"), send = q(".z-send"), rows = all(".z-item");
+  const total = () => { let n = 0, sum = 0; rows.forEach(r => { n += +r.querySelector("span").textContent; sum += r.querySelector("span").textContent * r.dataset.p; });
+    bag.hidden = !n; if (!n) sheet.hidden = true; send.textContent = "Potvrdit rezervaci";
+    q("[data-qty]").textContent = sheet.hidden ? "Vybrat čas vyzvednutí" : "Zavřít výběr času"; q("[data-sum]").textContent = `${sum} Kč`; };
+  rows.forEach(r => { const out = r.querySelector("span"), minus = r.querySelector(".z-minus");
+    const step = k => { const v = Math.max(0, Math.min(20, +out.textContent + k)); out.textContent = v; out.hidden = minus.hidden = !v; total(); };
+    r.querySelector(".z-plus").onclick = () => step(1); minus.onclick = () => step(-1); });
+  q(".z-bar").onclick = () => { sheet.hidden = !sheet.hidden; total(); };
   all(".z-times button").forEach(b => b.onclick = () => all(".z-times button").forEach(x => x.setAttribute("aria-pressed", x === b)));
   send.onclick = () => send.textContent = "Ukázka: takhle to přijde pekárně";
 }
@@ -1568,7 +1561,7 @@ if (!still) {
       .fromTo(m(".z-head p,.z-act>*"), {y:50, opacity:0}, {y:0, opacity:1, stagger:.12, duration:.5, ease:"back.out(1.8)", immediateRender:true}, 1.5)
       .call(say("Nabídka s cenami"), null, 3.4)
       .to(y, {v:() => stop(".z-flour") + 20, duration:1.8, ease:"power2.inOut", onUpdate:move}, 3.4)
-      .to(y, {v:() => stop(".z-flour") + 560, duration:1.8, ease:"sine.inOut", onUpdate:move}, 5.6)
+      .to(y, {v:() => stop(".z-flour") + 120, duration:1.8, ease:"sine.inOut", onUpdate:move}, 5.6)
       .call(say("Otevírací doba a adresa"), null, 8)
       .to(y, {v:() => stop(".z-hours") - 250, duration:1.8, ease:"power2.inOut", onUpdate:move}, 8)
       .call(say("Ťukněte a projděte si ho"), null, 10.2)
