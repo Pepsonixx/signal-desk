@@ -254,6 +254,8 @@ dialog::backdrop{background:#000d}
   .z-mark{font-size:30cqw}
   .z-bag{width:380px;margin:0 24px 0 auto}
 }
+
+@container (min-width:700px){.z-shop{display:flex;justify-content:center;padding:40px 0}.zn .z-shop img{width:min(560px,90%);flex:none}}
 /* ---------- old bakery web ---------- */
 .ow{background:#f7e7b4 repeating-linear-gradient(45deg,#0000 0 8px,#e8c97a55 8px 16px);color:#3b1d00;min-height:100%;font:16px/1.35 "Times New Roman",Times,serif;text-align:center;padding:14px 10px 30px}
 .ow .h{font:bold italic 29px/1.15 "Times New Roman",serif;color:#b30000;text-shadow:2px 2px #ffd400}
@@ -1490,7 +1492,7 @@ function fitH1() { const h = $("h1"), b = h.children[1]; h.style.fontSize = ""; 
 document.fonts.ready.then(fitH1);
 function letter() {
   $("say").textContent = (trade || "váš podnik") + (pro ? " „" + pro + "“" : "");
-  $("send").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Návrh webu zdarma" + (pro ? " – " + pro : "")) + "&body=" + encodeURIComponent("Dobrý den,\nmám zájem o návrh webu zdarma.\n" + (label ? "Obor: " + label + "\n" : "") + (pro ? "Podnik: " + pro + "\n" : ""));
+  $("send").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Návrh webu zdarma" + (pro ? " – " + pro : "")) + "&body=" + encodeURIComponent(["Dobrý den,", "mám zájem o návrh webu zdarma.", "(Čím víc toho vyplním, tím lépe návrh sedne.)", "", "Název podniku: " + (pro || ""), "Co děláme: " + (label || ""), "Adresa: ", "Otevírací doba: ", "Telefon: ", "Oblíbené barvy: ", "Současný web, Instagram nebo Facebook: ", "Služby a ceny: ", "Web, který se mi líbí: ", "Co má web hlavně umět: "].join("\r\n"));
 }
 
 /* cards stack: each one sticks, the one underneath sinks back */
