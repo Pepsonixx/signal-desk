@@ -1,4 +1,4 @@
-name: Publish home page to Neocities (one-off)
+name: Publish home page to Neocities
 on:
   push:
     branches: [deploy-home]
@@ -7,21 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copy the current home page to /main, then upload the new one
+      - name: Upload the home page only
         env:
           KEY: ${{ secrets.NEOCITIES_API_KEY }}
         run: |
           set -euo pipefail
-          SITE=https://pepsonixxx.neocities.org
           auth=(-H "Authorization: Bearer $KEY")
           curl -sSf "${auth[@]}" https://neocities.org/api/info | grep -q '"sitename": *"pepsonixxx"'
-          curl -sSf "${auth[@]}" https://neocities.org/api/list > list.json
-          if grep -q '"path": *"main.html"' list.json; then
-            echo "main.html already exists, nothing was changed"; exit 1
-          fi
-          curl -sSf "$SITE/?backup=$GITHUB_RUN_ID" -o main.html
-          grep -q 'one click away' main.html
-          sed -i "s#href=\"$SITE/\"#href=\"$SITE/main\"#g" main.html
-          curl -sSf "${auth[@]}" -F "main.html=@main.html" https://neocities.org/api/upload
-          curl -sSf "${auth[@]}" https://neocities.org/api/list | grep -q '"path": *"main.html"'
           curl -sSf "${auth[@]}" -F "index.html=@home/index.html" https://neocities.org/api/upload
