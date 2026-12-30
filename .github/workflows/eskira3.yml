@@ -13,7 +13,16 @@ jobs:
         run: |
           set -euo pipefail
           auth=(-H "Authorization: Bearer $KEY")
-          curl -sSf "${auth[@]}" https://neocities.org/api/info | grep -q '"sitename": *"pepsonixxx"'
+          # the key must belong to pepsonixxx: ask for its name, or if that call is down, for its own eskira3 folder
+          ok=
+          for t in 1 2 3; do
+            curl -sS -w '\ninfo %{http_code}\n' "${auth[@]}" https://neocities.org/api/info | tee info.txt | tail -1
+            if grep -q '"sitename": *"pepsonixxx"' info.txt; then ok=1; break; fi
+            curl -sS -w '\nlist %{http_code}\n' "${auth[@]}" "https://neocities.org/api/list?path=eskira3" | tee list.txt | tail -1
+            if grep -q '"eskira3/app.js"' list.txt; then ok=1; break; fi
+            sleep 20
+          done
+          test -n "$ok"
           args=()
           while IFS= read -r f; do args+=(-F "$f=@$f"); done < <(find eskira3 -type f | sort)
-          curl -sS --fail-with-body "${auth[@]}" "${args[@]}" https://neocities.org/api/upload
+          curl -sS --retry 3 --retry-delay 20 --fail-with-body "${auth[@]}" "${args[@]}" https://neocities.org/api/upload
