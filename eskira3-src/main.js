@@ -1,33 +1,14 @@
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { createGL, PROJECTS, STATES } from './gl.js';
+import { bg, setSound, tick, riffle } from './common.js';
+import { stickers } from './stickers.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches, mobile = !fine;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, ss = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16) / 255);
 gsap.ticker.lagSmoothing(0);
 history.scrollRestoration = 'manual';
-
-/* halftone background: each new colour is printed over the old one */
-const bg = (() => {
-  const c = $('#bg'), g = c.getContext('webgl', { antialias: false }); if (!g) return { draw(a, b, t) { document.body.style.background = t > .5 ? b : a; }, size() {} };
-  const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; }, p = g.createProgram();
-  g.attachShader(p, sh(g.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
-  g.attachShader(p, sh(g.FRAGMENT_SHADER, `precision highp float;uniform vec2 r;uniform vec3 a,b;uniform float t,c;
-  float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.54);}
-  void main(){vec2 f=gl_FragCoord.xy;vec2 q=mat2(.7071,-.7071,.7071,.7071)*f/c;vec2 ce=floor(q)+.5;vec2 w=mat2(.7071,.7071,-.7071,.7071)*ce*c;
-  float bd=.34,am=clamp((t*(1.+bd)-w.y/r.y)/bd,0.,1.),d=length(q-ce);float k=t<=0.?0.:t>=1.?1.:smoothstep(d-.04,d+.04,am*.8-.03);
-  vec3 col=mix(a,b,k);col+=(h(floor(f/1.5))-.5)*.022;gl_FragColor=vec4(col,1.);}`));
-  g.linkProgram(p); g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(p, 'p'), 2, g.FLOAT, false, 0, 0);
-  const u = (n) => g.getUniformLocation(p, n), U = { r: u('r'), a: u('a'), b: u('b'), t: u('t'), c: u('c') }; let key = '';
-  return { size() { const d = Math.min(devicePixelRatio || 1, 1.5); c.width = innerWidth * d; c.height = c.clientHeight * d; g.viewport(0, 0, c.width, c.height); g.uniform2f(U.r, c.width, c.height); g.uniform1f(U.c, Math.max(16, innerWidth / 52) * d); key = ''; },
-    draw(a, b, t) { const k = a + b + t.toFixed(4); if (k === key) return; key = k; g.uniform3fv(U.a, rgb(a)); g.uniform3fv(U.b, rgb(b)); g.uniform1f(U.t, t); g.drawArrays(g.TRIANGLES, 0, 3); } };
-})();
-
-/* paper riffle, synthesised; off until the visitor turns it on */
-let ac = null, sound = false;
-const tick = (n = 0, v = .22) => { if (!sound || !ac) return; const t = ac.currentTime + n * .035, b = ac.createBuffer(1, 1400, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < 1400; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 190); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 1500 + n * 260; f.Q.value = .8; g.gain.value = v; s.connect(f).connect(g).connect(ac.destination); s.start(t); };
-const riffle = () => { for (let i = 0; i < 6; i++) tick(i); };
 
 /* letters that push each other aside like swatches in a deck */
 const kins = [];
@@ -45,7 +26,7 @@ function fit(k) {
 function kinTick(k, t, ptr, vel) {
   if (k.off) return; const r = k.el.getBoundingClientRect(); if (r.bottom < -50 || r.top > innerHeight + 50) return;
   const n = k.b.length, near = fine && ptr.y > r.top - 160 && ptr.y < r.bottom + 160 ? 1 : 0; k.amp = lerp(k.amp, near, .07); const w = [], sg = innerWidth * .1;
-  let sum = 0; for (let i = 0; i < n; i++) { const wave = Math.sin(t * 1.1 - i * .55) * (9 + Math.min(26, Math.abs(vel) * .7)), d = Math.exp(-Math.pow((ptr.x - k.x[i]) / sg, 2)) * 74 * k.amp; w[i] = wave + d; sum += w[i]; }
+  let sum = 0; for (let i = 0; i < n; i++) { const wave = 0, d = Math.exp(-Math.pow((ptr.x - k.x[i]) / sg, 2)) * 74 * k.amp; w[i] = wave + d; sum += w[i]; }
   const mean = sum / n; for (let i = 0; i < n; i++) { let v = cl(k.base + (w[i] - mean) * (1 - k.push) - k.push * (k.base - 50) * cl(1.4 - Math.abs(i / n - .5)), 50, 150); k.b[i].style.setProperty('--w', v.toFixed(1) + '%'); }
 }
 
@@ -54,7 +35,7 @@ const lenis = RM ? null : new Lenis({ lerp: .1, wheelMultiplier: .95 }); if (len
 const secs = $$('section'), wks = $$('.wk'), svs = $$('.sv'), rail = $$('#rail a'), six = $$('.six span');
 let M = [], VH = 1, sc = 0, lastSc = 0, vel = 0, hov = -1, lastWk = 0, lastSv = -1, active = -1;
 const ptr = { x: .5, y: .3, tx: .5, ty: .3, on: 0, cx: -200, cy: -200, seen: false, idle: 9 }, spin = { v: 0, a: 0, d: false, x: 0 };
-const st = { scene: 0, a: 0, b: 0, t: 0, p: 0, time: 0, open: 1, deal: 0, dt: .016, active: false, deck: null, openEnd: 1, dyEnd: 0, ptr: { x: .5, y: .5, on: 0 }, touch: mobile, hit: -1, onHit: (i) => tick(i, .3), ctx: { time: 0, px: 0, flip: 0, svc: 0, spin: 0 } };
+const st = { scene: 0, a: 0, b: 0, t: 0, p: 0, time: 0, open: 1, deal: 0, dt: .016, active: false, deck: null, openEnd: 1, dyEnd: 0, ptr: { x: .5, y: .5, on: 0 }, touch: mobile, hit: -1, onHit: (i) => tick(i, .3), ctx: { time: 0, px: 0, flip: 0, svc: 0, spin: 0, hop: 0 } };
 function measure() { VH = innerHeight; M = secs.map((s) => ({ top: s.getBoundingClientRect().top + scrollY, h: s.offsetHeight, bg: s.dataset.bg })); bg.size(); if (gl) gl.resize(); }
 const cols = wks.map((w) => w.dataset.bg);
 /* hero: a click or a few quiet seconds reprints the whole deck */
@@ -63,7 +44,6 @@ function ink(i) { root.style.setProperty('--hi', STATES[i].ink); root.style.setP
 function reprint(from, to = (hs + 1) % STATES.length) {
   if (!gl || !gl.fire(from, to, st.time)) return; lastWave = st.time; riffle(); setTimeout(riffle, 260);
   hb.a = STATES[hs].bg; hb.b = STATES[to].bg; hb.t = 0; hs = to; gsap.to(hb, { t: 1, duration: RM ? .01 : 1.5, ease: 'power1.inOut' });
-  if (!RM) gsap.fromTo('.hc h1 .w', { '--s': 58 }, { '--s': 100, duration: 1.5, ease: 'elastic.out(1,.5)', stagger: .09 });
 }
 const goWork = (i) => { const y = M[2].top + (i + .18) / (PROJECTS - .6) * (M[2].h - VH * 1.4); lenis ? lenis.scrollTo(y, { duration: 2.4, force: true, easing: (t) => 1 - Math.pow(1 - t, 4) }) : scrollTo(0, y); };
 let fN = 0, fT = 0, fk = -1; const outs = secs.map((s) => $$('.wks,.cr,.six,.bx,.svw,.ch', s)); // texts leave before the swatches do
@@ -107,7 +87,7 @@ function tickAll(now) {
 
 /* input */
 addEventListener('pointermove', (e) => { ptr.tx = e.clientX / innerWidth; ptr.ty = 1 - e.clientY / innerHeight; ptr.on = 1; ptr.idle = 0; ptr.ui = !!e.target.closest?.('a,button,.hc'); ptr.cx = e.clientX; ptr.cy = e.clientY; if (!ptr.seen) { ptr.seen = true; if (fine && !RM) root.classList.add('cur'); } $('#cur').classList.toggle('h', !!e.target.closest?.('a,button,label,input,textarea')); if (spin.d) { spin.v = (e.clientX - spin.x) * .009; spin.a += spin.v; spin.x = e.clientX; } }, { passive: true });
-addEventListener('pointerdown', (e) => { ptr.tx = e.clientX / innerWidth; ptr.ty = 1 - e.clientY / innerHeight; ptr.idle = 0; ptr.on = 1; if ((st.scene === 3 || st.scene === 4) && !e.target.closest('a,button')) { spin.d = true; spin.x = e.clientX; spin.v = 0; } }, { passive: true });
+addEventListener('pointerdown', (e) => { ptr.tx = e.clientX / innerWidth; ptr.ty = 1 - e.clientY / innerHeight; ptr.idle = 0; ptr.on = 1; if ((st.scene === 3 || st.scene === 4) && !e.target.closest('a,button')) { if (gl && !RM) { gsap.killTweensOf(st.ctx, 'hop'); gsap.fromTo(st.ctx, { hop: 0 }, { hop: .55, duration: .22, yoyo: true, repeat: 1, ease: 'power2.out' }); } spin.d = true; spin.x = e.clientX; spin.v = 0; } }, { passive: true });
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { spin.d = false; if (mobile) ptr.on = 0; });
 document.addEventListener('pointerleave', () => { ptr.on = 0; });
 addEventListener('click', (e) => { if (st.scene !== 0 || st.p > .06 || !gl || e.target.closest('a,button,.hc,#menu')) return; const o = st.deck; if (!o) return; o.over >= 0 ? goWork(o.over) : reprint(o.th); });
@@ -116,7 +96,7 @@ const goTo = (h) => { const el = $(h); if (!el) return; const y = Math.round(el.
 const menu = $('#menu'), mb = $('#mb'), setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); mb.textContent = o ? (EN ? 'Close' : 'Zavřít') : 'Menu'; if (lenis) o ? lenis.stop() : lenis.start(); if (o) riffle(); };
 let EN = false; mb.addEventListener('click', () => setMenu(menu.hidden)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); mb.focus(); } });
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (!menu.hidden) setMenu(false); const h = a.getAttribute('href'); goTo(h); const s = $(h); s.tabIndex = -1; s.focus({ preventScroll: true }); }));
-$('#snd').addEventListener('click', (e) => { sound = !sound; if (sound) { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); riffle(); } e.currentTarget.setAttribute('aria-pressed', sound); });
+let sound = false; $('#snd').addEventListener('click', (e) => { sound = !sound; setSound(sound); if (sound) riffle(); e.currentTarget.setAttribute('aria-pressed', sound); });
 if (fine && !RM) $$('.btn,.go').forEach((b) => { b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .22, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3 }); }); b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' })); });
 
 /* language */
@@ -136,5 +116,6 @@ $('#form').addEventListener('submit', (e) => { e.preventDefault(); const f = e.t
   let w = innerWidth; addEventListener('resize', () => { if (mobile && innerWidth === w) return; w = innerWidth; kins.forEach((k) => { k.done = false; fit(k); }); measure(); });
   root.classList.add('ready'); if (lenis) lenis.start(); const loop = (n) => { lenis?.raf(n); tickAll(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
   ink(0); lastWave = performance.now() / 1000 - 3.1; if (RM) st.deal = 1; else { gsap.to(st, { deal: 1, duration: 2.1, ease: 'power3.out', onStart: () => { riffle(); setTimeout(riffle, 220); } }); gsap.from('.hc h1 .w', { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: .1, delay: .55 }); gsap.from('.hrow > *', { y: 24, opacity: 0, duration: .7, stagger: .1, delay: 1 }); }
+  stickers($('.stk'), () => tick(2, .2));
   window.__e = { st, reprint, lenis, measure, goTo };
 })();

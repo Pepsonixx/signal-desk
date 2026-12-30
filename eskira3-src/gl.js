@@ -78,8 +78,8 @@ void main(){
   gl_FragColor = vec4(min(1., max(o.r * .978 - .0012, sp)), o.gb * .94 + sp * uV * .35, 1.);
 }`;
 
-export function createGL(canvas, { mobile }) {
-  const R = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+export function createGL(canvas, { mobile, img = 'img/', m = false }) {
+  const R = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, stencil: false, powerPreference: 'high-performance' });
   R.setClearColor(0, 0);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 60), DZ = 5 / Math.tan(Math.PI / 12);
   const geo = new T.PlaneGeometry(1, 1, 64, 48), L = new T.TextureLoader();
@@ -106,7 +106,7 @@ export function createGL(canvas, { mobile }) {
   const shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v = uv - .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform float a; void main(){ float d = length(v) * 2.; gl_FragColor = vec4(.02, .06, .14, a * pow(max(0., 1. - d), 1.6)); }' }));
   shadow.renderOrder = -1; scene.add(shadow);
 
-  const deck = createDeck(BLUES, (p) => p ? { len: 5.6, w: .94, py: -6.1, sp: 8 * Math.PI / 180 } : { len: 8.1, w: 2.05, py: -6.75, sp: 16.8 * Math.PI / 180 }); scene.add(deck.group);
+  const deck = createDeck(BLUES, (p) => p ? { len: 5.6, w: .94, py: -6.1, sp: 8 * Math.PI / 180 } : { len: 8.1, w: 2.05, py: -6.75, sp: 16.8 * Math.PI / 180 }, { m }); scene.add(deck.group);
 
   // ---------- poses ----------
   const cB = BLUES.map((c) => new T.Color(c)), cP = PRESS.map((c) => new T.Color(c)), Z = new T.Vector3(0, 0, 1), Y = new T.Vector3(0, 1, 0), X = new T.Vector3(1, 0, 0);
@@ -127,7 +127,8 @@ export function createGL(canvas, { mobile }) {
     const q = qz(por ? 0 : -.05).multiply(qx(ang)); o.q.copy(q);
     const cen = new T.Vector3(0, 0, o.h / o.bend).applyQuaternion(q); o.p.set(0, d * y, n % 2 ? -.5 : .35).sub(cen); return o;
   }
-  const B = () => por ? { bw: Math.min(W * .88, 4.6), cx: 0, cy: 1.35 } : { bw: Math.min(8.3, W * .475), cx: W * .5 - Math.min(8.3, W * .475) / 2 - W * .035 - .55, cy: -.15 };
+  let lay = { work: [4.1, .4], fold: [2.6, -2.7], svc: [4.1, -.3] }; const mid = (k) => (lay[k][0] + lay[k][1]) / 2, hgt = (k) => Math.max(1, lay[k][0] - lay[k][1]); // free space between the texts on phones
+  const B = () => por ? m ? { bw: Math.min(W * .9, 5.4, hgt('work') / .9), cx: 0, cy: mid('work') } : { bw: Math.min(W * .88, 4.6), cx: 0, cy: 1.35 } : { bw: Math.min(8.3, W * .475), cx: W * .5 - Math.min(8.3, W * .475) / 2 - W * .035 - .55, cy: -.15 };
   function board(i, c) { // rotating billboard
     const o = base(), { bw, cx, cy } = B(), bh = bw * .893, f = c.flip, k = Math.floor(f), fr = f - k, g = sm(0, 1, fr * 1.75 - i * .15);
     const near = c.touch ? 0 : Math.exp(-Math.pow((c.wx - (cx + (i - 2.5) * bw / 6)) / 1.1, 2)) * (Math.abs(c.wy - cy) < bh / 2 ? 1 : 0);
@@ -148,13 +149,13 @@ export function createGL(canvas, { mobile }) {
     const o = base(), s = new T.Vector3(); m.decompose(o.p, o.q, s); o.w = w * sc; o.h = h * sc; o.r = .012; o.col = cB[i]; o.ls = 1.25 * sc; return o;
   }
   function fold(i, c) { // letters -> print sheet -> box
-    const p = c.p, g = sm(.42, .8, p), o = boxAt(i, { side: HP * sm(.36, .56, p), wall: HP * sm(.44, .68, p), lid: HP * sm(.64, .82, p), g, cx: por ? 0 : W * .235, cy: por ? lerp(.45, -1.4, g) : lerp(.75, -.15, g), sc: lerp(por ? .54 : .84, por ? 1.05 : 1.85, g), yaw: lerp(0, -.62, g) + sm(.84, 1, p) * -Math.PI * 2 + c.spin * g, tilt: lerp(0, .26, g) });
+    const p = c.p, fs = Math.min(hgt('fold') / 9.3, W * .92 / 7.12), g = sm(.42, .8, p), o = boxAt(i, { side: HP * sm(.36, .56, p), wall: HP * sm(.44, .68, p), lid: HP * sm(.64, .82, p), g, cx: por ? 0 : W * .235, cy: (por ? lerp(m ? mid('fold') + 1.05 * fs : .45, m ? mid('fold') : -1.4, g) : lerp(.75, -.15, g)) + (c.hop || 0), sc: lerp(por ? (m ? fs : .54) : .84, por ? (m ? Math.min(hgt('fold') / 3.7, W * .9 / 3.4) : 1.05) : 1.85, g), yaw: lerp(0, -.62, g) + sm(.84, 1, p) * -Math.PI * 2 + c.spin * g, tilt: lerp(0, .26, g) });
     o.face = sm(.12 + i * .02, .24 + i * .02, p); o.letter = 1 - o.face; o.p.z += (1 - g) * Math.sin(c.time + i) * .05; return o;
   }
   const VIEW = [[-.42, .2], [HP - .4, .2], [-.5, -1.0], [-HP + .4, .2], [Math.PI - .4, .2], [-.35, 1.02]];
   const cur = { yaw: -.62, tilt: .26 };
   function serve(i, c) { // each side of the box is one service
-    const o = boxAt(i, { side: HP, wall: HP, lid: HP, g: 1, cx: por ? 0 : -W * .24, cy: por ? 2.05 : -.15, sc: por ? .92 : 1.95, yaw: cur.yaw + c.spin, tilt: cur.tilt });
+    const o = boxAt(i, { side: HP, wall: HP, lid: HP, g: 1, cx: por ? 0 : -W * .24, cy: (por ? (m ? mid('svc') - .05 : 2.05) : -.15) + (c.hop || 0), sc: por ? (m ? Math.min(hgt('svc') / 4.05, W * .92 / 3.85) : .92) : 1.95, yaw: cur.yaw + c.spin, tilt: cur.tilt });
     S[i].act = lerp(S[i].act || 0, c.svc === i ? 1 : 0, .1); o.face = 1 - S[i].act; o.letter = S[i].act; o.lr = LR[i]; return o;
   }
   function ribbons(i, c) {
@@ -166,7 +167,7 @@ export function createGL(canvas, { mobile }) {
   const last = new T.Vector2(.5, .5); let tex = {}, inkFade = 0;
 
   function resize() {
-    const w = innerWidth, h = canvas.clientHeight || innerHeight; px = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75) * qual; R.setPixelRatio(px); R.setSize(w, h, false);
+    const w = innerWidth, h = canvas.clientHeight || innerHeight; px = Math.min(devicePixelRatio || 1, m ? 1.5 : mobile ? 1.6 : 1.75) * qual; R.setPixelRatio(px); R.setSize(w, h, false);
     asp = w / h; por = asp < .85; W = 10 * asp; cam.aspect = asp; cam.position.z = DZ; cam.updateProjectionMatrix(); sh.uRes.value.set(w * px, h * px); sh.uPx.value = px;
     const ia = 1669 / 733; sh.uArt.value.set(...(asp > ia ? [1, ia / asp] : [asp / ia, 1])); iu.uAsp.value = asp; iu.uRad.value = por ? .085 : .115; sh.uCell.value = por ? .07 : .1; deck.resize(W, por);
   }
@@ -174,12 +175,12 @@ export function createGL(canvas, { mobile }) {
     sh.uTime.value = st.time; const P = st.ptr; sh.uPtr.value.set((P.x - .5) * W, (P.y - .5) * 10);
     const inked = st.a === 0 || st.b === 0 || st.a === 6 || st.b === 6; inkFade = lerp(inkFade, inked ? 1 : 0, .08); sh.uInkA.value = inkFade;
     iu.uP.value = r0.texture; iu.uA0.value.copy(last); iu.uA1.value.set(P.x, P.y); iu.uV.value.set(P.x - last.x, P.y - last.y).multiplyScalar(9).clampLength(0, 1); iu.uOn.value = P.on; iu.uT.value = st.time; last.set(P.x, P.y);
-    R.setRenderTarget(r1); R.render(iS, iC); R.setRenderTarget(null); [r0, r1] = [r1, r0]; sh.uInk.value = r0.texture;
+    if (inkFade > .01 && !(st.scene === 0 && st.p < .5)) { R.setRenderTarget(r1); R.render(iS, iC); R.setRenderTarget(null); [r0, r1] = [r1, r0]; } sh.uInk.value = r0.texture;
     const vt = VIEW[Math.max(0, st.ctx.svc)]; let dy = vt[0] - cur.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); cur.yaw += dy * .07; cur.tilt = lerp(cur.tilt, vt[1], .07);
     // which swatch is under the pointer (fan only)
     const wx = (P.x - .5) * W, wy = (P.y - .5) * 10; st.ctx.wx = wx; st.ctx.wy = wy; st.ctx.touch = st.touch; let hit = -1;
     const c0 = st.scene === 0 ? sm(.1, .66, st.p) : 1, open = st.scene === 0 && c0 < 1; deck.group.visible = open; S.forEach((s) => { s.m.visible = !open; }); st.ctx.lt = 1;
-    if (open) st.deck = deck.update({ time: st.time, dt: st.dt, c: c0, deal: st.deal, wx, wy, active: st.active, W });
+    if (open) st.deck = deck.update({ time: st.time, dt: st.dt, c: c0, deal: st.deal, wx, wy, active: st.active, W, dial: st.dial, tapOnly: m });
     if (st.scene === 0) st.ctx.lt = sm(.68, .84, st.p);
     if (inked && P.on && !open) { const pv = (por ? -6.1 : -6.75) + (st.a === 6 || st.b === 6 ? st.dyEnd : 0), an = Math.atan2(wx, wy - pv), rad = Math.hypot(wx, wy - pv), sp = (por ? 8 : 16.8) * Math.PI / 180; if (rad < (por ? 6.2 : 9) && rad > 2.4) { const k = Math.round(an / sp + 2.5); if (k >= 0 && k < 6) hit = k; } }
     if (hit !== st.hit && hit >= 0) st.onHit(hit); st.hit = hit;
@@ -209,11 +210,11 @@ export function createGL(canvas, { mobile }) {
   async function init(names, chips, onP) {
     S.forEach((s, i) => { s.u.uL.value = glyph('ESKIRA'[i]); s.u.uN.value = ribbon(names[i]); });
     const f = ['b_front', 'b_left', 'b_base', 'b_right', 'b_back', 'b_lid'], u = ['art', ...f, ...Array.from({ length: PROJECTS }, (_, i) => 'w' + i)]; let n = 0;
-    const t = await Promise.all(u.map((x) => load(`img/${x}.webp`).then((r) => { onP(++n / u.length); return r; })));
+    const t = await Promise.all(u.map((x) => load(`${img}${x}.webp`).then((r) => { onP(++n / u.length); return r; })));
     const cards = t.slice(7, 15).map((tx, i) => { const c = document.createElement('canvas'), w = 660, h = 864; c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); const im = tx.image; if (im && im.width > 1) { const q = Math.min(im.width, im.height); x.drawImage(im, (im.width - q) / 2, (im.height - q) / 2, q, q, 0, 0, w, w); }
       x.fillStyle = '#0B1D3A'; let f = 66; x.font = `900 ${f}px Anybody, sans-serif`; while (x.measureText(chips[i][0]).width > w - 72) { f -= 2; x.font = `900 ${f}px Anybody, sans-serif`; } x.fillText(chips[i][0], 34, w + 92); x.font = '600 38px "Instrument Sans", sans-serif'; x.fillText(chips[i][1], 36, w + 152); const k = new T.CanvasTexture(c); k.anisotropy = 8; return k; });
-    deck.setTex([]); deck.setChips(cards); Promise.all([1, 2, 3].map((i) => load(`img/h${i}.webp`).then((x) => { if (x !== blank) deck.addTex(i, x); })));
+    deck.setTex([]); deck.setChips(cards); Promise.all([1, 2, 3].map((i) => load(`${img}h${i}.webp`).then((x) => { if (x !== blank) deck.addTex(i, x); })));
     sh.uArtT.value = t[0]; S.forEach((s, i) => { s.u.uF.value = t[1 + i]; }); tex.w = t.slice(7);
   }
-  return { init, resize, frame, S, slower() { if (qual < .5) return; qual *= .78; resize(); }, fire: (a, to, t) => deck.fire(a, to, t), get por() { return por; } };
+  return { init, resize, frame, S, hub: (y) => deck.hub(y), layout: (l) => { lay = l; }, hit: (x, y) => deck.hit((x - .5) * W, (y - .5) * 10), get W() { return W; }, slower() { if (qual < .5) return; qual *= .78; resize(); }, fire: (a, to, t) => deck.fire(a, to, t), get por() { return por; } };
 }
