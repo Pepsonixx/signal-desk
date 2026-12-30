@@ -1,0 +1,19 @@
+name: Publish eskira3 to Neocities
+on:
+  push:
+    branches: [deploy-eskira3]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload the eskira3 folder only
+        env:
+          KEY: ${{ secrets.NEOCITIES_API_KEY }}
+        run: |
+          set -euo pipefail
+          auth=(-H "Authorization: Bearer $KEY")
+          curl -sSf "${auth[@]}" https://neocities.org/api/info | grep -q '"sitename": *"pepsonixxx"'
+          args=()
+          while IFS= read -r f; do args+=(-F "$f=@$f"); done < <(find eskira3 -type f | sort)
+          curl -sS --fail-with-body "${auth[@]}" "${args[@]}" https://neocities.org/api/upload
