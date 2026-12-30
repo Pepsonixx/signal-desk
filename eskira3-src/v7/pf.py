@@ -7,6 +7,6 @@ with sync_playwright() as p:
         m1={x['name']:x['value'] for x in cd.send('Performance.getMetrics')['metrics']};print(w,h,'cpu/',thr,'scroll',r,'script ms/s',round((m1['ScriptDuration']-m0['ScriptDuration'])*250),'layout',round((m1['LayoutDuration']+m1['RecalcStyleDuration']-m0['LayoutDuration']-m0['RecalcStyleDuration'])*250),'first MB',round(mb/1e6,2),'sw',g.evaluate('document.documentElement.scrollWidth'),er)
         if w<1000:
             g.evaluate("document.querySelector('.mw').scrollIntoView({behavior:'instant'})");g.wait_for_timeout(400)
-            print('   swipe',g.evaluate("()=>new Promise(r=>{let n=0,m=0,t0=performance.now(),l=t0;const C=document.querySelectorAll('.mc');let q=0;const iv=setInterval(()=>{q++;const e=C[Math.min(q,9)];e.click()},450);const k=t=>{n++;m=Math.max(m,t-l);l=t;t-t0>4000?(clearInterval(iv),r([Math.round(n/(t-t0)*1000),Math.round(m)])):requestAnimationFrame(k)};requestAnimationFrame(k)})"));g.wait_for_timeout(500);g.screenshot(path=f'sh/i{w}.png')
+            print('   swipe',g.evaluate("()=>new Promise(r=>{let n=0,m=0,t0=performance.now(),l=t0;const C=document.querySelectorAll('.mc');let q=0;const iv=setInterval(()=>{q++;const e=C[0];document.querySelector('.mnext').click()},450);const k=t=>{n++;m=Math.max(m,t-l);l=t;t-t0>4000?(clearInterval(iv),r([Math.round(n/(t-t0)*1000),Math.round(m)])):requestAnimationFrame(k)};requestAnimationFrame(k)})"));g.wait_for_timeout(500);g.screenshot(path=f'sh/i{w}.png')
         c.close()
     b.close()

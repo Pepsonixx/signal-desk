@@ -5,13 +5,13 @@
   const deskQ = matchMedia('(min-width:900px) and (orientation:landscape)'), phone = !deskQ.matches; deskQ.addEventListener('change', () => location.reload());
 
   /* the scene colour lives on the page itself: Safari paints its bars from it */
-  const meta = $('meta[name=theme-color]'); let page = '', metaT = 0; const setPage = (c) => { if (c === page) return; page = c; root.style.backgroundColor = document.body.style.backgroundColor = c; if (!metaT) metaT = setTimeout(() => { metaT = 0; meta.content = page; }, 70); };
+  const meta = $('meta[name=theme-color]'); let page = '', metaT = 0; const setPage = (c) => { if (c === page) return; page = c; if (phone) { $('.hero').style.background = c; return; } root.style.backgroundColor = document.body.style.backgroundColor = c; if (!metaT) metaT = setTimeout(() => { metaT = 0; meta.content = page; }, 70); };
 
   /* the swatch book: it reprints itself every 12 seconds, or when you tap it */
   const A = [
-    { bg: '#F2AE2E', ink: '#0B1D3A', bt: '#ffffff', ac: ['#C4162E', '#FFF1CF'], src: 'img/a1.webp', s: 'img/m/a1.webp' },
-    { bg: '#C4162E', ink: '#ffffff', bt: '#C4162E', ac: ['#F2AE2E', '#FCE4DF'], src: 'img/a2.webp', s: 'img/m/a2.webp' },
-    { bg: '#0062AE', ink: '#ffffff', bt: '#0062AE', ac: ['#FFFFFF', '#7AD3F7'], src: 'img/a3.webp', s: 'img/m/a3.webp' }];
+    { bg: '#F2AE2E', ink: '#0B1D3A', bt: '#ffffff', ac: ['#7AD3F7', '#FFF1CF'], src: 'img/a1.webp', s: 'img/m/a1.webp' },
+    { bg: '#C4162E', ink: '#ffffff', bt: '#C4162E', ac: ['#F06A2A', '#8E0F22'], src: 'img/a2.webp', s: 'img/m/a2.webp' },
+    { bg: '#0062AE', ink: '#ffffff', bt: '#0062AE', ac: ['#0B1D3A', '#00A3DA'], src: 'img/a3.webp', s: 'img/m/a3.webp' }];
   const show = $('.show'), fan = $('.fan'), S = $$('.s'), hero = $('.hero'), riv = $('.riv'), src = (a) => (phone ? a.s : a.src); let ground = $('.ground'), now = 0, shown = 0, turn = 0, busy = false, ink = '', ink2 = '', inHero = true, rolled = 0;
   const setInk = (c) => { if (c !== ink) { ink = c; root.style.setProperty('--ink', c); } }, setInk2 = (c) => { if (c !== ink2) { ink2 = c; root.style.setProperty('--ink2', c); } };
   const load = (n) => A[n].ok || (A[n].ok = (() => { const i = new Image(); i.src = src(A[n]); return i.decode().catch(() => {}); })()); A[0].ok = Promise.resolve();
@@ -20,7 +20,7 @@
     S.forEach((s, i) => { const f = $(turn % 2 ? '.fb img' : '.fa img', s); f.removeAttribute('srcset'); f.src = src(a); s.style.setProperty('--d', Math.abs(i - from)); s.style.setProperty('--y', turn * 180 + 'deg'); }); riv.style.setProperty('--rv', turn * 90 + 'deg');
     /* three rings of colour run out from the rivet: two inks, then the new page */
     const h = hero.getBoundingClientRect(), r = riv.getBoundingClientRect(), x = r.left - h.left + r.width / 2, y = r.top - h.top + r.height / 2, z = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y)) / 47; ground.style.cssText = `left:${x}px;top:${y}px`;
-    ground.innerHTML = [...a.ac, a.bg].map((c, k) => `<i style="background:${c};--k:${k}"></i>`).join(''); void ground.offsetWidth; ground.classList.add('go'); for (const i of ground.children) i.style.transform = `scale(${z})`; now = n;
+    ground.innerHTML = [...a.ac, a.bg].map((c, k) => `<i style="background:${c};--k:${k}"></i>`).join(''); void ground.offsetWidth; ground.classList.add('run'); for (const i of ground.children) i.style.transform = `scale(${z})`; now = n;
     setTimeout(() => { root.style.setProperty('--bt', a.bt); if (inHero) { setInk(a.ink); ink2 = ''; setInk2(a.ink); } }, calm ? 0 : 420);
     setTimeout(() => { shown = n; if (inHero) setPage(a.bg); const g = document.createElement('div'); g.className = 'ground'; g.setAttribute('aria-hidden', 'true'); ground.replaceWith(g); ground = g; busy = false; load((n + 1) % A.length); }, calm ? 60 : 1240);
   }
@@ -36,7 +36,9 @@
   /* copy the address: the button turns into a tick */
   const mail = $('.mail'); mail.addEventListener('click', async () => { try { await navigator.clipboard.writeText(mail.dataset.m); } catch (e) { location.href = 'mailto:' + mail.dataset.m; return; } mail.classList.add('ok'); $('#say').textContent = 'Adresa je zkopírovaná.'; buzz(12); setTimeout(() => { mail.classList.remove('ok'); $('#say').textContent = ''; }, 1800); });
   const title = document.title, fav = $('#fav'); document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'Bez vás je to černobílé' : title; fav.href = document.hidden ? 'favicon-away.svg' : 'favicon.svg'; });
-  const hio = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); hio.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.hw').forEach((h) => hio.observe(h));
+  const hio = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); hio.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.hw,.rv').forEach((h) => hio.observe(h));
+  /* the enquiry writes itself into an e-mail */
+  const ask = $('.ask'); ask.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(ask), co = d.getAll('co'), t = (d.get('t') || '').trim(); buzz(9); location.href = 'mailto:marie@eskira.cz?subject=' + encodeURIComponent('Poptávka' + (co.length ? ': ' + co.join(', ') : '')) + '&body=' + encodeURIComponent('Dobrý den,\n\n' + (co.length ? 'potřebuji: ' + co.join(', ') + '\n' : '') + (t ? t + '\n' : '') + '\nDěkuji'); });
   document.addEventListener('touchstart', () => {}, { passive: true });
   const maps = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'https://maps.apple.com/?q=ESKIRA&address=' + encodeURIComponent('Mirovická 1712/5, 182 00 Praha 8') : $('#map').href; $('#map').href = maps; $$('.mapl').forEach((a) => { a.href = maps; });
 
@@ -122,31 +124,35 @@
 
   /* ------------------------------------------------ phone: nothing here follows the scroll frame by frame */
   function mobile() {
-    const sec = $('.mw'), track = $('.mt'), C = $$('.mc'), num = $('.mn span'), bar = $('.bar i'), mh = $('.mh'), dock = $('.dock'), con = $('.con'), N = C.length; let i = 0, w = 0;
-    $('.cg').remove(); con.style.background = '#0062AE'; $('.end').style.setProperty('--es', '4deg');
-    const warm = (k) => { const c = C[k]; if (c && !c.w) { c.w = 1; $$('img[loading=lazy]', c).forEach((n) => { n.loading = 'eager'; }); } };
-    const place = (d = 0) => { track.style.transform = `translate3d(${-i * w + d}px,0,0)`; };
-    const go = (k, quiet) => { k = cl(k, 0, N - 1); if (k !== i) buzz(6); i = k; C.forEach((c, n) => { c.classList.toggle('on', n === i); c.classList.toggle('near', Math.abs(n - i) === 1); }); place(); num.textContent = i + 1; sec.style.setProperty('--mp', C[i].dataset.pale); warm(i); warm(i + 1); warm(i + 2); if (!quiet) tint(); };
-    const size = () => { w = C[1].offsetLeft - C[0].offsetLeft; track.style.transition = 'none'; place(); void track.offsetWidth; track.style.transition = ''; }; size(); go(0, true); addEventListener('resize', size); addEventListener('load', () => { size(); warm(0); warm(1); });
-    /* the card follows the finger; any sideways move at all lands on the next one */
-    let x0 = null, y0 = 0, d = 0, side = false, moved = false; track.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; y0 = e.clientY; d = 0; side = moved = false; });
-    track.addEventListener('pointermove', (e) => { if (x0 === null) return; d = e.clientX - x0; if (!side) { if (Math.abs(d) < 5 || Math.abs(d) < Math.abs(e.clientY - y0)) return; side = moved = true; try { track.setPointerCapture(e.pointerId); } catch (x) {} track.classList.add('drag'); } place((i === 0 && d > 0) || (i === N - 1 && d < 0) ? d * .3 : d); });
-    const drop = (e) => { if (x0 === null) return; x0 = null; track.classList.remove('drag'); if (side) go(i + (d < 0 ? 1 : -1)); side = false; }; track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop); track.addEventListener('dragstart', (e) => e.preventDefault());
-    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } const c = e.target.closest('.mc'); if (!c) return; const k = C.indexOf(c); k === i ? detail(c) : go(k); });
-    track.addEventListener('focusin', (e) => { const k = C.indexOf(e.target.closest('.mc')); if (k >= 0 && k !== i && e.target.matches(':focus-visible')) go(k); }); addEventListener('keydown', (e) => { if (/Arrow(Left|Right)/.test(e.key) && track.contains(document.activeElement)) go(i + (e.key === 'ArrowRight' ? 1 : -1)); });
+    const sec = $('.mw'), track = $('.mt'), C = $$('.mc'), G = $$('.mg i'), pz = $('.mpz'), con = $('.con'), N = C.length, half = N / 2; let i = 0, w = 1;
+    $('.cg').remove(); con.style.background = '#0062AE'; $('.end').style.setProperty('--es', '4deg'); sec.classList.add('live', 'held');
+    const warm = (k) => { const c = C[(k + N) % N]; if (!c.w) { c.w = 1; $$('img[loading=lazy]', c).forEach((n) => { n.loading = 'eager'; n.decode?.().catch(() => {}); }); } };
+    const rel = (k) => ((k - i + N + half) % N + N) % N - half;
+    /* only the shown job and its two neighbours exist on screen */
+    const lay = (d = 0, move = true) => C.forEach((c, k) => { const r = rel(k), v = Math.abs(r) <= 1; c.classList.toggle('m', move && v && c.r !== undefined && Math.abs(c.r) <= 1 && Math.abs(r - c.r) <= 1); c.classList.toggle('v', v); c.style.transform = v ? `translate3d(${r * w + d}px,0,0)` : ''; c.r = r; });
+    const go = (k) => { i = (k + N) % N; lay(); C.forEach((c, n) => { c.classList.toggle('on', n === i); c.inert = n !== i; }); G.forEach((g, n) => { g.className = n < i ? 'd' : ''; }); void G[i].offsetWidth; G[i].className = 'n'; sec.style.setProperty('--mfg', getComputedStyle(C[i]).getPropertyValue('--fg')); warm(i); warm(i + 1); warm(i - 1); };
+    /* it moves on after 3.6 s, waits while touched, hidden, out of view or stopped */
+    const why = new Set(['away']), hold = (n, b) => { b ? why.add(n) : why.delete(n); sec.classList.toggle('held', why.size > 0); };
+    sec.addEventListener('animationend', (e) => { if (e.animationName === 'fill') go(i + 1); });
+    new IntersectionObserver((l) => hold('away', l[l.length - 1].intersectionRatio < .6), { threshold: [0, .6, 1] }).observe(sec); document.addEventListener('visibilitychange', () => hold('tab', document.hidden));
+    pz.addEventListener('click', () => { const b = pz.getAttribute('aria-pressed') !== 'true'; pz.setAttribute('aria-pressed', b); pz.setAttribute('aria-label', b ? 'Spustit posouvání' : 'Zastavit posouvání'); hold('stop', b); buzz(5); });
+    const size = () => { w = sec.clientWidth; lay(0, false); }; size(); go(0); addEventListener('resize', size); addEventListener('load', () => { warm(0); warm(1); warm(2); });
+    /* tap right or left, or swipe: any sideways move at all lands on the next one */
+    let x0 = null, y0 = 0, t0 = 0, d = 0, side = false; track.addEventListener('pointerdown', (e) => { if (e.button) return; x0 = e.clientX; y0 = e.clientY; t0 = e.timeStamp; d = 0; side = false; hold('hand', true); });
+    track.addEventListener('pointermove', (e) => { if (x0 === null) return; d = e.clientX - x0; if (!side) { if (Math.abs(d) < 5 || Math.abs(d) < Math.abs(e.clientY - y0)) return; side = true; try { track.setPointerCapture(e.pointerId); } catch (x) {} } lay(d, false); });
+    const drop = (e) => { if (x0 === null) return; const tap = e.type === 'pointerup' && !side && Math.hypot(e.clientX - x0, e.clientY - y0) < 9 && e.timeStamp - t0 < 350; x0 = null; hold('hand', false); if (side) { void track.offsetWidth; go(i + (d < 0 ? 1 : -1)); buzz(6); } else if (tap) { go(i + (e.clientX > w * .34 ? 1 : -1)); buzz(6); } side = false; }; track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop); track.addEventListener('dragstart', (e) => e.preventDefault()); track.addEventListener('contextmenu', (e) => e.preventDefault());
+    $('.mprev').addEventListener('click', () => { go(i - 1); buzz(6); }); $('.mnext').addEventListener('click', () => { go(i + 1); buzz(6); }); sec.addEventListener('keydown', (e) => { if (/Arrow(Left|Right)/.test(e.key)) go(i + (e.key === 'ArrowRight' ? 1 : -1)); }); sec.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold('focus', true); }); sec.addEventListener('focusout', () => hold('focus', false));
     /* services */
     const B = $$('.macc button'); B[0].closest('li').querySelector('.mp').classList.add('open'); B.forEach((b) => b.addEventListener('click', () => { const was = b.getAttribute('aria-expanded') === 'true'; B.forEach((o) => { const v = o === b && !was; o.setAttribute('aria-expanded', v); o.closest('li').querySelector('.mp').classList.toggle('open', v); }); buzz(5); }));
     /* sheet from the bottom */
-    const sh = $('.sheet'), sb = $('.sb'), menu = $('.s-menu'), work = $('.s-work'); let back = false;
-    const open = (w2) => { menu.hidden = w2; work.hidden = !w2; sh.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('up'))); buzz(8); }, close = () => { if (!sh.open) return; sh.classList.remove('up'); sb.style.transform = ''; setTimeout(() => sh.close(), 280); };
-    $('#mm').addEventListener('click', () => open(false)); $('.sx').addEventListener('click', close); sh.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); sh.addEventListener('click', (e) => { if (e.target === sh) close(); });
-    $$('.s-menu>a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const t = $(a.getAttribute('href')); sh.classList.remove('up'); setTimeout(() => { sh.close(); t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }, 200); }));
-    const detail = (c) => { $('h3', work).textContent = c.dataset.n; $('.who', work).textContent = c.dataset.w; $('.tx', work).textContent = c.dataset.t; $('.btn', work).href = 'mailto:marie@eskira.cz?subject=' + encodeURIComponent('Něco jako ' + c.dataset.n); open(true); };
+    const sh = $('.sheet'), sb = $('.sb'), work = $('.s-work'); const close = () => { if (!sh.open) return; sh.classList.remove('up'); sb.style.transform = ''; setTimeout(() => { sh.close(); hold('sheet', false); }, 280); };
+    $('.mdet').addEventListener('click', () => { const c = C[i]; $('h3', work).textContent = c.dataset.n; $('.who', work).textContent = c.dataset.w; $('.tx', work).textContent = c.dataset.t; $('.btn', work).href = 'mailto:marie@eskira.cz?subject=' + encodeURIComponent('Něco jako ' + c.dataset.n); hold('sheet', true); sh.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('up'))); buzz(8); });
+    $('.sx').addEventListener('click', close); sh.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); sh.addEventListener('click', (e) => { if (e.target === sh) close(); });
     let sy = null, st = 0; sb.addEventListener('pointerdown', (e) => { if (e.target.closest('a,button')) return; sy = e.clientY; st = e.timeStamp; sb.setPointerCapture(e.pointerId); }); sb.addEventListener('pointermove', (e) => { if (sy === null) return; sb.classList.add('drag'); sb.style.transform = `translateY(${Math.max(0, e.clientY - sy)}px)`; }); const let2 = (e) => { if (sy === null) return; const m = e.clientY - sy, q = m / Math.max(1, e.timeStamp - st); sy = null; sb.classList.remove('drag'); if (m > 90 || q > .5) close(); else sb.style.transform = ''; }; sb.addEventListener('pointerup', let2); sb.addEventListener('pointercancel', let2);
-    /* scroll only switches things on and off */
-    let H = 1, V = 1, ws = 0, we = 0, ks = 0, ly = 0, q = false; const meas = () => { const y = scrollY, a = (e) => e.getBoundingClientRect().top + y; V = innerHeight; H = document.documentElement.scrollHeight - V; ws = a(sec); we = ws + sec.offsetHeight; ks = a(con); }; meas(); addEventListener('load', meas); addEventListener('resize', meas); document.fonts?.ready.then(meas); setTimeout(meas, 1500);
-    function tint() { const y = scrollY + V * .5; setPage(y < ws ? A[shown].bg : y < we ? C[i].dataset.pale : y < ks ? '#ffffff' : '#0062ae'); inHero = y < ws; }
-    const upd = () => { q = false; const y = scrollY; bar.style.transform = `scaleX(${cl(y / H)})`; dock.classList.toggle('on', y > V * .55 && y + V * .75 < ks); if (Math.abs(y - ly) > 6) { mh.classList.toggle('on', y < ly && y > V * .9); ly = y; } tint(); }; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
+    /* the bar below shows where you are; the line above how far */
+    const D = $$('.dock a[href^="#"]').map((a) => [a, $(a.getAttribute('href'))]), at = new IntersectionObserver((l) => l.forEach((x) => { const a = D.find((q) => q[1] === x.target)[0]; x.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' }); D.forEach((q) => at.observe(q[1]));
+    const bar = $('.bar'); let q = false, H = 1; const meas = () => { H = Math.max(1, root.scrollHeight - innerHeight); }; meas(); addEventListener('load', meas); addEventListener('resize', meas); setTimeout(meas, 1500);
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; bar.style.setProperty('--pg', cl(scrollY / H).toFixed(4)); }); } }, { passive: true });
     new IntersectionObserver((l) => $('.end').style.setProperty('--es', l[0].isIntersecting ? '18.5deg' : '4deg'), { threshold: .35 }).observe($('.end'));
   }
 })();
