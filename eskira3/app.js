@@ -67,6 +67,7 @@
   /* the enquiry writes itself into an e-mail */
   const ask = $('.ask'); ask.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(ask), co = d.getAll('co'), t = (d.get('t') || '').trim(); buzz(9); location.href = 'mailto:marie@eskira.cz?subject=' + encodeURIComponent('Poptávka' + (co.length ? ': ' + co.join(', ') : '')) + '&body=' + encodeURIComponent('Dobrý den,\n\n' + (co.length ? 'potřebuji: ' + co.join(', ') + '\n' : '') + (t ? t + '\n' : '') + '\nDěkuji'); });
   document.addEventListener('touchstart', () => {}, { passive: true });
+  $('.yr').textContent = Math.max(2026, new Date().getFullYear());
   const maps = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'https://maps.apple.com/?q=ESKIRA&address=' + encodeURIComponent('Mirovická 1712/5, 182 00 Praha 8') : $('#map').href; $('#map').href = maps; $$('.mapl').forEach((a) => { a.href = maps; });
 
   /* the tape: scrolling pulls it faster, a hand on it stops it */

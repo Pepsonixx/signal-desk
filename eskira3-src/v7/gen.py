@@ -107,7 +107,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="cta"><button class="btn mail" type="button" data-m="marie@eskira.cz"><span>marie@eskira.cz</span><span aria-hidden="true">Zkopírováno</span></button><a class="btn out" href="mailto:marie@eskira.cz?subject=Poptávka"><span>Otevřít e-mail</span></a><a class="btn out tel" href="tel:+420284681628"><span>+420 284 681 628</span></a></div>
 <p class="more"><a class="ln" href="eskira.vcf">Uložit do kontaktů</a><a class="ln" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mirovick%C3%A1%201712%2F5%2C%20Praha%208">Ukázat na mapě</a></p>
 <ul class="ppl">{ppl}</ul>
-<footer><p>ESKIRA s.r.o., Mirovická 1712/5, 182 00 Praha 8<br>IČ 27115682, DIČ CZ27115682, C 97410 Městský soud v Praze</p><p>Foto produktů Vít Mádr<br>Fotky ovoce a koření Pexels a Unsplash, malované ovoce USDA</p></footer>
+<footer><p>ESKIRA s.r.o., Mirovická 1712/5, 182 00 Praha 8<br>IČ 27115682, DIČ CZ27115682, C 97410 Městský soud v Praze</p><p>Foto produktů Vít Mádr<br>Fotky ovoce a koření Pexels a Unsplash, malované ovoce USDA<br>Web Josef Kolář, © <span class="yr">2026</span></p></footer>
 <div class="end" aria-hidden="true">{''.join(f'<span data-k="{i}" style="--i:{i-2.5};--c:{c};--t:{t(i)}">{L[i]}</span>' for i,c in enumerate(fc))}</div></section>
 </main>
 <div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
@@ -118,7 +118,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?21" defer></script>
+<script src="app.js?22" defer></script>
 </body>
 </html>''')
 import re as _q
