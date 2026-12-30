@@ -10,7 +10,7 @@
   const bar0 = (c, t) => { root.style.setProperty('--sbb', c); root.style.setProperty('--sbt', t || (lum(c) > .5 ? '#0B1D3A' : '#ffffff')); }; let barC = ''; const setBar = (c, t) => { if (c === barC) return; barC = c; bar0(c || page, t); };
   const meta = $('meta[name=theme-color]'); let page = '', metaT = 0; const setPage = (c) => { if (c === page) return; page = c; if (phone) { $('.hero').style.background = c; return; } root.style.backgroundColor = document.body.style.backgroundColor = c; if (!barC) bar0(c); if (!metaT) metaT = setTimeout(() => { metaT = 0; meta.content = page; }, 70); };
 
-  /* the swatch book: it reprints itself every 12 seconds, or when you tap it */
+  /* the swatch book: it reprints itself every 6.7 seconds, or when you tap it */
   const A = [
     { bg: '#F2AE2E', ink: '#0B1D3A', bt: '#ffffff', ac: ['#7AD3F7', '#FFF1CF'], src: 'img/a1.webp', s: 'img/m/a1.webp' },
     { bg: '#C4162E', ink: '#ffffff', bt: '#C4162E', ac: ['#F06A2A', '#8E0F22'], src: 'img/a2.webp', s: 'img/m/a2.webp' },
@@ -27,7 +27,7 @@
     setTimeout(() => { root.style.setProperty('--bt', a.bt); setInk(a.ink); navInk(); }, calm ? 0 : 420);
     setTimeout(() => { shown = n; if (inHero) setPage(a.bg); navInk(); const g = document.createElement('div'); g.className = 'ground'; g.setAttribute('aria-hidden', 'true'); ground.replaceWith(g); ground = g; busy = false; load((n + 1) % A.length); }, calm ? 60 : 1240);
   }
-  let clock = 0; const tick = () => { clearTimeout(clock); if (!calm) clock = setTimeout(() => { if (!document.hidden && scrollY < innerHeight * .4) reprint(0); tick(); }, 12000); }; tick(); addEventListener('load', () => setTimeout(() => load(1), 600));
+  let clock = 0; const tick = () => { clearTimeout(clock); if (!calm) clock = setTimeout(() => { if (!document.hidden && scrollY < innerHeight * .4) reprint(0); tick(); }, 6700); }; tick(); addEventListener('load', () => setTimeout(() => load(1), 600));
   let spv = 0, hot = -1; const sp0 = () => spv || (spv = parseFloat(getComputedStyle(show).getPropertyValue('--sp0')));
   const part = (k) => { if (rolled > .02) k = -1; if (k === hot) return; if (k >= 0 && hot >= 0) buzz(4); hot = k; S.forEach((s, i) => { const d = i - k; s.style.setProperty('--p', k < 0 || !d ? '0deg' : sgn(d) * 5.2 / Math.abs(d) + 'deg'); s.style.setProperty('--u', i === k ? '-5.5%' : '0px'); }); };
   const which = (e) => { const r = riv.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = r.top + r.height / 2 - e.clientY; return dy < 0 ? -1 : cl(Math.round(Math.atan2(dx, dy) * 57.3 / sp0() + 2.5), 0, 5); };
