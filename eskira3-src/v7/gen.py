@@ -79,7 +79,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?19">
+<link rel="stylesheet" href="style.css?21">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -111,14 +111,14 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="end" aria-hidden="true">{''.join(f'<span data-k="{i}" style="--i:{i-2.5};--c:{c};--t:{t(i)}">{L[i]}</span>' for i,c in enumerate(fc))}</div></section>
 </main>
 <div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
-<nav class="dock" aria-label="Hlavní">{tabs.replace("Náš přístup","Přístup")}</nav>
+<nav class="dock" aria-label="Hlavní">{tabs.replace("Náš přístup","Přístup")}<i class="ds" aria-hidden="true"></i></nav>
 <div class="cover" aria-hidden="true"><b></b><span></span></div>
 <div class="cur" aria-hidden="true"><svg class="ca" viewBox="0 0 24 24"><path d="M3.200 2.900 20.600 10.200a1 1 0 0 1-.1 1.900l-6.700 1.900-2 6.700a1 1 0 0 1-1.900.1L2.500 3.600a.6.600 0 0 1 .7-.7Z"/></svg><i class="ct"></i><svg class="cd" viewBox="0 0 44 24"><path d="M12 4 4 12l8 8M32 4l8 8-8 8"/></svg><svg class="cr" viewBox="0 0 32 32"><path d="M27 16a11 5.500 0 1 1-5-4.600M22 6.500v5.200h-5.200"/></svg><b class="co"></b></div>
 <dialog class="sheet" aria-label="Detail práce"><div class="sb"><div class="sg"><i></i><button type="button" class="sx" aria-label="Zavřít">{ico("M6 6l12 12M18 6 6 18")}</button></div>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?19" defer></script>
+<script src="app.js?21" defer></script>
 </body>
 </html>''')
 import re as _q

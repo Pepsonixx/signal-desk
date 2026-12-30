@@ -76,8 +76,6 @@
     const go = () => { if (on && !run) { run = true; lt = performance.now(); ly = scrollY; requestAnimationFrame(step); } }; new IntersectionObserver((l) => { on = l[0].isIntersecting; T.forEach((t) => (on ? t.an.play() : t.an.pause())); go(); }).observe($('.cli')); addEventListener('scroll', go, { passive: true });
     T.forEach((t) => { const h = (b) => () => { t.hold = b; go(); }; t.el.addEventListener('pointerenter', h(true)); for (const n of ['pointerleave', 'pointercancel']) t.el.addEventListener(n, h(false)); t.el.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') h(false)(); }); }); fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit); }
 
-  /* wide buttons stay put; a small swatch book rises inside them instead */
-  const FB = $$('.cta .btn, .ask .btn'); FB.forEach((el) => { const f = document.createElement('i'); f.className = 'bf'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<u></u>'.repeat(6); [...f.children].forEach((u, i) => u.style.setProperty('--i', i)); el.append(f); let t = 0; el.addEventListener('pointerdown', () => { clearTimeout(t); el.classList.add('pr'); }, { passive: true }); el.addEventListener('pointerup', () => { t = setTimeout(() => el.classList.remove('pr'), 700); }); el.addEventListener('pointercancel', () => el.classList.remove('pr')); });
   if (phone) return mobile();
 
   /* the box */
@@ -174,8 +172,6 @@
     const spring = () => { let live = false; for (const m of M) { m.vx = (m.vx + (m.tx - m.x) * .13) * .76; m.vy = (m.vy + (m.ty - m.y) * .13) * .76; m.x += m.vx; m.y += m.vy; if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > .05) live = true; else if (!m.tx && !m.ty) m.x = m.y = 0; m.el.style.translate = m.x || m.y ? `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px` : ''; m.sp.style.translate = m.x || m.y ? `${(m.x * .45).toFixed(2)}px ${(m.y * .45).toFixed(2)}px` : ''; } if (live) requestAnimationFrame(spring); else mr = false; };
     addEventListener('pointermove', (e) => { let go1 = false; for (const m of M) { if (!m.r) { const b = m.el.getBoundingClientRect(); m.r = { x: b.left - m.x + b.width / 2, y: b.top - m.y + b.height / 2, w: b.width / 2, h: b.height / 2 }; } const dx = e.clientX - m.r.x, dy = e.clientY - m.r.y, on = m.r.w && Math.abs(dx) < m.r.w + 70 && Math.abs(dy) < m.r.h + 60, nx = on ? dx * .32 : 0, ny = on ? dy * .42 : 0; if (nx !== m.tx || ny !== m.ty) { m.tx = nx; m.ty = ny; go1 = true; } } if (go1 && !mr) { mr = true; requestAnimationFrame(spring); } }, { passive: true });
     $$('.btn').forEach((el) => { const at = (e) => { const b = el.getBoundingClientRect(); el.style.setProperty('--fx', e.clientX - b.left + 'px'); el.style.setProperty('--fy', e.clientY - b.top + 'px'); }; el.addEventListener('pointerenter', at); el.addEventListener('pointerleave', at); });
-    /* the hand sets how far the small swatch book in a button opens */
-    FB.forEach((el) => el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); el.style.setProperty('--o', (.35 + .55 * cl((e.clientX - b.left) / b.width)).toFixed(3)); }, { passive: true }));
   }
   if (fine) import('./lenis.js').then((m) => { lenis = new m.default({ lerp: .11 }); root.style.scrollBehavior = 'auto'; const r = (t) => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }).catch(() => {});
 
@@ -219,10 +215,25 @@
     $('.sx').addEventListener('click', close); sh.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); sh.addEventListener('click', (e) => { if (e.target === sh) close(); });
     let sy = null, st = 0; sb.addEventListener('pointerdown', (e) => { if (e.target.closest('a,button')) return; sy = e.clientY; st = e.timeStamp; sb.setPointerCapture(e.pointerId); }); sb.addEventListener('pointermove', (e) => { if (sy === null) return; sb.classList.add('drag'); sb.style.transform = `translateY(${Math.max(0, e.clientY - sy)}px)`; }); const let2 = (e) => { if (sy === null) return; const m = e.clientY - sy, q = m / Math.max(1, e.timeStamp - st); sy = null; sb.classList.remove('drag'); if (m > 90 || q > .5) close(); else sb.style.transform = ''; }; sb.addEventListener('pointerup', let2); sb.addEventListener('pointercancel', let2);
     /* the bar below shows where you are; the line above how far */
-    const P = [$('.why'), $('.ms'), $('.mk'), $('.cli'), $('.how'), con], Z = P.map((e, k) => [e, k]).concat([[sec, 2]]), mark = (k, b) => (b ? T[k].setAttribute('aria-current', 'true') : T[k].removeAttribute('aria-current')), at = new IntersectionObserver((l) => l.sort((p, q) => p.isIntersecting - q.isIntersecting).forEach((x) => mark(Z.find((q) => q[0] === x.target)[1], x.isIntersecting)), { rootMargin: '-45% 0px -54% 0px' }); Z.forEach((q) => at.observe(q[0]));
+    const P = [$('.why'), $('.ms'), $('.mk'), $('.cli'), $('.how'), con], Z = P.map((e, k) => [e, k]).concat([[sec, 2]]), ds = $('.ds'), mark = (k, b) => { if (b) { T[k].setAttribute('aria-current', 'true'); ds.style.transform = `translate3d(${k * 100}%,0,0)`; ds.style.setProperty('--c', T[k].style.getPropertyValue('--c')); } else T[k].removeAttribute('aria-current'); ds.classList.toggle('on', T.some((a) => a.hasAttribute('aria-current'))); }, at = new IntersectionObserver((l) => l.sort((p, q) => p.isIntersecting - q.isIntersecting).forEach((x) => mark(Z.find((q) => q[0] === x.target)[1], x.isIntersecting)), { rootMargin: '-45% 0px -54% 0px' }); Z.forEach((q) => at.observe(q[0]));
     place = (k) => P[k].getBoundingClientRect().top + scrollY - ($('.mh').offsetHeight - 0) + 1;
     const bf = $('.bar i'); let q = false, H = 1; const meas = () => { H = Math.max(1, root.scrollHeight - innerHeight); }; meas(); addEventListener('load', meas); addEventListener('resize', meas); setTimeout(meas, 1500);
     addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; bf.style.transform = `scaleX(${(1 - cl(scrollY / H)).toFixed(4)})`; }); } }, { passive: true });
+    /* ---- small life of the phone version. Everything runs on transform and opacity */
+    root.classList.add('ph');
+    if (!calm) {
+      /* a tap leaves three inks that slide into register */
+      const ink = document.createElement('div'); ink.className = 'ink'; ink.setAttribute('aria-hidden', 'true'); ink.innerHTML = '<i></i><i></i><i></i>'; document.body.append(ink); const off = [[-13, -7], [12, -9], [1, 14]];
+      document.addEventListener('click', (e) => { if (!e.clientX && !e.clientY || e.target.closest('textarea,.sheet')) return; ink.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; [...ink.children].forEach((n, k) => { n.getAnimations().forEach((a) => a.cancel()); n.animate([{ transform: `translate(${off[k][0]}px,${off[k][1]}px) scale(.12)`, opacity: 1 }, { transform: `translate(${off[k][0] * .6}px,${off[k][1] * .6}px) scale(.7)`, opacity: 1, offset: .45 }, { transform: 'none', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(.2,.7,.3,1)' }); }); });
+      /* the fan ripples between two reprints, so it is clear the cards can be pulled */
+      let held = false; fan.addEventListener('pointerdown', () => { held = true; fan.classList.remove('wave'); }); addEventListener('pointerup', () => { held = false; }); addEventListener('pointercancel', () => { held = false; });
+      const wave = () => { if (!busy && !held && !document.hidden && scrollY < 160) { fan.classList.add('wave'); setTimeout(() => fan.classList.remove('wave'), 1300); } }; setTimeout(() => { wave(); setInterval(wave, 6700); }, 3900);
+      /* the logo folds while the page moves and springs open when it stops */
+      const lg = $('.mh .logo'); let ls = 0, y1 = scrollY; addEventListener('scroll', () => { if (Math.abs(scrollY - y1) > 24) lg.classList.add('shut'); clearTimeout(ls); ls = setTimeout(() => { y1 = scrollY; lg.classList.remove('shut'); }, 160); }, { passive: true });
+      /* parts that wait for you to reach them */
+      $$('.ck label').forEach((n, k) => n.style.setProperty('--n', k));
+      const see = new IntersectionObserver((l) => l.forEach((x) => { if (!x.isIntersecting) return; see.unobserve(x.target); x.target.classList.add('in'); }), { rootMargin: '0px 0px -12% 0px' }); $$('.ck,.ln').forEach((n) => see.observe(n));
+    }
     new IntersectionObserver((l) => $('.end').style.setProperty('--es', l[0].isIntersecting ? '18.5deg' : '4deg'), { threshold: .35 }).observe($('.end'));
   }
 })();
