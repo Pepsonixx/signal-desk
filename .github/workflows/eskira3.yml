@@ -23,6 +23,12 @@ jobs:
             sleep 20
           done
           test -n "$ok"
+          # pictures first in groups of 40, the page itself last, so visitors never get a page without its pictures
+          send() { curl -sS --retry 3 --retry-delay 20 --fail-with-body "${auth[@]}" "$@" https://neocities.org/api/upload; echo; }
           args=()
-          while IFS= read -r f; do args+=(-F "$f=@$f"); done < <(find eskira3 -type f | sort)
-          curl -sS --retry 3 --retry-delay 20 --fail-with-body "${auth[@]}" "${args[@]}" https://neocities.org/api/upload
+          while IFS= read -r f; do
+            args+=(-F "$f=@$f"); if [ ${#args[@]} -ge 80 ]; then send "${args[@]}"; args=(); fi
+          done < <(find eskira3 -type f ! -name '*.html' ! -name '*.js' ! -name '*.css' | sort)
+          if [ ${#args[@]} -gt 0 ]; then send "${args[@]}"; fi
+          args=(); while IFS= read -r f; do args+=(-F "$f=@$f"); done < <(find eskira3 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) | sort)
+          send "${args[@]}"
