@@ -76,6 +76,8 @@
     const go = () => { if (on && !run) { run = true; lt = performance.now(); ly = scrollY; requestAnimationFrame(step); } }; new IntersectionObserver((l) => { on = l[0].isIntersecting; T.forEach((t) => (on ? t.an.play() : t.an.pause())); go(); }).observe($('.cli')); addEventListener('scroll', go, { passive: true });
     T.forEach((t) => { const h = (b) => () => { t.hold = b; go(); }; t.el.addEventListener('pointerenter', h(true)); for (const n of ['pointerleave', 'pointercancel']) t.el.addEventListener(n, h(false)); t.el.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') h(false)(); }); }); fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit); }
 
+  /* wide buttons stay put; a small swatch book rises inside them instead */
+  const FB = $$('.cta .btn, .ask .btn'); FB.forEach((el) => { const f = document.createElement('i'); f.className = 'bf'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<u></u>'.repeat(6); [...f.children].forEach((u, i) => u.style.setProperty('--i', i)); el.append(f); let t = 0; el.addEventListener('pointerdown', () => { clearTimeout(t); el.classList.add('pr'); }, { passive: true }); el.addEventListener('pointerup', () => { t = setTimeout(() => el.classList.remove('pr'), 700); }); el.addEventListener('pointercancel', () => el.classList.remove('pr')); });
   if (phone) return mobile();
 
   /* the box */
@@ -166,12 +168,14 @@
     addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') { root.classList.remove('hascur'); return; } if (px === -99) root.classList.add('hascur'); px = e.clientX; py = e.clientY; const m = `translate3d(${px}px,${py}px,0)`; cur1.style.transform = m; if (wd) tag.style.transform = `translate3d(${px + 26}px,${py + 20}px,0)`; read(e.target); if (wd) tag.style.transform = `translate3d(${px + 26}px,${py + 20}px,0)`; }, { passive: true });
     addEventListener('pointerdown', () => cur1.classList.add('dwn')); addEventListener('pointerup', () => cur1.classList.remove('dwn')); root.addEventListener('pointerleave', () => { cur1.classList.add('off'); tag.classList.remove('on'); wd = ''; }); root.addEventListener('pointerenter', () => cur1.classList.remove('off'));
     let sc = 0; addEventListener('scroll', () => { if (!sc) sc = setTimeout(() => { sc = 0; const n = document.elementFromPoint(px, py); if (n) read(n); }, 90); }, { passive: true });
-    /* magnetic buttons: they lean to the hand before it arrives and spring back when it leaves */
-    const M = $$('.btn').map((el) => ({ el, sp: $('span', el), x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, r: null })); let mr = false;
+    /* the front page button leans to the hand before it arrives and springs back when it leaves. It stands alone, so nothing else moves with it */
+    const M = $$('.hero .btn').map((el) => ({ el, sp: $('span', el), x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, r: null })); let mr = false;
     const rect = () => M.forEach((m) => { m.r = null; }); addEventListener('scroll', rect, { passive: true }); addEventListener('resize', rect);
     const spring = () => { let live = false; for (const m of M) { m.vx = (m.vx + (m.tx - m.x) * .13) * .76; m.vy = (m.vy + (m.ty - m.y) * .13) * .76; m.x += m.vx; m.y += m.vy; if (Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.tx - m.x) + Math.abs(m.ty - m.y) > .05) live = true; else if (!m.tx && !m.ty) m.x = m.y = 0; m.el.style.translate = m.x || m.y ? `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px` : ''; m.sp.style.translate = m.x || m.y ? `${(m.x * .45).toFixed(2)}px ${(m.y * .45).toFixed(2)}px` : ''; } if (live) requestAnimationFrame(spring); else mr = false; };
     addEventListener('pointermove', (e) => { let go1 = false; for (const m of M) { if (!m.r) { const b = m.el.getBoundingClientRect(); m.r = { x: b.left - m.x + b.width / 2, y: b.top - m.y + b.height / 2, w: b.width / 2, h: b.height / 2 }; } const dx = e.clientX - m.r.x, dy = e.clientY - m.r.y, on = m.r.w && Math.abs(dx) < m.r.w + 70 && Math.abs(dy) < m.r.h + 60, nx = on ? dx * .32 : 0, ny = on ? dy * .42 : 0; if (nx !== m.tx || ny !== m.ty) { m.tx = nx; m.ty = ny; go1 = true; } } if (go1 && !mr) { mr = true; requestAnimationFrame(spring); } }, { passive: true });
-    M.forEach((m) => { const at = (e) => { const b = m.el.getBoundingClientRect(); m.el.style.setProperty('--fx', e.clientX - b.left + 'px'); m.el.style.setProperty('--fy', e.clientY - b.top + 'px'); }; m.el.addEventListener('pointerenter', at); m.el.addEventListener('pointerleave', at); });
+    $$('.btn').forEach((el) => { const at = (e) => { const b = el.getBoundingClientRect(); el.style.setProperty('--fx', e.clientX - b.left + 'px'); el.style.setProperty('--fy', e.clientY - b.top + 'px'); }; el.addEventListener('pointerenter', at); el.addEventListener('pointerleave', at); });
+    /* the hand sets how far the small swatch book in a button opens */
+    FB.forEach((el) => el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); el.style.setProperty('--o', (.35 + .55 * cl((e.clientX - b.left) / b.width)).toFixed(3)); }, { passive: true }));
   }
   if (fine) import('./lenis.js').then((m) => { lenis = new m.default({ lerp: .11 }); root.style.scrollBehavior = 'auto'; const r = (t) => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }).catch(() => {});
 

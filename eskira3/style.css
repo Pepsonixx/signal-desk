@@ -123,6 +123,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;p
 [data-s=arrow] .ca,[data-s=link] .co,[data-s=text] .ct,[data-s=drag] .cd,[data-s=turn] .cr{opacity:1;transform:none}[data-s=down] .cd,.dwn[data-s=drag] .cd{transform:scaleX(.72)}.dwn[data-s=arrow] .ca{transform:scale(.84)}.dwn[data-s=link] .co{transform:scale(.7)}.dwn[data-s=turn] .cr{transform:scale(.8)}
 /* links, buttons and logos: a round lens that turns the colours under it inside out, so the words stay readable */
 .co{width:34px;height:34px;left:-17px;top:-17px;border-radius:50%;background:#fff;transform:scale(.2)}.cur[data-s=link]{mix-blend-mode:difference}
+/* the swatch book in a wide button: it comes up from the lower edge and opens with the hand */
+.bf{position:absolute;right:50px;bottom:-14px;width:0;height:0;pointer-events:none}.bf u{position:absolute;left:-7px;bottom:0;width:14px;height:56px;border-radius:4px;background:var(--c);box-shadow:0 0 0 1px #ffffffd9;transform-origin:50% 100%;transform:translateY(72px);transition:transform .42s var(--spring)}
+.bf u:nth-child(1){--c:#7AD3F7}.bf u:nth-child(2){--c:#00B4F5}.bf u:nth-child(3){--c:#008BD6}.bf u:nth-child(4){--c:#0062AE}.bf u:nth-child(5){--c:#17489E}.bf u:nth-child(6){--c:#0B1D3A}
+.btn:focus-visible .bf u,.btn.pr .bf u,.mail.ok .bf u{transform:rotate(calc((var(--i) - 2.5)*18deg*var(--o,.9)))}@media(hover:hover) and (pointer:fine){.btn:hover .bf u{transform:rotate(calc((var(--i) - 2.5)*18deg*var(--o,.9)))}}
+@media (min-width:900px) and (orientation:landscape){.ask .bf{display:none}}
 /* fills: a hero button darkens, white ones turn sky, outlined ones fill white */
 .hero .btn{--fill:#fff}.hero .btn:hover{color:#0B1D3A}.con .btn{--fill:#BDE5F7}.con .out{--fill:#fff}
 .more{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:18px}
