@@ -1,7 +1,7 @@
 import json
 fc=['#7AD3F7','#00B5F0','#0089D0','#0062AE','#14489C','#0B1D3A']
 logo='<svg viewBox="0 0 100 64" aria-hidden="true">'+''.join(f'<rect x="42" y="4" width="16" height="66" rx="2" fill="{c}" transform="rotate({-55+22*i} 50 74)"/>' for i,c in enumerate(fc))+'</svg>'
-fav=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#fff"/>'+''.join(f'<rect x="41" y="14" width="18" height="70" rx="3" fill="{c}" transform="rotate({-55+22*i} 50 86)"/>' for i,c in enumerate(fc))+'</svg>')
+fav=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#fff"/>'+''.join(f'<rect x="43" y="26" width="14" height="50" rx="2.5" fill="{c}" transform="rotate({-55+22*i} 50 76)"/>' for i,c in enumerate(fc))+'</svg>')
 open('site/favicon.svg','w').write(fav)
 SEC=[('atelier','Ateliér','Studio'),('prace','Práce','Work'),('obal','Obal','Box'),('sluzby','Služby','Services'),('klienti','Klienti','Clients'),('kontakt','Kontakt','Contact')]
 W=[('Ovocné čaje','Fruit teas','Megafyt Pharma','Každá příchuť má vlastní vzor z ovoce a listů. V regálu drží řada pohromadě.','Every flavour has its own pattern of fruit and leaves. On the shelf, the range holds together.','#F2C230'),
