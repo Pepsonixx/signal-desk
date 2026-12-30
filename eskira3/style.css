@@ -103,3 +103,4 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;p
 @media(hover:hover) and (pointer:fine){.logo:hover rect:nth-child(odd){transform:rotate(calc(var(--i)*22deg)) translateY(-4px)}.logo:hover rect:nth-child(even){transform:rotate(calc(var(--i)*22deg)) translateY(3px)}.ln:hover{background-size:0 2px}.btn:hover{transform:translateY(-3px)}.chips button:hover{transform:translateY(-6px)}}
 /* a print shop's page should print well */
 @media print{.fan,.ground,.btn,.serv,.cli,.slides,.chips,.end,.cg,header{display:none!important}.hero,.con,footer{padding:0!important;min-height:0;color:#000;background:none;text-align:left;align-items:start}body{padding:18mm;font-size:12pt}h1,h2{font-size:30pt!important}.con{margin-top:12mm}@page{size:A5;margin:0;marks:crop}}
+@media(max-width:350px){.js .sw{padding-top:18px}.js .sw b{font-size:84px}.js .sw h3{font-size:26px;margin-top:14px}.js .sw p{font-size:15.5px;line-height:1.4}}
