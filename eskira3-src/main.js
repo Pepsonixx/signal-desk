@@ -87,8 +87,8 @@ function tickAll(now) {
   else if (k > 2) st.ctx.flip = PROJECTS - 1; else st.ctx.flip = 0;
   if (k !== fk && fk >= 0) out(fk, 1); fk = k; out(k, cl(1.25 - te * 2.1));
   const inHero = k === 0; root.classList.toggle('hero', inHero && p < .3);
-  if (inHero) { const o = cl(1.3 - p * 9); hc.style.opacity = o; hc.style.transform = `translateX(-50%) translateY(${(1 - o) * 40}px)`; hc.style.visibility = o < .02 ? 'hidden' : ''; st.active = ptr.seen && ptr.idle < 3 && !ptr.ui;
-    if (!RM && p < .04 && t - lastWave > 6.5 && st.deal > .99 && !document.hidden) reprint((Math.random() - .5) * 1.6); if (p > .1 && hs !== 0) reprint(0, 0); }
+  if (inHero) { const o = cl(1.3 - p * 9); hc.style.opacity = o; hc.style.transform = `translateX(-50%) translateY(${(1 - o) * 40}px)`; hc.style.visibility = o < .02 ? 'hidden' : ''; st.active = ptr.seen && ptr.idle < (fine ? 15 : 3) && !ptr.ui;
+    if (!RM && p < .04 && t - lastWave > 6.5 && st.deal > .99 && !(st.active && st.deck?.over >= 0) && !document.hidden) reprint((Math.random() - .5) * 1.6); if (p > .1 && hs !== 0) reprint(0, 0); }
   // background
   let A = M[k].bg, B2 = A, bt = 0; if (inHero) { A = hb.a; B2 = hb.b; bt = hb.t; const n = hb.t > .3 ? hs : -1; if (n >= 0 && n !== inkNow) { inkNow = n; ink(n); } } if (k === 2) { const n = Math.floor(st.ctx.flip); A = cols[n]; B2 = cols[Math.min(PROJECTS - 1, n + 1)]; bt = st.ctx.flip - n; } if (te > 0) { if (inHero) A = hb.b; B2 = M[k + 1].bg; bt = te; if (k === 2) A = cols[PROJECTS - 1]; } bg.draw(A, B2, bt);
   if (k === 3) { const n = p < .16 ? 0 : p < .42 ? 1 : 2; six.forEach((s, i) => s.classList.toggle('on', i === n)); }
