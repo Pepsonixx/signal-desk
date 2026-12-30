@@ -83,7 +83,7 @@ export function createGL(canvas, { mobile }) {
   R.setClearColor(0, 0);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 60), DZ = 5 / Math.tan(Math.PI / 12);
   const geo = new T.PlaneGeometry(1, 1, 64, 48), L = new T.TextureLoader();
-  let W = 16, por = false, px = 1, asp = 1.6;
+  let W = 16, por = false, px = 1, asp = 1.6, qual = 1;
   const blank = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
   const load = (u) => new Promise((ok) => { L.load(u, (t) => { t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = 8; try { R.initTexture(t); } catch (e) {} ok(t); }, undefined, () => ok(blank)); });
   const glyph = (ch) => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.font = '800 250px Outfit, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff'; x.fillText(ch, 128, 216); const t = new T.CanvasTexture(c); t.anisotropy = 8; return t; };
@@ -166,7 +166,7 @@ export function createGL(canvas, { mobile }) {
   const last = new T.Vector2(.5, .5); let tex = {}, inkFade = 0;
 
   function resize() {
-    const w = innerWidth, h = canvas.clientHeight || innerHeight; px = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75); R.setPixelRatio(px); R.setSize(w, h, false);
+    const w = innerWidth, h = canvas.clientHeight || innerHeight; px = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75) * qual; R.setPixelRatio(px); R.setSize(w, h, false);
     asp = w / h; por = asp < .85; W = 10 * asp; cam.aspect = asp; cam.position.z = DZ; cam.updateProjectionMatrix(); sh.uRes.value.set(w * px, h * px); sh.uPx.value = px;
     const ia = 1669 / 733; sh.uArt.value.set(...(asp > ia ? [1, ia / asp] : [asp / ia, 1])); iu.uAsp.value = asp; iu.uRad.value = por ? .085 : .115; sh.uCell.value = por ? .07 : .1; deck.resize(W, por);
   }
@@ -215,5 +215,5 @@ export function createGL(canvas, { mobile }) {
     deck.setTex([]); deck.setChips(cards); Promise.all([1, 2, 3].map((i) => load(`img/h${i}.webp`).then((x) => { if (x !== blank) deck.addTex(i, x); })));
     sh.uArtT.value = t[0]; S.forEach((s, i) => { s.u.uF.value = t[1 + i]; }); tex.w = t.slice(7);
   }
-  return { init, resize, frame, S, fire: (a, to, t) => deck.fire(a, to, t), get por() { return por; } };
+  return { init, resize, frame, S, slower() { if (qual < .5) return; qual *= .78; resize(); }, fire: (a, to, t) => deck.fire(a, to, t), get por() { return por; } };
 }

@@ -66,7 +66,7 @@ function reprint(from, to = (hs + 1) % STATES.length) {
   if (!RM) gsap.fromTo('.hc h1 .w', { '--s': 58 }, { '--s': 100, duration: 1.5, ease: 'elastic.out(1,.5)', stagger: .09 });
 }
 const goWork = (i) => { const y = M[2].top + (i + .18) / (PROJECTS - .6) * (M[2].h - VH * 1.4); lenis ? lenis.scrollTo(y, { duration: 2.4, force: true, easing: (t) => 1 - Math.pow(1 - t, 4) }) : scrollTo(0, y); };
-let fk = -1; const outs = secs.map((s) => $$('.wks,.cr,.six,.bx,.svw,.ch', s)); // texts leave before the swatches do
+let fN = 0, fT = 0, fk = -1; const outs = secs.map((s) => $$('.wks,.cr,.six,.bx,.svw,.ch', s)); // texts leave before the swatches do
 const out = (i, o) => outs[i].forEach((e) => { e.style.opacity = o; e.style.pointerEvents = o < .3 ? 'none' : ''; });
 
 function showWork(i) {
@@ -100,6 +100,7 @@ function tickAll(now) {
   ptr.x = lerp(ptr.x, ptr.tx, ptr.idle > 2.6 ? .03 : .22); ptr.y = lerp(ptr.y, ptr.ty, ptr.idle > 2.6 ? .03 : .22); Object.assign(st.ptr, { x: ptr.x, y: ptr.y, on });
   if (!spin.d) { spin.a += spin.v; spin.v *= .95; if (k !== 3 && k !== 4) spin.a = lerp(spin.a, 0, .1); if (k === 4) { spin.a = Math.atan2(Math.sin(spin.a), Math.cos(spin.a)); spin.a = lerp(spin.a, 0, .03); } } st.ctx.spin = spin.a;
   if (gl) gl.frame(st);
+  fN++; fT += t - (tickAll.p || t); tickAll.p = t; if (fN >= 70) { if (fT / fN > .027 && !document.hidden && gl) gl.slower(); fN = 0; fT = 0; } // keep it smooth on weaker devices
   const mp = { x: ptr.tx * innerWidth, y: (1 - ptr.ty) * innerHeight }; if (!RM) for (const q of kins) kinTick(q, t, ptr.seen && ptr.idle < 2.6 ? mp : { x: -999, y: -999 }, vel);
   if (fine) { const ov = inHero && p < .05 && st.active ? (st.deck?.over >= 0 ? 1 : st.deck?.inRing ? 2 : 0) : 0; if (tag.dataset.k !== String(ov)) { tag.dataset.k = ov; if (ov) tag.textContent = ov === 1 ? (EN ? 'Open' : 'Otevřít') : (EN ? 'Click to reprint' : 'Kliknutím přetisknete'); } tag.style.transform = `translate(${ptr.cx + 26}px,${ptr.cy + 14}px)`; const c = $('#cur'); c.style.transform = `translate(${ptr.cx}px,${ptr.cy}px) rotate(${sc * .12}deg)`; }
 }
