@@ -1,5 +1,7 @@
 // Six paper swatches (E S K I R A). Every scene only describes where each swatch should be.
 import * as T from 'three';
+import { createDeck, STATES } from './deck.js';
+export { STATES };
 T.ColorManagement.enabled = false;
 export const BLUES = ['#7AD3F7', '#00B5F0', '#0089D0', '#0062AE', '#14489C', '#0B1D3A'];
 const PRESS = ['#00AEEF', '#EC008C', '#FFE14D', '#F3F5F4', '#EC008C', '#00AEEF'];
@@ -104,17 +106,19 @@ export function createGL(canvas, { mobile }) {
   const shadow = new T.Mesh(new T.PlaneGeometry(1, 1), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { a: { value: 0 } }, vertexShader: 'varying vec2 v; void main(){ v = uv - .5; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform float a; void main(){ float d = length(v) * 2.; gl_FragColor = vec4(.02, .06, .14, a * pow(max(0., 1. - d), 1.6)); }' }));
   shadow.renderOrder = -1; scene.add(shadow);
 
+  const deck = createDeck(BLUES, (p) => p ? { len: 5.6, w: .94, py: -6.1, sp: 8 * Math.PI / 180 } : { len: 8.1, w: 2.05, py: -6.75, sp: 16.8 * Math.PI / 180 }); scene.add(deck.group);
+
   // ---------- poses ----------
   const cB = BLUES.map((c) => new T.Color(c)), cP = PRESS.map((c) => new T.Color(c)), Z = new T.Vector3(0, 0, 1), Y = new T.Vector3(0, 1, 0), X = new T.Vector3(1, 0, 0);
   const qz = (a) => new T.Quaternion().setFromAxisAngle(Z, a), qy = (a) => new T.Quaternion().setFromAxisAngle(Y, a), qx = (a) => new T.Quaternion().setFromAxisAngle(X, a);
   const base = () => ({ p: new T.Vector3(), q: new T.Quaternion(), w: 1, h: 1, bend: 0, wave: 0, twist: 0, r: .1, col: null, letter: 0, ly: 0, ls: 1, lr: 0, work: 0, face: 0, names: 0, dots: 0, shade: 0, delta: 0 });
 
   function fan(i, c) { // logo 13
-    const o = base(), k = c.open, sp = (por ? 8 : 16.8) * Math.PI / 180, a = (i - 2.5) * sp * k + (1 - k) * (i - 2.5) * .012 + Math.sin(c.time * .7 + i * .6) * .012 * k;
+    const o = base(), k = c.open, sp = (por ? 8 : 16.8) * Math.PI / 180, a = (i - 2.5) * sp * k + (1 - k) * (i - 2.5) * .012 + Math.sin(c.time * .7 + i * .6) * .012 * k * c.lt;
     const len = por ? 5.6 : 8.1, w = por ? .94 : 2.05, py = (por ? -6.1 : -6.75) + c.dy, h = S[i].hov;
     const off = len / 2 + h * (por ? .35 : .55) + (1 - k) * -.4, ang = a;
     o.p.set(Math.sin(ang) * off, py + Math.cos(ang) * off, i * .07 + h * .25); o.q.copy(qz(-ang)).multiply(qx(-h * .1));
-    o.w = w; o.h = len; o.r = .16; o.bend = h * .42 + (1 - k) * .25 + Math.sin(c.time * .9 + i) * .03; o.letter = 1; o.ls = w * .82; o.ly = len / 2 - w * .72; o.col = cB[i]; o.shade = i < 5 ? 1 : 0; o.delta = sp * k; return o;
+    o.w = w; o.h = len; o.r = .16; o.bend = h * .42 + (1 - k) * .25 + Math.sin(c.time * .9 + i) * .03 * c.lt; o.letter = c.lt; o.ls = w * .82; o.ly = len / 2 - w * .72; o.col = cB[i]; o.shade = i < 5 ? 1 : 0; o.delta = sp * k; return o;
   }
   function press(i, c) { // six rollers, the text runs between them
     const o = base(), rr = por ? .5 : .74, top = i > 2, n = i % 3, d = top ? 1 : -1;
@@ -164,7 +168,7 @@ export function createGL(canvas, { mobile }) {
   function resize() {
     const w = innerWidth, h = canvas.clientHeight || innerHeight; px = Math.min(devicePixelRatio || 1, mobile ? 1.6 : 1.75); R.setPixelRatio(px); R.setSize(w, h, false);
     asp = w / h; por = asp < .85; W = 10 * asp; cam.aspect = asp; cam.position.z = DZ; cam.updateProjectionMatrix(); sh.uRes.value.set(w * px, h * px); sh.uPx.value = px;
-    const ia = 1669 / 733; sh.uArt.value.set(...(asp > ia ? [1, ia / asp] : [asp / ia, 1])); iu.uAsp.value = asp; iu.uRad.value = por ? .085 : .115; sh.uCell.value = por ? .07 : .1;
+    const ia = 1669 / 733; sh.uArt.value.set(...(asp > ia ? [1, ia / asp] : [asp / ia, 1])); iu.uAsp.value = asp; iu.uRad.value = por ? .085 : .115; sh.uCell.value = por ? .07 : .1; deck.resize(W, por);
   }
   function frame(st) { // st: scene a, scene b, mix t, ctx per scene, pointer
     sh.uTime.value = st.time; const P = st.ptr; sh.uPtr.value.set((P.x - .5) * W, (P.y - .5) * 10);
@@ -174,14 +178,17 @@ export function createGL(canvas, { mobile }) {
     const vt = VIEW[Math.max(0, st.ctx.svc)]; let dy = vt[0] - cur.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); cur.yaw += dy * .07; cur.tilt = lerp(cur.tilt, vt[1], .07);
     // which swatch is under the pointer (fan only)
     const wx = (P.x - .5) * W, wy = (P.y - .5) * 10; st.ctx.wx = wx; st.ctx.wy = wy; st.ctx.touch = st.touch; let hit = -1;
-    if (inked && P.on) { const pv = (por ? -6.1 : -6.75) + (st.a === 6 || st.b === 6 ? st.dyEnd : 0), an = Math.atan2(wx, wy - pv), rad = Math.hypot(wx, wy - pv), sp = (por ? 8 : 16.8) * Math.PI / 180; if (rad < (por ? 6.2 : 9) && rad > 2.4) { const k = Math.round(an / sp + 2.5); if (k >= 0 && k < 6) hit = k; } }
+    const c0 = st.scene === 0 ? sm(.1, .66, st.p) : 1, open = st.scene === 0 && c0 < 1; deck.group.visible = open; S.forEach((s) => { s.m.visible = !open; }); st.ctx.lt = 1;
+    if (open) st.deck = deck.update({ time: st.time, dt: st.dt, c: c0, deal: st.deal, wx, wy, active: st.active, W });
+    if (st.scene === 0) st.ctx.lt = sm(.68, .84, st.p);
+    if (inked && P.on && !open) { const pv = (por ? -6.1 : -6.75) + (st.a === 6 || st.b === 6 ? st.dyEnd : 0), an = Math.atan2(wx, wy - pv), rad = Math.hypot(wx, wy - pv), sp = (por ? 8 : 16.8) * Math.PI / 180; if (rad < (por ? 6.2 : 9) && rad > 2.4) { const k = Math.round(an / sp + 2.5); if (k >= 0 && k < 6) hit = k; } }
     if (hit !== st.hit && hit >= 0) st.onHit(hit); st.hit = hit;
     S.forEach((s, i) => {
       s.hov = lerp(s.hov, hit === i ? 1 : 0, .13);
       const ca = { ...st.ctx, dy: st.a === 6 ? st.dyEnd : 0, open: st.a === 6 ? st.openEnd : st.open, p: st.a === st.scene ? st.p : 1 }, a = fns[st.a](i, ca);
       let o = a, col = a.col;
       if (st.b !== st.a && st.t > 0) {
-        const b = fns[st.b](i, { ...st.ctx, dy: st.b === 6 ? st.dyEnd : 0, open: st.b === 6 ? st.openEnd : st.open, p: 0, flip: st.b === 2 ? 0 : st.ctx.flip }), t = sm(0, 1, st.t * 1.5 - i * .1);
+        const b = fns[st.b](i, { ...st.ctx, dy: st.b === 6 ? st.dyEnd : 0, open: st.b === 6 ? st.openEnd : st.open, p: 0, lt: 1, flip: st.b === 2 ? 0 : st.ctx.flip }), t = sm(0, 1, st.t * 1.5 - i * .1);
         o = base(); o.p.lerpVectors(a.p, b.p, t); o.q.slerpQuaternions(a.q, b.q, t); same(o, a, b, t, KS);
         const arc = Math.sin(t * Math.PI); o.p.z += arc * (1.2 + i * .35); o.p.x += arc * Math.sin(i * 2.1) * .9; if (st.a !== 1 && st.b !== 1) o.twist += arc * (i % 2 ? 1.1 : -1.1); if (Math.abs(a.bend) < 1 && Math.abs(b.bend) < 1) o.bend += arc * .7;
         s.u.uCol.value.copy(a.col); s.u.uColB.value.copy(b.col); s.u.uColT.value = a.col === b.col ? 0 : t;
@@ -199,11 +206,14 @@ export function createGL(canvas, { mobile }) {
     cam.position.x = lerp(cam.position.x, (P.x - .5) * 1.1, .05); cam.position.y = lerp(cam.position.y, (P.y - .5) * .7, .05); cam.lookAt(0, 0, 0);
     R.render(scene, cam);
   }
-  async function init(names, onP) {
+  async function init(names, chips, onP) {
     S.forEach((s, i) => { s.u.uL.value = glyph('ESKIRA'[i]); s.u.uN.value = ribbon(names[i]); });
     const f = ['b_front', 'b_left', 'b_base', 'b_right', 'b_back', 'b_lid'], u = ['art', ...f, ...Array.from({ length: PROJECTS }, (_, i) => 'w' + i)]; let n = 0;
     const t = await Promise.all(u.map((x) => load(`img/${x}.webp`).then((r) => { onP(++n / u.length); return r; })));
+    const cards = t.slice(7, 15).map((tx, i) => { const c = document.createElement('canvas'), w = 660, h = 864; c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); const im = tx.image; if (im && im.width > 1) { const q = Math.min(im.width, im.height); x.drawImage(im, (im.width - q) / 2, (im.height - q) / 2, q, q, 0, 0, w, w); }
+      x.fillStyle = '#0B1D3A'; let f = 66; x.font = `900 ${f}px Anybody, sans-serif`; while (x.measureText(chips[i][0]).width > w - 72) { f -= 2; x.font = `900 ${f}px Anybody, sans-serif`; } x.fillText(chips[i][0], 34, w + 92); x.font = '600 38px "Instrument Sans", sans-serif'; x.fillText(chips[i][1], 36, w + 152); const k = new T.CanvasTexture(c); k.anisotropy = 8; return k; });
+    deck.setTex([]); deck.setChips(cards); Promise.all([1, 2, 3].map((i) => load(`img/h${i}.webp`).then((x) => { if (x !== blank) deck.addTex(i, x); })));
     sh.uArtT.value = t[0]; S.forEach((s, i) => { s.u.uF.value = t[1 + i]; }); tex.w = t.slice(7);
   }
-  return { init, resize, frame, S, get por() { return por; } };
+  return { init, resize, frame, S, fire: (a, to, t) => deck.fire(a, to, t), get por() { return por; } };
 }

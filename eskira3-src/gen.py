@@ -57,8 +57,7 @@ html=f'''<!doctype html>
 <nav id="rail" aria-label="Sekce">{rail}</nav>
 <div id="menu" hidden>{rail}</div>
 <main>
-<section id="uvod" data-scene="0" data-bg="#F3F5F4"><h1 class="back"><span class="sr" data-en="From design all the way to print">Od návrhu až po tisk</span>{kin('Od návrhu až po tisk','From design to print','d',' data-max=".27"')}{kin('Od návrhu','From design','m')}{kin('až po tisk','to print','m')}</h1>
-<div class="front lead">{t('p',*VAL)}</div><div class="front act"><a class="btn" href="#kontakt" data-en="Get a quote">Chci nabídku</a>{t('p','Přejeďte po vzorcích. Pod barvou je obal, který jsme navrhli.','Run over the swatches. Under the colour is packaging we designed.','hint')}</div></section>
+<section id="uvod" data-scene="0" data-bg="#F3F5F4"><div class="pin"><div class="hc"><h1><span class="l"><span class="w" data-en="From design">Od návrhu</span></span> <span class="l"><span class="w" data-en="to print">až po tisk</span></span></h1><div class="hrow">{t('p',*VAL)}<a class="btn" href="#kontakt" data-en="Get a quote">Chci nabídku</a></div></div></div></section>
 <section id="atelier" data-scene="1" data-bg="#0B1D3A"><h2 class="sr" data-en="The studio">Ateliér</h2><div class="back web">{t('p','Jsme rodina, která od roku 2004 kreslí obaly, knihy, časopisy a loga.','We are a family that has been drawing packaging, books, magazines and logos since 2004.')}{t('p','Mluvíte přímo s grafikem. Žádný prostředník, žádná tichá pošta.','You talk straight to the designer. No middleman, nothing lost on the way.')}{t('p','A když je návrh hotový, dovedeme ho až na papír.','And once the design is done, we take it all the way to paper.')}</div></section>
 <section id="prace" data-scene="2" data-bg="{W[0][5]}"><div class="pin"><h2 class="sr" data-en="Our work">Práce</h2><div class="front wks">{works}</div><p class="front cr">Foto: Vít Mádr</p></div></section>
 <section id="obal" data-scene="3" data-bg="#FF6B4A"><div class="pin"><h2 class="front six"><span data-en="Six letters.">Šest písmen.</span><span data-en="Six swatches.">Šest vzorků.</span><span data-en="Six sides of a box.">Šest stran krabičky.</span></h2><div class="front bx">{t('p','Tohle jsou skutečná tisková data čaje Vůně zimy pro Megafyt Pharma. Posouváním arch vytisknete a složíte. Krabičkou pak můžete otáčet.','This is the real print file of the Vůně zimy tea for Megafyt Pharma. Scroll to print the sheet and fold it. Then spin the box.')}<img class="fb" src="img/box.webp" alt="Krabička čaje Vůně zimy" loading="lazy" width="900" height="782"></div></div></section>
@@ -73,7 +72,8 @@ html=f'''<!doctype html>
 <footer class="front"><p>ESKIRA s.r.o.<br>IČ 27115682, DIČ CZ27115682<br>C 97410, Městský soud v Praze</p><a href="#uvod" data-en="Back to top">Zpět nahoru</a></footer></section>
 </main>
 <div id="cur" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11"/><path d="M20 1V39M1 20H39"/></svg></div>
-<script>window.ROWS={json.dumps(rows,ensure_ascii=False)}</script>
+<div id="tag" aria-hidden="true" data-k="0"></div>
+<script>window.CHIPS={json.dumps([[w[0],w[2]] for w in W[:8]],ensure_ascii=False)};window.ROWS={json.dumps(rows,ensure_ascii=False)}</script>
 <script src="app.js" defer></script>
 </body>
 </html>'''
