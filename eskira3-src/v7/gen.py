@@ -31,7 +31,7 @@ st=lambda n,x,y,w,d,dy,r:f'<img class="ly" src="img/l/s_{n}.webp" alt="" loading
 OB=[f'<div class="cw" id="cube">{ob("org",800,62,210,.14,-.2,16)}{ob("ani",110,40,210,.1,-.16,-14)}<div class="cube">{cube}</div>{pic("f_fruit",560,555,560,.42,.16,-20)}{ob("org",20,650,200,.62,.24,-22)}{ob("ani",980,330,170,.7,-.1,20)}</div>',
  pic('jah',610,40,400,.3,-.08,5)+pic('bez',110,330,400,.12,.04,-4)+ob('str',470,120,150,.6,-.22,-16)+ob('ice',930,640,170,.75,.16,50)+ob('mint2',40,110,130,.5,-.2,-20)+ob('str',640,730,190,.95,.2,18)+ob('ice',-60,560,140,.9,.12,-60)+ob('mint',1010,250,170,1.05,-.1,24),
  ob('pom1',-150,60,250,.1,-.1,-20)+ob('che2',1090,120,200,.16,-.16,12)+pr('teaR',.2,-.03,2)+pr('teaL',.34,.04,-2)+ob('pom2',1060,640,220,.62,.14,40)+ob('che',470,20,170,.5,-.24,-12)+ob('blu',-190,650,330,.7,.1,-8)+ob('lem',540,850,180,.95,.2,30),
- ob('shl',-120,150,200,.08,-.1,-30)+pr('aqB',.04)+pr('aqA',.18,-.02,-2)+pr('aqC',.42,.05,4)+ob('star',480,20,200,.6,-.22,24)+ob('snl',1070,140,130,.7,-.12,30)+ob('star',-150,650,290,.8,.14,-16)+ob('shl',470,870,130,.95,.12,40)+ob('snl',1040,810,90,1.1,.1,-70),
+ ob('shl',-120,150,200,.08,-.1,-30)+pr('aqA',.18,-.02,-2)+pic('aqC',545,222,540,.42,.05,3)+ob('star',470,40,190,.6,-.22,24)+ob('snl',1070,140,130,.7,-.12,30)+ob('star',-150,650,290,.8,.14,-16)+ob('shl',470,870,130,.95,.12,40)+ob('snl',1085,880,90,1.1,.1,-70),
  ob('ring',-120,60,190,.08,-.12,40)+pr('beB',.04,0,-2)+pr('beA',.2,-.03,2)+pr('beC',.42,.06,-5)+ob('bb',400,110,110,.6,-.2)+ob('bw',1070,520,190,.65,.08,60)+ob('bp',-60,760,130,.8,.12)+ob('bw',480,900,90,1,.14,-50)+ob('bb',1130,220,70,1.05,-.1),
  ob('tom',-130,20,250,.1,-.14,-12)+ob('mint',1050,110,200,.14,-.16,18)+'<div class="mag" data-m=".12,0,0"><img class="pl" src="img/p/magL.webp" alt="" loading="lazy" draggable="false"><img class="pr" src="img/p/magR.webp" alt="" loading="lazy" draggable="false"></div>'+ob('cuc',1000,690,230,.6,.14,20)+ob('mint2',-40,600,110,.75,.12,-24)+ob('tomh',290,-10,130,.6,-.22,24)+ob('tomh',540,850,170,.95,.14,-30),
  '<div class="ly fsheet" data-m=".16,0,14"><img src="img/p/flema.webp" alt="" loading="lazy" draggable="false"></div>'+ob('t1',-90,120,200,.45,-.2,80)+ob('t2',960,70,170,.7,-.26,-110)+ob('t3',1000,620,210,.42,.18,90)+ob('t4',0,740,150,.8,.24,-90)+ob('t5',160,20,110,1,-.24,140)+ob('t1',840,900,110,1.1,.2,-130),
@@ -79,7 +79,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?14">
+<link rel="stylesheet" href="style.css?15">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -113,12 +113,14 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
 <nav class="dock" aria-label="Hlavní">{tabs.replace("Náš přístup","Přístup")}</nav>
 <div class="cover" aria-hidden="true"><b></b><span></span></div>
-<div class="cur" aria-hidden="true"><svg class="ca" viewBox="0 0 24 24"><path d="M3.200 2.900 20.600 10.200a1 1 0 0 1-.1 1.900l-6.700 1.900-2 6.700a1 1 0 0 1-1.900.1L2.500 3.600a.6.600 0 0 1 .7-.7Z"/></svg><i class="ct"></i><svg class="cd" viewBox="0 0 44 24"><path d="M12 4 4 12l8 8M32 4l8 8-8 8"/></svg><svg class="cr" viewBox="0 0 32 32"><path d="M27 16a11 5.500 0 1 1-5-4.600M22 6.500v5.200h-5.200"/></svg></div>
+<div class="cur" aria-hidden="true"><svg class="ca" viewBox="0 0 24 24"><path d="M3.200 2.900 20.600 10.200a1 1 0 0 1-.1 1.900l-6.700 1.900-2 6.700a1 1 0 0 1-1.900.1L2.500 3.600a.6.600 0 0 1 .7-.7Z"/></svg><i class="ct"></i><svg class="cd" viewBox="0 0 44 24"><path d="M12 4 4 12l8 8M32 4l8 8-8 8"/></svg><svg class="cr" viewBox="0 0 32 32"><path d="M27 16a11 5.500 0 1 1-5-4.600M22 6.500v5.200h-5.200"/></svg><b class="co"></b></div>
 <dialog class="sheet" aria-label="Detail práce"><div class="sb"><div class="sg"><i></i><button type="button" class="sx" aria-label="Zavřít">{ico("M6 6l12 12M18 6 6 18")}</button></div>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?14" defer></script>
+<script src="app.js?15" defer></script>
 </body>
 </html>''')
+import re as _q
+_h=open('site/index.html').read();_h=_q.sub(r'((?:src|srcset|href)="[^"]*")',lambda k:_q.sub(r'(img/[pl]/[\w.-]+\.webp)(?!\?)',r'\1?15',k[1]),_h);open('site/index.html','w').write(_h)
 open('site/m/index.html','w').write('<!doctype html><html lang="cs"><meta charset="utf-8"><title>ESKIRA</title><script>location.replace("../"+location.hash)</script><meta http-equiv="refresh" content="0;url=../"><a href="../">ESKIRA</a></html>')

@@ -6,8 +6,9 @@
 
   /* the scene colour lives on the page itself: Safari paints its bars from it */
   const lum = (c) => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) / 255; };
-  const bar0 = (c) => { root.style.setProperty('--sbb', c); root.style.setProperty('--sbt', lum(c) > .5 ? '#0B1D3A' : '#ffffff'); };
-  const meta = $('meta[name=theme-color]'); let page = '', metaT = 0; const setPage = (c) => { if (c === page) return; page = c; if (phone) { $('.hero').style.background = c; return; } root.style.backgroundColor = document.body.style.backgroundColor = c; bar0(c); if (!metaT) metaT = setTimeout(() => { metaT = 0; meta.content = page; }, 70); };
+  /* the scrollbar sits at the right edge, where the next picture arrives first, so it changes sooner than the page */
+  const bar0 = (c, t) => { root.style.setProperty('--sbb', c); root.style.setProperty('--sbt', t || (lum(c) > .5 ? '#0B1D3A' : '#ffffff')); }; let barC = ''; const setBar = (c, t) => { if (c === barC) return; barC = c; bar0(c || page, t); };
+  const meta = $('meta[name=theme-color]'); let page = '', metaT = 0; const setPage = (c) => { if (c === page) return; page = c; if (phone) { $('.hero').style.background = c; return; } root.style.backgroundColor = document.body.style.backgroundColor = c; if (!barC) bar0(c); if (!metaT) metaT = setTimeout(() => { metaT = 0; meta.content = page; }, 70); };
 
   /* the swatch book: it reprints itself every 12 seconds, or when you tap it */
   const A = [
@@ -123,9 +124,11 @@
         const v = vv = a < 1 ? io(t2) - 1 : Math.floor(u) + f - Math.sin(6.2832 * f) / 6.2832 * .72, sk = cl(vel * .05, -4, 4);
         for (const l of L) { const p = l.i - v, on = Math.abs(p) < 1.42 && v > -1; see(l, on); if (!on) continue; warm(l.i + 1); const q = flat(p), b = p > 0 ? p * (W + H * .54) : p * W * .42, ox = p * W; l.gr.style.transform = `translate3d(${b}px,0,0)`; l.gr.style.zIndex = l.i + 1; l.h.style.transform = `translate3d(${(p > 0 ? q * W * -.3 : q * W * .1) - mx * -14}px,0,0) skewX(${-sk}deg)`; l.ob.style.transform = `translate3d(${ox}px,0,0)`; layers(l, q, W, H, 1); l.cap.style.transform = `translate3d(${ox * 1.25}px,0,0)`; l.cap.style.opacity = cl(1.5 - Math.abs(p) * 3.4); }
         setCur(Math.round(v));
+        const bi = Math.min(Math.floor(v + (W * .9 + H * .52) / (W + H * .54)), N - 1); if (s <= TL + H * .1) setBar(bi < 0 ? '' : L[bi].bg, bi < 0 ? '' : L[bi].tc);
         inHero = v < -.01; setPage(inHero ? A[shown].bg : L[Math.min(Math.floor(v + .02), N - 1)].bg); navInk(); setTab(a > .4 ? 2 : -1);
       }
     }
+    if (desk && s > TL + H * .1) { let k = SE[0]; for (const e of SE) if (y + H * .9 >= e[0]) k = e; setBar(k[1]); }
     if (s >= TL + H * .5) { let k = SE[0]; for (const e of SE) if (y + H * .4 >= e[0]) k = e; setPage(k[1]); setTab(k[2]); }
     /* past the portfolio the header steps aside on the way down and comes back on the way up */
     const so = s > TL + H * .9; if (so !== solid) { solid = so; head.classList.toggle('solid', so); } const hd = so && (dv > 2 ? true : dv < -2 ? false : hidden); if (hd !== hidden) { hidden = hd; head.classList.toggle('hid', hd); }
@@ -155,7 +158,9 @@
     /* the arrow: exact under the hand, its colour from what it lies on, its shape from what can be done there */
     const cur1 = $('.cur'), tag = $('.tag'); let px = -99, py = -99, tg = null, shape = '', cf = '', wd = '';
     const colour = (t) => { const a = t.closest('.tabs a'); if (a) return getComputedStyle(a).getPropertyValue('--t').trim(); const b = t.closest('.btn'); if (b) return b.closest('.con,.hero') ? '#0B1D3A' : '#ffffff'; const c = t.closest('.sw,.tape,.ck label,.end span'); if (c) return c.matches('.ck label') ? '#F2AE2E' : c.matches('.tape') ? (c.matches('.tb') ? '#F2AE2E' : '#0B1D3A') : getComputedStyle(c).getPropertyValue('--t').trim(); if (t.closest('textarea')) return '#0062AE'; if (t.closest('.con')) return '#F2AE2E'; if (t.closest('.show')) { const l = under(px, py); return l ? l.tc : A[now].ink; } return t.closest('.how,.why') ? '#0B1D3A' : '#0062AE'; };
-    const kind = (t) => (t.closest('#cube') ? 'turn' : t.closest('a,button,label,.fan,.end span') ? 'link' : t.closest('.pin') && rolled >= .72 ? 'drag' : t.closest('h1,h2,h3,p,dt,dd,strong,textarea') && !t.closest('.pin h3,.cap,.sw,.kin') ? 'text' : 'arrow');
+    const kind = (t) => (t.closest('#cube') ? 'turn' : t.closest('a,button,label,.fan,.end span') ? 'link' : t.closest('.pin') && rolled >= .72 ? 'drag' : t.closest('h1,h2,h3,p,dt,dd,strong,textarea') && !t.closest('.pin h3,.cap,.sw,.kin') && onText(t) ? 'text' : 'arrow');
+    /* the text bar comes only when the hand is on the letters themselves, not on the empty rest of the paragraph */
+    const rg = document.createRange(), onText = (t) => { if (t.matches('textarea')) return true; let n, o; if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(px, py); if (c) { n = c.offsetNode; o = c.offset; } } else if (document.caretRangeFromPoint) { const c = document.caretRangeFromPoint(px, py); if (c) { n = c.startContainer; o = c.startOffset; } } if (!n || n.nodeType !== 3 || !t.contains(n)) return false; rg.setStart(n, Math.max(0, o - 1)); rg.setEnd(n, Math.min(n.length, o + 1)); for (const r of rg.getClientRects()) if (px > r.left - 4 && px < r.right + 4 && py > r.top && py < r.bottom) return true; return false; };
     const read = (t) => { if (!t.closest) return; const k = kind(t); if (k !== shape) { shape = k; cur1.dataset.s = k; } if (k === 'text') cur1.style.setProperty('--h', Math.min(110, parseFloat(getComputedStyle(t).fontSize) * 1.15) + 'px'); const c = colour(t); if (c !== cf) { cf = c; cur1.style.setProperty('--cf', c); cur1.style.setProperty('--cs', c[0] === '#' && lum(c.length < 5 ? '#ffffff' : c) > .5 ? '#0B1D3A' : '#ffffff'); }
       const f = t.closest('.fan') && !t.closest('.riv') && rolled < .02 ? which({ clientX: px, clientY: py }) : -1, w = f >= 0 ? names[f] : t.closest('.riv') && rolled < .02 ? 'Přetisknout' : ''; if (w !== wd) { wd = w; tag.classList.toggle('on', !!w); if (w) tag.textContent = w; } };
     addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') { root.classList.remove('hascur'); return; } if (px === -99) root.classList.add('hascur'); px = e.clientX; py = e.clientY; const m = `translate3d(${px}px,${py}px,0)`; cur1.style.transform = m; if (wd) tag.style.transform = `translate3d(${px + 26}px,${py + 20}px,0)`; read(e.target); if (wd) tag.style.transform = `translate3d(${px + 26}px,${py + 20}px,0)`; }, { passive: true });
