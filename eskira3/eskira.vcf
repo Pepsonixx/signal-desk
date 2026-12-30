@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;ESKIRA;;;
+FN:ESKIRA s.r.o.
+ORG:ESKIRA s.r.o.
+TITLE:Grafický ateliér a tisk
+TEL;TYPE=WORK,VOICE:+420284681628
+EMAIL;TYPE=WORK:marie@eskira.cz
+ADR;TYPE=WORK:;;Mirovická 1712/5;Praha 8;;182 00;Česko
+URL:https://www.eskira.cz
+END:VCARD
