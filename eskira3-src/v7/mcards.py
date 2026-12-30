@@ -1,0 +1,10 @@
+MC=[f'<div class="cubem"><div class="cube">{cube}</div></div>'+mf('f_pear',62,2,30,30,-40,30)+mf('f_half',-3,34,30,-50,10,-40)+mf('f_front',42,54,56,60,50,30)+mf('f_bun',2,2,19,-60,-50,-80),
+ mf('1jah',49,0,47,70,-20,8)+mf('1bez',3,30,48,-70,30,-8),
+ mf('w0',3,20,94,0,40,0,'m'),
+ mf('w2',3,16,94,0,40,0,'m'),
+ mf('w3',10,2,80,0,40,0,'m'),
+ '<div class="mmag"><img class="pl" src="img/l/4l.webp" alt="" loading="lazy" draggable="false"><img class="pr" src="img/l/4r.webp" alt="" loading="lazy" draggable="false"></div>',
+ mf('5',23,16,54,0,30,24)+''.join(f'<i class="mf tri" style="left:{x}%;top:{y}%;width:{q}%;background:{c};clip-path:polygon({p});--dx:{dx}px;--dy:{dy}px;--q:{an}deg"></i>' for x,y,q,c,p,dx,dy,an in((3,22,17,'#F9A51A','0 0,100% 20%,30% 100%',-60,-30,90),(80,14,13,'#EC008C','0 40%,100% 0,70% 100%',70,-50,-120),(80,62,18,'#00AEEF','20% 0,100% 70%,0 100%',80,40,90),(4,72,13,'#fff','0 0,100% 30%,40% 100%',-70,50,-90))),
+ mf('6book',11,0,78,0,40,14),
+ mf('7',26,2,36,-30,20,-12)+mf('7peg',60,10,27,20,-190,14)+mf('s_seminko',2,62,30,-50,30,-24),
+ mf('s_parket',5,2,40,-60,-30,-20)+mf('s_ochotnici',62,0,30,60,-40,24)+mf('s_kuks',38,26,34,0,-30,8)+mf('s_mia',0,42,40,-70,10,-16)+mf('s_super',60,44,37,70,10,14)+mf('s_pony',30,60,25,-10,60,-14)+mf('s_home4',55,78,41,60,60,12)+mf('s_fytona',2,84,38,-60,60,-10)]
