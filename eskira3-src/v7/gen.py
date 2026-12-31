@@ -50,7 +50,7 @@ chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s
 assert SV[1][0]=='Digitální tisk' and SV[2][0]=='Ofsetový tisk'
 SV=[SV[0],('Tisk','','Digitální pro menší náklady, expresně i do druhého dne, do 300 g/m² a A3+. Ofsetový pro vyšší, s přímými barvami, lakem, laminem, výsekem a šitou i vázanou vazbou.',''),('Tvorba webů','','Web, který ladí s vaším logem i obaly, na počítači i v mobilu. Jak to může vypadat? Právě na jednom jste.','')]+list(SV[3:])
 subj=['Logo nebo grafika','Digitální nebo ofsetový tisk','Web','Obal nebo potisk','Časopis nebo kniha','Obraz']
-sv=''.join(f'''<li class="sw" style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><a class="ln" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat o tom</a><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
+sv=''.join(f'''<li class="sw" data-i="{i}" style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><span class="lks"><button type="button" class="ln mo">Zjistit více</button><a class="ln" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat o tom</a></span><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
 cl=' '.join(f'<li>{z(c)}{"," if i<len(CL)-1 else ""}</li>' for i,c in enumerate(CL))
 def mf(n,x,y,w,dx=0,dy=0,q=0,p='p',f=0):return f'<img class="mf{" pd" if f else ""}" src="img/{p}/{n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:{x}%;top:{y}%;width:{w}%;--dx:{dx}px;--dy:{dy}px;--q:{q}deg">'
 exec(open('mcards.py').read())
@@ -59,10 +59,11 @@ def mcard(i,s):
     n=max(len(x) for x in ti);fs=min(92/(n*.66),17.5 if len(ti)>1 else 24);nm=' '.join(ti)
     return f'<li class="mc mc{i}" style="--bg:{bg};--fg:{ink};--tc:{tc};--fs:{fs:.1f};--tl:{len(ti)}" data-n="{nm}" data-w="{who}" data-t="{txt}"><h3>{"".join(f"<span>{z(x)}</span> " for x in ti)}</h3><div class="ma">{MC[i]}</div><p class="mw1"><strong>{z(who)}</strong> {z(txt.split(". ")[0].rstrip("."))}.</p></li>'
 mcards=''.join(mcard(i,s) for i,s in enumerate(SL))
-deck=''.join(f'''<li style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><a class="mb" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat o tom</a><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
+deck=''.join(f'''<li style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><span class="lks"><button type="button" class="mb mo">Zjistit více</button><a class="mb" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat</a></span><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
 hv=len(CL)//2;tp=lambda c:''.join(f'<li>{z(x)}</li>' for x in c)
 tape=lambda c,k:f'<div class="tape {k}"><div class="tr"><ul>{tp(c)}</ul><ul aria-hidden="true">{tp(c)}</ul></div></div>'
 ico=lambda d:f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+exec(open('detail.py').read())
 WHY=[('Návrh i tisk pod jednou střechou', 'Navrhneme, vysázíme, vytiskneme. Neposíláte soubory mezi třemi firmami.'), ('Mluvíte s tím, kdo to dělá', 'Jsme rodinný ateliér. Marie a Alena navrhují, Pavel a Karel hlídají výrobu.'), ('Data, která tiskárnu nepřekvapí', 'Barvy, spadávky i výsek připravíme tak, aby první výtisk vypadal jako schválený návrh.'), ('Umíme regál v lékárně i knihu', 'Obaly pro Megafyt a Dr. Müller Pharma, časopisy, knihy, letáky i loga.'), ('Když to spěchá', 'Menší náklady tiskneme digitálně, expresně i do druhého dne.')]
 HOW=[('Napíšete nám', 'Co to má být, kolik kusů a do kdy to potřebujete.'), ('Dostanete cenu', 'Ozveme se s nabídkou a případně s lepším nápadem na papír nebo formát.'), ('Schválíte návrh', 'Pošleme návrh, zapracujeme připomínky a připravíme tisková data.'), ('Vytiskneme a předáme', 'Pohlídáme barvy i zpracování. Vy dostanete hotovou věc.')]
 ppl=''.join(f'<li><strong>{n}</strong><span>{r}</span><a class="ln" href="mailto:{m}">{m}</a></li>' for n,r,m in(('Marie Kolářová','Grafický ateliér','marie@eskira.cz'),('Alena Horáková','Grafický ateliér','horakova@eskira.cz'),('Pavel Chovanec','Výroba','pavel@eskira.cz'),('Karel Chovanec','Výroba','karel@eskira.cz')))
@@ -82,7 +83,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?33">
+<link rel="stylesheet" href="style.css?41">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -116,12 +117,13 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
 <nav class="dock" aria-label="Hlavní">{tabs.replace("Náš přístup","Přístup")}<i class="ds" aria-hidden="true"></i></nav>
 <div class="cover" aria-hidden="true"><b></b><span></span></div>
+{det}
 <div class="cur" aria-hidden="true"><svg class="ca" viewBox="0 0 24 24"><path d="M3.200 2.900 20.600 10.200a1 1 0 0 1-.1 1.900l-6.700 1.900-2 6.700a1 1 0 0 1-1.900.1L2.500 3.600a.6.600 0 0 1 .7-.7Z"/></svg><i class="ct"></i><svg class="cd" viewBox="0 0 44 24"><path d="M12 4 4 12l8 8M32 4l8 8-8 8"/></svg><svg class="cr" viewBox="0 0 32 32"><path d="M27 16a11 5.500 0 1 1-5-4.600M22 6.500v5.200h-5.200"/></svg><b class="co"></b></div>
 <dialog class="sheet" aria-label="Detail práce"><div class="sb"><div class="sg"><i></i><button type="button" class="sx" aria-label="Zavřít">{ico("M6 6l12 12M18 6 6 18")}</button></div>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?31" defer></script>
+<script src="app.js?40" defer></script>
 </body>
 </html>''')
 import re as _q
