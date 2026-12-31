@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>if(matchMedia("(min-width:900px) and (hover:hover)").matches)location.replace("pc.html"+location.search)</script>
 <title>Josef Kolar – weby pro malé podniky</title>
-<meta name="claude:search" content="Kartičkový osobní web Josefa Kolara v zelené: návrh zdarma, ceník se slevou, ukázka starého a nového webu">
-<meta name="description" content="Weby pro malé podniky v Praze. První návrh zdarma, základní web za 2 900 Kč.">
+<meta name="claude:search" content="Kartičkový osobní web Josefa Kolara v zelené: návrh zdarma, ceník, ukázka starého a nového webu">
+<meta name="description" content="Weby pro malé podniky v Praze. První návrh zdarma, základní web od 2 900 Kč.">
 <meta property="og:title" content="Josef Kolar – web pro váš podnik">
-<meta property="og:description" content="První návrh zdarma. Základní web za 2 900 Kč.">
+<meta property="og:description" content="První návrh zdarma. Základní web od 2 900 Kč.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#082117">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23082117'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='18' font-weight='900' text-anchor='middle' fill='%23c9f75d'%3EJK%3C/text%3E%3C/svg%3E">
@@ -105,6 +105,7 @@ h1>span:nth-child(2){color:var(--lime)}
 .price s{display:inline-block;position:relative;text-decoration:none;font-size:26px;color:#8fae9b;margin-top:14px}
 .price s::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;border-radius:3px;background:var(--lime);transform-origin:left;transition:transform .6s .8s var(--ease)}
 .js .price:not(.seen) s::after{transform:scaleX(0)}
+.price .od{display:block;font-size:26px;font-weight:700;line-height:1;margin-top:16px;color:var(--lime)}
 .sum{font-size:clamp(100px,33vw,156px);font-weight:800;font-stretch:78%;line-height:.92;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .price .kc{font-weight:700;color:var(--lime);font-size:20px}
 .price ul{list-style:none;margin:20px 0;text-align:left}
@@ -394,8 +395,8 @@ canvas{pointer-events:none}
   .card .dots,.swipe{display:none}
 
   .card.price{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-content:center;border-radius:240px 240px 34px 34px;padding:56px 56px 44px}
-  .price h2,.price>s,.price .sum,.price .kc{grid-column:1}
-  .price h2{grid-row:1}.price>s{grid-row:2}.price .sum{grid-row:3}.price .kc{grid-row:4}
+  .price h2,.price>.od,.price .sum,.price .kc{grid-column:1}
+  .price h2{grid-row:1}.price>.od{grid-row:2}.price .sum{grid-row:3}.price .kc{grid-row:4}
   .price ul{grid-column:2;grid-row:1/4;align-self:center}
   .price .btn{grid-column:2;grid-row:4}
 
@@ -411,7 +412,7 @@ canvas{pointer-events:none}
 
   dialog{max-width:none;width:min(1200px,calc(100% - 64px));height:calc(100% - 48px);border-radius:18px;overflow:hidden}
   .card.arch.price{border-radius:120px 120px 34px 34px}
-  .price>s{justify-self:center}
+  .price>.od{justify-self:center}
 }
 #cenik h2{word-spacing:.16em;max-width:5.4em;margin-inline:auto;text-align:center;text-wrap:balance;line-height:1.08}@media (max-height:700px){#cenik h2{font-size:28px}#cenik li{padding-block:8px;min-height:0}#cenik .card{padding-block:18px}}
 html{background:var(--forest)}
@@ -459,9 +460,9 @@ html{background:var(--forest)}
 </div></section>
 
 <section class="slot" id="cenik"><div class="card arch price" id="price">
-  <h2>Teď u mě se slevou</h2>
-  <s aria-label="původně 5 000 Kč">5 000 Kč</s>
-  <div class="sum" id="sum" aria-label="2 900 Kč">2900</div>
+  <h2>Kolik stojí web</h2>
+  <span class="od">od</span>
+  <div class="sum" id="sum" aria-label="od 2 900 Kč">2900</div>
   <div class="kc">Kč za základní web</div>
   <ul>
     <li><span>První návrh</span><b>zdarma</b></li>
@@ -1674,7 +1675,7 @@ steps.forEach((s, i) => s.onclick = () => $("dots").children[i].click());
 
 onSeen($("price"), () => {
   $("price").classList.add("seen"); if (still) return;
-  const v = {n:5000};
+  const v = {n:0};
   gsap.to(v, {n:2900, duration:1.7, delay:.25, ease:"power4.out", onUpdate:() => $("sum").textContent = Math.round(v.n / 50) * 50, onComplete:() => { gsap.fromTo("#sum", {scale:1.14}, {scale:1, duration:.8, ease:"elastic.out(1,.35)"}); if ($("sum").getBoundingClientRect().top > 0) party($("sum"), 45); }});
   gsap.from(".price li", {x:40, opacity:0, stagger:.1, delay:.5, duration:.6, ease:"back.out(2)"});
 }, .4);
