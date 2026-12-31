@@ -245,3 +245,4 @@ header{display:none}.hero,.js .hero{min-height:calc(100svh - var(--tb) - var(--d
 .chips .mouse{position:absolute;right:calc(100% + 18px);bottom:-4px;color:#0B1D3A;background:#fff;border-color:#fff;box-shadow:0 4px 16px rgba(11,29,58,.25)}}
 @media print{.cue{display:none}}
 html:not(.js) .serv{position:relative}html:not(.js) .serv .cue,html:not(.js) .chips .mouse{display:none}
+html:not(.js) header{position:absolute}
