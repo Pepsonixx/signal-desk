@@ -17,8 +17,8 @@ ST[1]=f'''{seg("pt",("Vizitky","Letáky","Brožury"),1)}
 <div class="pr-s"><i></i></div></div>
 <h3 class="pr-h" aria-live="polite"><span></span></h3>
 <div class="pr-2"><p data-k="d"><strong>Digitální tisk</strong>{z("Z počítače rovnou na papír, bez přípravy. Kus stojí pořád zhruba stejně.")}</p><p data-k="o"><strong>Ofsetový tisk</strong>{z("Barva jde z kovové desky přes gumový válec. Příprava něco stojí, pak je každý kus levnější.")}</p></div>'''
-WB=(("Jedna stránka","Vizitka firmy nebo akce",3000),("Firemní web","Zhruba pět stránek",12900),("E-shop","Zboží, košík a platby",24900))
-WX=(("Texty od nás",1500),("Druhý jazyk",1900),("Rezervace",2900))
+WB=(("Jedna stránka","Vizitka firmy nebo akce",2900),("Firemní web","Zhruba pět stránek",12900),("E-shop","Zboží, košík a platby",24900))
+WX=(("Texty od nás",500),("Druhý jazyk",1900),("Rezervace",2900))
 HO=1500
 kc=lambda n:f'{n:,}'.replace(',','\u00a0')
 ST[2]=f'''<div class="wb-v" data-m="1" aria-hidden="true">{"".join(f'<i style="--n:{i}"><u></u><s></s><s></s><b></b></i>' for i in range(7))}</div>

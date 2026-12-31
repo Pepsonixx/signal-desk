@@ -1,6 +1,6 @@
 # the English page is made from the finished Czech one, so both always have the same shape. A Czech text without a translation stops the build
 import re as _r,html as _H
-EUR={3000:120,12900:530,24900:1020,1500:60,1900:80,2900:120}   # CNB rate 24.49 of 30 Dec 2026, rounded
+EUR={500:20,12900:530,24900:1020,1500:60,1900:80,2900:120}   # CNB rate 24.49 of 30 Dec 2026, rounded
 EN={
 "O nás":"About","Služby":"Services","Reference":"Clients","Náš přístup":"Our approach","Přístup":"Approach","Kontakt":"Contact",
 "Grafický ateliér z Prahy. Kreslíme obaly, knihy, časopisy a loga.":"A design studio in Prague. We draw packaging, books, magazines and logos.",
