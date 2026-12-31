@@ -55,23 +55,27 @@ export default function ({ phone, calm, buzz }) {
   ask.addEventListener('change', (e) => { if (e.target.matches('input')) { buzz(5); write(e.target); } }); area.addEventListener('input', () => write()); write();
   /* sent: it folds in three, the ways to send it come out from behind. Closed: it unfolds again */
   let wait = false;
-  const fold = () => {
+  const slide = (d) => { if (Math.abs(d) < 2) return; const a = scrollY, t0 = performance.now(); let go = true; const stop = () => { go = false; }; addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('pointerdown', stop, { once: true }); const f = (t) => { const q = Math.max(0, Math.min(1, (t - t0) / 720)); if (!go) return; scrollTo({ top: a + d * (q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2), behavior: 'instant' }); if (q < 1) requestAnimationFrame(f); else { removeEventListener('wheel', stop); removeEventListener('pointerdown', stop); } }; requestAnimationFrame(f); };
+  const fold = (rows) => {
     /* three panels in whole pixels. The middle one reaches a little under both flaps, so no seam shows between them */
     const H = P.offsetHeight, h = Math.round(H / 3), T = [0, h, 2 * h], S = [h, h, H - 2 * h], W = document.createElement('div'), F = document.createElement('div'); W.className = 'lw'; F.className = 'lf'; W.innerHTML = '<i class="lsh"></i>'; W.append(F); W.style.cssText = `width:${P.offsetWidth}px;height:${H}px;left:${P.offsetLeft}px;top:${P.offsetTop}px`;
     F.innerHTML = T.map((y, n) => `<div class="lq" style="top:${y}px;height:${S[n]}px"><div class="lqf"></div><i class="lqb">${n ? '' : $('.l-o', P).innerHTML}</i></div>`).join('');
     $$('.lqf', F).forEach((q, n) => { const c = P.cloneNode(true); $$('.nw', c).forEach((b) => b.classList.remove('nw')); c.style.cssText = `position:absolute;left:0;top:${-T[n]}px;width:100%;height:${H}px;transform:none;box-shadow:none;margin:0`; q.append(c); });
     L.append(W); P.style.visibility = 'hidden'; const Q = $$('.lq', F), D = $('.lsh', W), ez = 'cubic-bezier(.45,.05,.3,1)', ALL = 900; Q[0].style.transformOrigin = '50% 100%'; Q[2].style.transformOrigin = '50% 0';
+    /* folded, it rises so that the letter and the strips under it stand together in the middle of this part. What would not fit on the screen, the page slides to meanwhile */
+    const w = P.offsetWidth, eh = h * .92 + w * .92 * .035, all = eh + 16 + 66 + rows * 56, a = ask.getBoundingClientRect(), l = L.getBoundingClientRect(), hd = $('header'), low = hd && !hd.classList.contains('hid') ? hd.getBoundingClientRect().bottom + 10 : 14, top = (Math.min(a.top, l.top) + Math.max(a.bottom, l.bottom) - all) / 2, dy = top + eh / 2 - (l.top + P.offsetTop + H / 2), y0 = scrollY, over = top + all + 14 - innerHeight;
+    slide(over > 0 ? Math.min(over, top - 14) : top < low ? top - low : 0);
     /* the bottom third lies flat before the top one comes over it, as with real paper. All parts last equally long, so the way back is the same film played backwards: top first, then the bottom */
     const go = (n, K, delay, duration, easing = ez) => n.animate(K, { delay, duration, endDelay: ALL - delay - duration, easing, fill: 'both' });
-    const A = [go(Q[2], { transform: ['translateZ(0px) rotateX(0deg)', 'translateZ(1px) rotateX(180deg)'] }, 0, 440), go(Q[0], { transform: ['translateZ(0px) rotateX(0deg)', 'translateZ(2px) rotateX(-180deg)'] }, 330, 440), go(W, { transform: ['rotate(var(--lr))', `translateY(${-h * .6}px) rotate(-2deg) scale(.92)`] }, 380, 520)];
+    const A = [go(Q[2], { transform: ['translateZ(0px) rotateX(0deg)', 'translateZ(1px) rotateX(180deg)'] }, 0, 440), go(Q[0], { transform: ['translateZ(0px) rotateX(0deg)', 'translateZ(2px) rotateX(-180deg)'] }, 330, 440), go(W, { transform: ['rotate(var(--lr))', `translateY(${dy}px) rotate(-2deg) scale(.92)`] }, 380, 520)];
     /* the shadow is as tall as the paper looks at every moment */
     const at = (a, t) => { a.currentTime = t; const c = Math.cos(Math.PI * a.effect.getComputedTiming().progress); a.currentTime = 0; return Math.max(0, c) * h; }, K = []; for (let t = 0; t <= ALL; t += 30) { const up = at(A[1], t), dn = at(A[0], t); K.push({ transform: `translateY(${h - up}px) scaleY(${(up + h + dn) / H})` }); }
     A.push(D.animate(K, { duration: ALL, fill: 'both' }));
-    folded = { W, Q, A }; return A[2].finished;
+    folded = { W, A }; return A[2].finished.then(() => { const y = top - (scrollY - y0); return { left: l.left + P.offsetLeft, width: w, top: y, bottom: y + eh + 6 }; });
   };
   const unfold = () => { if (!folded) return; const { W, A } = folded; folded = null; wait = true; A.forEach((a) => a.reverse()); Promise.race([Promise.all(A.map((a) => a.finished)), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}).then(() => { P.style.visibility = ''; W.remove(); wait = false; }); };
   ask.addEventListener('submit', async (e) => {
     e.preventDefault(); if (wait) return; const I = on(), v = area.value.trim(), b = $('.btn', ask), href = 'mailto:marie@eskira.cz?subject=' + E(s.textContent) + '&body=' + E(t('Dobrý den,', 'Hello,') + '\n\n' + (I.length ? t('potřebuji ', 'I need ') + list(I.map((n) => n.dataset.a)) + '.\n' : '') + (v ? v + '\n' : '') + '\n' + t('Děkuji', 'Thank you'));
-    if (cur) { shut(); return; } if (phone || calm || !L.offsetParent) { open(b, mail(href)); return; } wait = true; await fold(); wait = false; const q = folded.Q[1].getBoundingClientRect(); open(b, mail(href), { getBoundingClientRect: () => q }, unfold);
+    if (cur) { shut(); return; } if (phone || calm || !L.offsetParent) { open(b, mail(href)); return; } wait = true; const d = mail(href); const q = await fold(d.R.length); wait = false; open(b, d, { getBoundingClientRect: () => q }, unfold);
   });
 }
