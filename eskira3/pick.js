@@ -1,6 +1,6 @@
 /* every address, number and place opens a small swatch book of ways to use it, picked for the device in hand. Below that, the letter that writes itself */
 export default function ({ phone, calm, buzz }) {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, en = root.lang === 'en', t = (c, e) => (en ? e : c);
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement, en = root.dataset.l === 'en', t = (c, e) => (en ? e : c);
   const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1, ios = /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && touch), droid = /Android/.test(ua), mac = /Macintosh/.test(ua) && !ios, win = /Windows/.test(ua), hand = ios || droid;
   const E = encodeURIComponent, C = ['#7AD3F7', '#00B5F0', '#0089D0', '#0062AE', '#14489C', '#0B1D3A'], ADR = 'Mirovická 1712/5, 182 00 Praha 8', TEL = '+420 284 681 628';
   const ic = { tab: 'M7 17 17 7M9 7h8v8', app: 'M5 12h13M13 6l6 6-6 6', copy: 'M9 9h10v11H9zM15 9V4H5v11h4', ok: 'M5 13l5 5L20 7', card: 'M12 4v11M7 11l5 5 5-5M5 20h14' }, svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[n]}"/></svg>`;
