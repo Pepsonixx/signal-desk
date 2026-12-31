@@ -49,6 +49,7 @@ chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s
 # six cards for six letters: both kinds of printing share one, so that websites get their own
 assert SV[1][0]=='Digitální tisk' and SV[2][0]=='Ofsetový tisk'
 SV=[SV[0],('Tisk','','Digitální pro menší náklady, expresně i do druhého dne, do 300 g/m² a A3+. Ofsetový pro vyšší, s přímými barvami, lakem, laminem, výsekem a šitou i vázanou vazbou.',''),('Tvorba webů','','Web, který ladí s vaším logem i obaly, na počítači i v mobilu. Jak to může vypadat? Právě na jednom jste.','')]+list(SV[3:])
+SV[5]=(SV[5][0],'','Malba, pastel a vyšívané obrazy od tří výtvarníků. Díla na dotaz.','')
 subj=['Logo nebo grafika','Digitální nebo ofsetový tisk','Web','Obal nebo potisk','Časopis nebo kniha','Obraz']
 sv=''.join(f'''<li class="sw" data-i="{i}" style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><span class="lks"><button type="button" class="ln mo">Zjistit více</button><a class="ln" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat o tom</a></span><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
 cl=' '.join(f'<li>{z(c)}{"," if i<len(CL)-1 else ""}</li>' for i,c in enumerate(CL))
@@ -80,14 +81,14 @@ open('site/index.html','w').write(f'''<!doctype html>
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Eskira"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="site.webmanifest">
-<link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
+<link rel="alternate" hreflang="cs" href="./"><link rel="alternate" hreflang="en" href="en.html"><link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?46">
+<link rel="stylesheet" href="style.css?50">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
-<header><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><nav class="tabs" aria-label="Hlavní">{tabs}</nav></header>
+<header><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><nav class="lang" aria-label="Jazyk"><a href="./" hreflang="cs" lang="cs" aria-current="true" aria-label="Česky">CZ</a><a href="en.html" hreflang="en" lang="en" aria-label="English">EN</a></nav><nav class="tabs" aria-label="Hlavní">{tabs}</nav></header>
 <main>
 <section class="show" id="top"><div class="pin">
 <div class="hero"><div class="ground" aria-hidden="true"></div>
@@ -107,14 +108,14 @@ open('site/index.html','w').write(f'''<!doctype html>
 <section class="how" id="pristup">{sec(4)}<ol>{"".join(f'<li class="rv"><b aria-hidden="true">{i+1}</b><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(HOW))}</ol></section>
 <section class="cli" id="reference">{sec(3)}{tape(CL[:hv],"ta")}{tape(CL[hv:],"tb")}</section>
 <section class="con" id="kontakt"><div class="cg" aria-hidden="true"></div>{sec(5)}
-<form class="ask" novalidate><div class="ck" role="group" aria-labelledby="cok"><p id="cok">Co potřebujete?</p>{"".join(f'<label><input type="checkbox" name="co" value="{v}"><span>{v}</span></label>' for v in("Obal","Logo","Web","Leták","Časopis nebo kniha","Tisk hotových dat","Něco jiného"))}</div><label class="nt"><span>Napište nám pár slov</span><textarea name="t" rows="3" placeholder="Třeba: 500 krabiček na čaj, do konce března"></textarea></label><button class="btn" type="submit"><span>Připravit e-mail</span></button></form>
-<div class="cta"><button class="btn mail" type="button" data-m="marie@eskira.cz"><span>marie@eskira.cz</span><span aria-hidden="true">Zkopírováno</span></button><a class="btn out" href="mailto:marie@eskira.cz?subject=Poptávka"><span>Otevřít e-mail</span></a><a class="btn out tel" href="tel:+420284681628"><span>+420 284 681 628</span></a></div>
-<p class="more"><a class="ln" href="eskira.vcf">Uložit do kontaktů</a><a class="ln" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mirovick%C3%A1%201712%2F5%2C%20Praha%208">Ukázat na mapě</a></p>
+<form class="ask" novalidate><div class="ck" role="group" aria-labelledby="cok"><p id="cok">Co potřebujete?</p>{"".join(f'<label><input type="checkbox" name="co" value="{v}" data-a="{a}"><span>{v}</span></label>' for v,a in(("Obal","obal"),("Logo","logo"),("Web","web"),("Leták","leták"),("Časopis nebo kniha","časopis nebo knihu"),("Tisk hotových dat","tisk hotových dat"),("Něco jiného","něco jiného")))}</div><label class="nt"><span>Napište nám pár slov</span><textarea name="t" rows="3" placeholder="Třeba: 500 krabiček na čaj, do konce března"></textarea></label><button class="btn" type="submit"><span>Odeslat e-mailem</span></button></form>
+<div class="ltr" aria-hidden="true"><div class="lp"><div class="l-o">{logo}</div><p class="l-h"><span>Komu</span>marie@eskira.cz</p><p class="l-h"><span>Předmět</span><strong class="l-s">Poptávka</strong></p><div class="l-b"><p>Dobrý den,</p><p class="l-w">{z("klikněte, co potřebujete, a dopis se napíše sám.")}</p><p class="l-t"></p><p>Děkuji</p></div></div></div>
+<ul class="way"><li><span>E-mail</span><a class="wy" href="mailto:marie@eskira.cz?subject=Poptávka">marie@eskira.cz</a></li><li><span>Telefon</span><a class="wy" href="tel:+420284681628">+420 284 681 628</a></li><li><span>Ateliér</span><a class="wy" id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Mirovick%C3%A1%201712%2F5%2C%20Praha%208">Mirovická 1712/5, Praha 8</a></li></ul>
 <ul class="ppl">{ppl}</ul>
 <footer><p>ESKIRA s.r.o., Mirovická 1712/5, 182 00 Praha 8<br>IČ 27115682, DIČ CZ27115682, C 97410 Městský soud v Praze</p><p>Foto produktů Vít Mádr<br>Fotky ovoce a koření Pexels a Unsplash, malované ovoce USDA<br>Web Josef Kolář, © <span class="yr">2026</span></p></footer>
 <div class="end" aria-hidden="true">{''.join(f'<span data-k="{i}" style="--i:{i-2.5};--c:{c};--t:{t(i)}">{L[i]}</span>' for i,c in enumerate(fc))}</div></section>
 </main>
-<div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
+<div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><nav class="lang" aria-label="Jazyk"><a href="./" hreflang="cs" lang="cs" aria-current="true" aria-label="Česky">CZ</a><a href="en.html" hreflang="en" lang="en" aria-label="English">EN</a></nav><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
 <nav class="dock" aria-label="Hlavní">{tabs.replace("Náš přístup","Přístup")}<i class="ds" aria-hidden="true"></i></nav>
 <div class="cover" aria-hidden="true"><b></b><span></span></div>
 {det}
@@ -123,7 +124,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?46" defer></script>
+<script src="app.js?50" defer></script>
 </body>
 </html>''')
 import re as _q
@@ -139,4 +140,5 @@ def tilt(card,css):
     return _q.sub(r'(<img(?=[^>]*src="img/p/[fo]_(\w+?)(?:-s)?\.webp)[^>]*style=")',one,card)
 _h=_q.sub(r'<article class="sl .*?</article>',lambda k:tilt(k[0],'rotate:'),_h,flags=_q.S);_h=_q.sub(r'<li class="mc .*?</li>',lambda k:tilt(k[0],'--b:'),_h,flags=_q.S)
 _h=_q.sub(r'((?:src|srcset|href)="[^"]*")',lambda k:_q.sub(r'(img/[pl]/[\w.-]+\.webp)(?!\?)',r'\1?15',k[1]),_h);open('site/index.html','w').write(_h)
+exec(open('en.py').read());open('site/en.html','w').write(english(_h))
 open('site/m/index.html','w').write('<!doctype html><html lang="cs"><meta charset="utf-8"><title>ESKIRA</title><script>location.replace("../"+location.hash)</script><meta http-equiv="refresh" content="0;url=../"><a href="../">ESKIRA</a></html>')
