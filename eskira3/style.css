@@ -246,3 +246,5 @@ header{display:none}.hero,.js .hero{min-height:calc(100svh - var(--tb) - var(--d
 @media print{.cue{display:none}}
 html:not(.js) .serv{position:relative}html:not(.js) .serv .cue,html:not(.js) .chips .mouse{display:none}
 html:not(.js) header{position:absolute}
+/* small phones: a smaller letter leaves room for the words */
+@media (max-width:899px) and (max-height:620px){.deck b{font-size:min(28vw,11svh)}.deck p{font-size:16px}}

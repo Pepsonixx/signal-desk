@@ -46,7 +46,10 @@ def slide(i,s):
     return f'<article class="sl sl{i}" style="--bg:{bg};--fg:{ink};--tc:{tc};--fs:{fs:.1f};--vf:{36 if len(ti)>1 else 52}" data-ink="{ink}" data-pale="{pale}"><div class="gr"><h3 aria-label="{" ".join(ti)}">{"".join(f'<span aria-hidden="true">{ch(x)}</span> ' for x in ti)}</h3></div><div class="ob">{OB[i]}</div><p class="cap"><strong><span class="nm">{z(" ".join(ti))}, </span>{z(who)}</strong> <span>{z(txt)}</span></p></article>'
 slides=''.join(slide(i,s) for i,s in enumerate(SL))
 chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s[0])}"></button>' for s in SL)
-subj=['Logo nebo grafika','Digitální tisk','Ofsetový tisk','Obal nebo potisk','Časopis nebo kniha','Obraz']
+# six cards for six letters: both kinds of printing share one, so that websites get their own
+assert SV[1][0]=='Digitální tisk' and SV[2][0]=='Ofsetový tisk'
+SV=[SV[0],('Tisk','','Digitální pro menší náklady, expresně i do druhého dne, do 300 g/m² a A3+. Ofsetový pro vyšší, s přímými barvami, lakem, laminem, výsekem a šitou i vázanou vazbou.',''),('Tvorba webů','','Web, který ladí s vaším logem i obaly, na počítači i v mobilu. Jak to může vypadat? Právě na jednom jste.','')]+list(SV[3:])
+subj=['Logo nebo grafika','Digitální nebo ofsetový tisk','Web','Obal nebo potisk','Časopis nebo kniha','Obraz']
 sv=''.join(f'''<li class="sw" style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><a class="ln" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat o tom</a><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
 cl=' '.join(f'<li>{z(c)}{"," if i<len(CL)-1 else ""}</li>' for i,c in enumerate(CL))
 def mf(n,x,y,w,dx=0,dy=0,q=0,p='p',f=0):return f'<img class="mf{" pd" if f else ""}" src="img/{p}/{n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:{x}%;top:{y}%;width:{w}%;--dx:{dx}px;--dy:{dy}px;--q:{q}deg">'
@@ -79,7 +82,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?32">
+<link rel="stylesheet" href="style.css?33">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -103,7 +106,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <section class="how" id="pristup">{sec(4)}<ol>{"".join(f'<li class="rv"><b aria-hidden="true">{i+1}</b><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(HOW))}</ol></section>
 <section class="cli" id="reference">{sec(3)}{tape(CL[:hv],"ta")}{tape(CL[hv:],"tb")}</section>
 <section class="con" id="kontakt"><div class="cg" aria-hidden="true"></div>{sec(5)}
-<form class="ask" novalidate><div class="ck" role="group" aria-labelledby="cok"><p id="cok">Co potřebujete?</p>{"".join(f'<label><input type="checkbox" name="co" value="{v}"><span>{v}</span></label>' for v in("Obal","Logo","Leták","Časopis nebo kniha","Tisk hotových dat","Něco jiného"))}</div><label class="nt"><span>Napište nám pár slov</span><textarea name="t" rows="3" placeholder="Třeba: 500 krabiček na čaj, do konce března"></textarea></label><button class="btn" type="submit"><span>Připravit e-mail</span></button></form>
+<form class="ask" novalidate><div class="ck" role="group" aria-labelledby="cok"><p id="cok">Co potřebujete?</p>{"".join(f'<label><input type="checkbox" name="co" value="{v}"><span>{v}</span></label>' for v in("Obal","Logo","Web","Leták","Časopis nebo kniha","Tisk hotových dat","Něco jiného"))}</div><label class="nt"><span>Napište nám pár slov</span><textarea name="t" rows="3" placeholder="Třeba: 500 krabiček na čaj, do konce března"></textarea></label><button class="btn" type="submit"><span>Připravit e-mail</span></button></form>
 <div class="cta"><button class="btn mail" type="button" data-m="marie@eskira.cz"><span>marie@eskira.cz</span><span aria-hidden="true">Zkopírováno</span></button><a class="btn out" href="mailto:marie@eskira.cz?subject=Poptávka"><span>Otevřít e-mail</span></a><a class="btn out tel" href="tel:+420284681628"><span>+420 284 681 628</span></a></div>
 <p class="more"><a class="ln" href="eskira.vcf">Uložit do kontaktů</a><a class="ln" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mirovick%C3%A1%201712%2F5%2C%20Praha%208">Ukázat na mapě</a></p>
 <ul class="ppl">{ppl}</ul>
