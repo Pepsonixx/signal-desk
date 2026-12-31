@@ -79,7 +79,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?26">
+<link rel="stylesheet" href="style.css?27">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -90,10 +90,10 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="wheel"><div class="fan">{strips}<button class="riv" type="button" aria-label="Přetisknout vzorník"></button></div></div>
 <h1 aria-label="Od návrhu až po tisk"><span aria-hidden="true">{" ".join(f"<em>{ch(x,i)}</em>" for i,x in enumerate(("Od","návrhu")))}</span> <span aria-hidden="true">{" ".join(f"<em>{ch(x,i+2)}</em>" for i,x in enumerate(("až","po","tisk")))}</span></h1>
 <p class="un lead">{z('Rodinný grafický ateliér z Prahy. Kreslíme obaly, knihy, časopisy a loga.')}</p>
-<p class="pick" aria-hidden="true"><span>Vytáhněte si kartu</span></p><div class="un go"><a class="btn" href="#kontakt" data-k="5"><span>Napsat nám</span></a></div></div>
+<p class="pick" aria-hidden="true"><span>Vytáhněte kartu nebo posuňte dolů</span></p><div class="un go"><a class="btn" href="#kontakt" data-k="5"><span>Napsat nám</span></a><button class="cue" type="button"><i class="mouse" aria-hidden="true"></i>Posouvejte dolů</button></div></div>
 <div class="kin">{hw(TABS[2][1])}</div>
 <div class="slides">{slides}</div>
-<nav class="chips" aria-label="Práce">{chips}</nav>
+<nav class="chips" aria-label="Práce"><i class="mouse" aria-hidden="true"></i>{chips}</nav>
 </div></section>
 <section class="mk" id="prace">{sec(2)}</section>
 <section class="mw" aria-roledescription="carousel" aria-label="Práce"><div class="mg" aria-hidden="true">{"<i><b></b></i>"*len(SL)}</div><ul class="mt">{mcards}</ul><button type="button" class="mpz" aria-label="Zastavit posouvání" aria-pressed="false"><i></i></button><div class="mv"><button type="button" class="mprev" aria-label="Předchozí práce">{ico("M15 5l-7 7 7 7")}</button><button type="button" class="mdet" aria-haspopup="dialog">Detail</button><button type="button" class="mnext" aria-label="Další práce">{ico("M9 5l7 7-7 7")}</button><p class="mhint" aria-hidden="true">Podržte prst a obrázek se zvětší</p></div></section>
@@ -118,7 +118,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?24" defer></script>
+<script src="app.js?28" defer></script>
 </body>
 </html>''')
 import re as _q
