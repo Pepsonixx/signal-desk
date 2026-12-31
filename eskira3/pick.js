@@ -54,15 +54,23 @@ export default function ({ phone, calm, buzz }) {
   const write = (hit) => { const I = on(), v = area.value.trim(); s.textContent = t('Poptávka', 'Enquiry') + (I.length ? ': ' + I.map((n) => n.value).join(', ') : ''); w.classList.toggle('no', !I.length && !v); w.replaceChildren(); if (!I.length) { if (!v) w.textContent = hint; } else { w.append(t('potřebuji ', 'I need ')); I.forEach((n, k) => { const b = document.createElement('b'); b.textContent = n.dataset.a; if (hit === n) b.className = 'nw'; w.append(k ? (k === I.length - 1 ? t(' a ', ' and ') : ', ') : '', b); }); w.append('.'); } tx.textContent = v; if (hit && !calm) P.animate({ transform: ['rotate(var(--lr))', 'rotate(calc(var(--lr) + .9deg)) translateY(-3px)', 'rotate(var(--lr))'] }, { duration: 320, easing: 'ease-out' }); };
   ask.addEventListener('change', (e) => { if (e.target.matches('input')) { buzz(5); write(e.target); } }); area.addEventListener('input', () => write()); write();
   /* sent: it folds in three, the ways to send it come out from behind. Closed: it unfolds again */
+  let wait = false;
   const fold = () => {
-    const h = P.offsetHeight / 3, F = document.createElement('div'); F.className = 'lf'; F.style.height = P.offsetHeight + 'px'; F.style.width = P.offsetWidth + 'px'; F.style.left = P.offsetLeft + 'px'; F.style.top = P.offsetTop + 'px';
-    F.innerHTML = [0, 1, 2].map((k) => `<div class="lq" style="top:${k * h}px;height:${h}px"><div class="lqf"></div><i class="lqb">${k ? '' : $('.l-o', P).innerHTML}</i></div>`).join(''); $$('.lqf', F).forEach((q, k) => { const c = P.cloneNode(true); c.style.cssText = `position:absolute;left:0;top:${-k * h}px;width:100%;height:${P.offsetHeight}px;transform:none;box-shadow:none;margin:0`; q.append(c); });
-    L.append(F); P.style.visibility = 'hidden'; const Q = $$('.lq', F), ez = 'cubic-bezier(.45,.05,.25,1)'; Q[0].style.transformOrigin = '50% 100%'; Q[2].style.transformOrigin = '50% 0';
-    const A = [Q[2].animate({ transform: ['translateZ(0) rotateX(0deg)', 'translateZ(1px) rotateX(179deg)'] }, { duration: 420, easing: ez, fill: 'both' }), Q[0].animate({ transform: ['translateZ(0) rotateX(0deg)', 'translateZ(2px) rotateX(-179deg)'] }, { duration: 420, delay: 210, easing: ez, fill: 'both' }), F.animate({ transform: ['rotate(var(--lr))', `translateY(${-h * .6}px) rotate(-2deg) scale(.92)`] }, { duration: 460, delay: 330, easing: ez, fill: 'both' })];
-    folded = { F, Q, A }; return A[2].finished;
+    /* three panels in whole pixels. The middle one reaches a little under both flaps, so no seam shows between them */
+    const H = P.offsetHeight, h = Math.round(H / 3), T = [0, h, 2 * h], S = [h, h, H - 2 * h], W = document.createElement('div'), F = document.createElement('div'); W.className = 'lw'; F.className = 'lf'; W.innerHTML = '<i class="lsh"></i>'; W.append(F); W.style.cssText = `width:${P.offsetWidth}px;height:${H}px;left:${P.offsetLeft}px;top:${P.offsetTop}px`;
+    F.innerHTML = T.map((y, n) => `<div class="lq" style="top:${y}px;height:${S[n]}px"><div class="lqf"></div><i class="lqb">${n ? '' : $('.l-o', P).innerHTML}</i></div>`).join('');
+    $$('.lqf', F).forEach((q, n) => { const c = P.cloneNode(true); $$('.nw', c).forEach((b) => b.classList.remove('nw')); c.style.cssText = `position:absolute;left:0;top:${-T[n]}px;width:100%;height:${H}px;transform:none;box-shadow:none;margin:0`; q.append(c); });
+    L.append(W); P.style.visibility = 'hidden'; const Q = $$('.lq', F), D = $('.lsh', W), ez = 'cubic-bezier(.45,.05,.3,1)', ALL = 900; Q[0].style.transformOrigin = '50% 100%'; Q[2].style.transformOrigin = '50% 0';
+    /* the bottom third lies flat before the top one comes over it, as with real paper. All parts last equally long, so the way back is the same film played backwards: top first, then the bottom */
+    const go = (n, K, delay, duration, easing = ez) => n.animate(K, { delay, duration, endDelay: ALL - delay - duration, easing, fill: 'both' });
+    const A = [go(Q[2], { transform: ['translateZ(0px) rotateX(0deg)', 'translateZ(1px) rotateX(180deg)'] }, 0, 440), go(Q[0], { transform: ['translateZ(0px) rotateX(0deg)', 'translateZ(2px) rotateX(-180deg)'] }, 330, 440), go(W, { transform: ['rotate(var(--lr))', `translateY(${-h * .6}px) rotate(-2deg) scale(.92)`] }, 380, 520)];
+    /* the shadow is as tall as the paper looks at every moment */
+    const at = (a, t) => { a.currentTime = t; const c = Math.cos(Math.PI * a.effect.getComputedTiming().progress); a.currentTime = 0; return Math.max(0, c) * h; }, K = []; for (let t = 0; t <= ALL; t += 30) { const up = at(A[1], t), dn = at(A[0], t); K.push({ transform: `translateY(${h - up}px) scaleY(${(up + h + dn) / H})` }); }
+    A.push(D.animate(K, { duration: ALL, fill: 'both' }));
+    folded = { W, Q, A }; return A[2].finished;
   };
-  const unfold = () => { if (!folded) return; const { F, A } = folded; folded = null; A.forEach((a) => a.reverse()); Promise.race([Promise.all(A.map((a) => a.finished)), new Promise((r) => setTimeout(r, 1300))]).catch(() => {}).then(() => { F.remove(); P.style.visibility = ''; }); };
-  let wait = false; ask.addEventListener('submit', async (e) => {
+  const unfold = () => { if (!folded) return; const { W, A } = folded; folded = null; wait = true; A.forEach((a) => a.reverse()); Promise.race([Promise.all(A.map((a) => a.finished)), new Promise((r) => setTimeout(r, 1500))]).catch(() => {}).then(() => { P.style.visibility = ''; W.remove(); wait = false; }); };
+  ask.addEventListener('submit', async (e) => {
     e.preventDefault(); if (wait) return; const I = on(), v = area.value.trim(), b = $('.btn', ask), href = 'mailto:marie@eskira.cz?subject=' + E(s.textContent) + '&body=' + E(t('Dobrý den,', 'Hello,') + '\n\n' + (I.length ? t('potřebuji ', 'I need ') + list(I.map((n) => n.dataset.a)) + '.\n' : '') + (v ? v + '\n' : '') + '\n' + t('Děkuji', 'Thank you'));
     if (cur) { shut(); return; } if (phone || calm || !L.offsetParent) { open(b, mail(href)); return; } wait = true; await fold(); wait = false; const q = folded.Q[1].getBoundingClientRect(); open(b, mail(href), { getBoundingClientRect: () => q }, unfold);
   });
