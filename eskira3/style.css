@@ -241,5 +241,7 @@ header{display:none}.hero,.js .hero{min-height:calc(100svh - var(--tb) - var(--d
 /* what to do next: a small mouse whose wheel rolls down */
 .mouse{display:block;flex:none;position:relative;width:22px;height:34px;border-radius:11px;border:2px solid currentColor}.mouse::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:currentColor;animation:rl 2.2s cubic-bezier(.5,0,.3,1) infinite}@keyframes rl{0%{transform:translateY(-3px);opacity:0}18%{opacity:1}55%{transform:translateY(9px);opacity:1}72%,100%{transform:translateY(12px);opacity:0}}.calm .mouse::after{animation:none}
 .cue{display:none}@media (min-width:900px) and (orientation:landscape){.go{display:flex;align-items:center;justify-content:center;gap:12px}.cue{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;font-weight:600;font-size:17px;color:inherit}
+.js .serv h2{bottom:calc(var(--g) + 66px)}.serv .cue{position:absolute;left:calc(var(--g) - 16px);bottom:calc(var(--g) - 12px)}.serv .cue b{display:inline-block;min-width:.62em;font-weight:inherit}
 .chips .mouse{position:absolute;right:calc(100% + 18px);bottom:-4px;color:#0B1D3A;background:#fff;border-color:#fff;box-shadow:0 4px 16px rgba(11,29,58,.25)}}
 @media print{.cue{display:none}}
+html:not(.js) .serv{position:relative}html:not(.js) .serv .cue,html:not(.js) .chips .mouse{display:none}

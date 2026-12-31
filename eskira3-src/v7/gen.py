@@ -79,7 +79,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?27">
+<link rel="stylesheet" href="style.css?31">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -99,7 +99,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <section class="mw" aria-roledescription="carousel" aria-label="Práce"><div class="mg" aria-hidden="true">{"<i><b></b></i>"*len(SL)}</div><ul class="mt">{mcards}</ul><button type="button" class="mpz" aria-label="Zastavit posouvání" aria-pressed="false"><i></i></button><div class="mv"><button type="button" class="mprev" aria-label="Předchozí práce">{ico("M15 5l-7 7 7 7")}</button><button type="button" class="mdet" aria-haspopup="dialog">Detail</button><button type="button" class="mnext" aria-label="Další práce">{ico("M9 5l7 7-7 7")}</button><p class="mhint" aria-hidden="true">Podržte prst a obrázek se zvětší</p></div></section>
 <section class="why" id="onas"><div class="wl">{sec(0)}<dl>{stat("2004","rok, kdy jsme začali")}{stat("30+","firem, pro které jsme dělali")}{stat("4","lidé, se kterými mluvíte přímo")}</dl></div><ul>{"".join(f'<li class="rv" style="--c:{fc[(i+1)%6]}"><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(WHY))}</ul></section>
 <section class="ms" id="sluz">{sec(1)}<ul class="deck">{deck}</ul><div class="dn"><button type="button" class="dprev" aria-label="Předchozí služba">{ico("M15 5l-7 7 7 7")}</button><p aria-live="polite"><b>1</b> z 6</p><button type="button" class="dnext" aria-label="Další služba">{ico("M9 5l7 7-7 7")}</button></div></section>
-<section class="serv" id="sluzby"><div class="pin2">{bm(1)}{hw(TABS[1][1])}<ul>{sv}</ul></div></section>
+<section class="serv" id="sluzby"><div class="pin2">{bm(1)}{hw(TABS[1][1])}<button class="cue" type="button"><i class="mouse" aria-hidden="true"></i><span><b>1</b> z 6, posouvejte dolů</span></button><ul>{sv}</ul></div></section>
 <section class="how" id="pristup">{sec(4)}<ol>{"".join(f'<li class="rv"><b aria-hidden="true">{i+1}</b><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(HOW))}</ol></section>
 <section class="cli" id="reference">{sec(3)}{tape(CL[:hv],"ta")}{tape(CL[hv:],"tb")}</section>
 <section class="con" id="kontakt"><div class="cg" aria-hidden="true"></div>{sec(5)}
@@ -118,7 +118,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?28" defer></script>
+<script src="app.js?31" defer></script>
 </body>
 </html>''')
 import re as _q

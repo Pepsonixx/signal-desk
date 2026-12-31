@@ -89,7 +89,7 @@
   /* the box */
   const cw = $('#cube'), cube = $('.cube'); let cy = 0, cv = 0, cid = null, lx = 0; const drawCube = (p) => { cube.style.transform = `rotateX(${-13 + cl(p, -1, 1) * 10}deg) rotateY(${-32 + cl(p, -1.2, 1.2) * 190 + cy}deg)`; };
   cw.addEventListener('pointerdown', (e) => { e.stopPropagation(); cid = e.pointerId; lx = e.clientX; cv = 0; cw.setPointerCapture(cid); }); cw.addEventListener('pointermove', (e) => { if (e.pointerId !== cid) return; const d = (e.clientX - lx) * .55; lx = e.clientX; cv = cv * .4 + d * .6; cy += d; wake(); }); for (const n of ['pointerup', 'pointercancel']) cw.addEventListener(n, () => { cid = null; wake(); });
-  if (calm) { drawCube(0); window.__still = 1; function wake() { drawCube(0); } return; }
+  if (calm) { setPage(A[now].bg); $$('.cue').forEach((b) => b.addEventListener('click', () => scrollBy({ top: innerHeight * .85, behavior: 'instant' }))); drawCube(0); window.__still = 1; function wake() { drawCube(0); } return; }
 
   /* ------------------------------------------------ scroll scenes */
   const pin = $('.pin'), wheel = $('.wheel'), h1 = $$('.hero h1>span'), un = $$('.un'), kin = $('.kin'), kh = $('.kin .hw'), head = $('header'), why = $('.why'), how = $('.how'), serv = $('.serv'), SW = $$('.sw'), cli = $('.cli'), con = $('.con'), cg = $('.cg'), end = $('.end'), chips = $('.chips'), CH = $$('.chips button');
@@ -112,6 +112,8 @@
   const flat = (p) => sgn(p) * Math.max(0, Math.abs(p) - .05) / .95;
   function layers(l, q, w, h, k) { for (const a of l.ly) a.n.style.transform = `translate3d(${(q * a.d * w - mx * a.d * 60 * k).toFixed(1)}px,${(Math.abs(q) * a.y * h - my * a.d * 40 * k).toFixed(1)}px,0) rotate(${(q * a.r + pulse * a.r * .5).toFixed(2)}deg) scale(${(1 + pulse * a.d * .5).toFixed(3)})`; if (l.pg) { const o = cl(Math.abs(q) * 1.25) * 82; l.pg[0].style.transform = `rotateY(${o}deg)`; l.pg[1].style.transform = `rotateY(${-o}deg)`; } if (l.i === 0) drawCube(q); }
 
+  /* the same for services: the next card lifts a little */
+  let lt1 = 0, svN = 1; const svC = $('.serv .cue'), svB = $('b', svC), lift = () => { if (!lt1) return 0; const k = (performance.now() - lt1) / 1200; if (k >= 1) { lt1 = 0; return 0; } return .06 * Math.sin(Math.PI * io(k)); };
   let nd = 0; const peek = () => { nd = 0; if (!nt) return 0; const k = (performance.now() - nt) / 1300; if (k >= 1) { nt = 0; return 0; } return nd = .075 * Math.sin(Math.PI * io(k)); };
   function frame() {
     const y = scrollY, dv = y - last; last = y; vel += (cl(dv, -90, 90) - vel) * .18; mx += (tx - mx) * .09; my += (ty - my) * .09; if (sd === null) { sx *= .82; if (Math.abs(sx) < .3) sx = 0; } pv += -pulse * .16; pv *= .8; pulse += pv; if (Math.abs(pulse) + Math.abs(pv) < .002) pulse = pv = 0; if (cid === null && cv) { cv *= .95; cy += cv; if (Math.abs(cv) < .05) cv = 0; }
@@ -142,13 +144,13 @@
     /* past the portfolio the header steps aside on the way down and comes back on the way up */
     const so = s > TL + H * .9; if (so !== solid) { solid = so; head.classList.toggle('solid', so); } const hd = so && (dv > 2 ? true : dv < -2 ? false : hidden); if (hd !== hidden) { hidden = hd; head.classList.toggle('hid', hd); }
     /* 3. services swing in on the rivet */
-    const b = y - sTop; if (b > -H && b < serv.offsetHeight) { const g = cl(b / (desk ? 430 : sv * .48), -1, 5); for (let i = 0; i < 6; i++) { const d = i - g, e = i === 0 ? cl((b + H * .75) / (H * .75)) : cl(1 - d), on = e > 0; if (SW[i]._o !== on) { SW[i]._o = on; SW[i].classList.toggle('on', on); } if (on) SW[i].style.transform = `rotate(${(1 - out(e)) * 96 - cl(g - i, 0, 5) * (desk ? 6.5 : 2.6)}deg)`; } }
+    const b = y - sTop; if (b > -H && b < serv.offsetHeight) { const g = cl(b / (desk ? 430 : sv * .48) + lift(), -1, 5), gn = cl(Math.round(g), 0, 5) + 1; if (gn !== svN) { svN = gn; svB.textContent = gn; } for (let i = 0; i < 6; i++) { const d = i - g, e = i === 0 ? cl((b + H * .75) / (H * .75)) : cl(1 - d), on = e > 0; if (SW[i]._o !== on) { SW[i]._o = on; SW[i].classList.toggle('on', on); } if (on) SW[i].style.transform = `rotate(${(1 - out(e)) * 96 - cl(g - i, 0, 5) * (desk ? 6.5 : 2.6)}deg)`; } }
     /* 5. a drop of blue floods the page, the fan opens again */
     if (y + H > kTop - 10) { const k = io(cl((y + H - kTop) / (H * .62))); cg.style.transform = `scale(${k * Math.hypot(W / 2, kH) / 48})`; const e = cl((y + H - eTop) / (end.offsetHeight * .98)); end.style.setProperty('--es', 1.5 + 17 * out(e) + 'deg'); }
-    return Math.abs(dv) > .1 || Math.abs(vel) > .08 || Math.abs(tx - mx) + Math.abs(ty - my) > .004 || cv || sx || pulse || pv || nt;
+    return Math.abs(dv) > .1 || Math.abs(vel) > .08 || Math.abs(tx - mx) + Math.abs(ty - my) > .004 || cv || sx || pulse || pv || nt || lt1;
   }
   /* nothing happens for a while in the portfolio: the next card looks in from the right and goes back, so it is clear the page goes on */
-  let nt = 0, nTimer = 0, seen = 0; const told = {}, look1 = () => { clearTimeout(nTimer); nTimer = setTimeout(() => { if (rolled >= 1 && cid === null && cur >= 0 && cur < N - 1 && seen < 5 && (told[cur] || 0) < 2 && !document.hidden && scrollY - top0 < HL + (N - 1) * ST) { told[cur] = (told[cur] || 0) + 1; nt = performance.now(); wake(); } look1(); }, 3600); };
+  let nt = 0, nTimer = 0, seen = 0; const told = {}, look1 = () => { clearTimeout(nTimer); nTimer = setTimeout(() => { if (rolled >= 1 && cid === null && cur >= 0 && cur < N - 1 && seen < 5 && (told[cur] || 0) < 2 && !document.hidden && scrollY - top0 < HL + (N - 1) * ST) { told[cur] = (told[cur] || 0) + 1; nt = performance.now(); wake(); } const q = (scrollY - sTop) / 430, m = 's' + svN; if (desk && q > -.05 && q < 4.9 && svN < 4 && (told[m] || 0) < 2 && !document.hidden) { told[m] = (told[m] || 0) + 1; lt1 = performance.now(); wake(); } look1(); }, 3600); };
   addEventListener('scroll', look1, { passive: true });
   let run = false, idle = 0; function loop() { if (frame()) idle = 0; else idle++; if (idle < 6) requestAnimationFrame(loop); else run = false; } function wake() { idle = 0; if (!run) { run = true; requestAnimationFrame(loop); } }
   addEventListener('scroll', wake, { passive: true }); let ow = 0; const rs = () => { if (innerWidth !== ow || deskQ.matches) { ow = innerWidth; size(); } }; addEventListener('resize', rs); rs(); document.fonts?.ready.then(size); addEventListener('load', () => { size(); warm(0); warm(1); });
@@ -159,7 +161,7 @@
   place = (k) => (k === 2 ? top0 + HL : k === 1 ? sTop : SE.find((e) => e[2] === k)[0]) + 1; jump = (y) => { lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }); last = y; frame(); hidden = true; head.classList.toggle('hid', solid); };
   /* go to a project: colour chips, arrow keys, drag */
   const go = (y, now) => (lenis ? lenis.scrollTo(y, now ? { immediate: true } : { duration: 1.3 }) : scrollTo({ top: y, behavior: now ? 'instant' : 'smooth' })), toCard = (i) => go(i < 0 ? 0 : top0 + HL + cl(i, 0, N - 1) * ST);
-  $('.cue').addEventListener('click', () => toCard(0)); CH.forEach((b, i) => b.addEventListener('click', () => toCard(i)));
+  $('.cue').addEventListener('click', () => toCard(0)); svC.addEventListener('click', () => go(svN < 6 ? sTop + svN * 430 + 1 : sTop + serv.offsetHeight)); CH.forEach((b, i) => b.addEventListener('click', () => toCard(i)));
   addEventListener('keydown', (e) => { if (!desk || scrollY > TL + 40 || !/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); toCard(cur + (e.key === 'ArrowRight' ? 1 : -1)); });
   let dx = null, dvx = 0, dt = 0; pin.addEventListener('pointerdown', (e) => { if (!desk || e.pointerType !== 'mouse' || e.button || e.target.closest('a,button,.fan,h1,.lead')) return; dx = e.clientX; dvx = 0; dt = scrollY; }); addEventListener('pointermove', (e) => { if (dx === null) return; const d = e.clientX - dx; dx = e.clientX; dvx = dvx * .5 + d * .5; pin.classList.add('drag'); dt = cl(dt - d * ST / W * 1.25, 0, top0 + TL); go(dt, true); }); addEventListener('pointerup', () => { if (dx === null) return; dx = null; pin.classList.remove('drag'); if (Math.abs(dvx) > 2) go(cl(dt - dvx * 16, 0, top0 + TL)); });
   pin.addEventListener('pointerdown', (e) => { if (desk || cur < 0 || e.target.closest('a,button')) return; sd = e.clientX; sy0 = e.clientY; }); pin.addEventListener('pointermove', (e) => { if (sd === null) return; const d = e.clientX - sd; if (Math.abs(d) > 8) { sx = d; wake(); } });
