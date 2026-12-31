@@ -6,7 +6,7 @@ def rng(cls,label,mn,mx,val,step=1):return f'<input class="dt-r {cls}" type="ran
 fan=''.join(f'<rect x="92" y="14" width="36" height="150" rx="4" style="--c:{c};--i:{i-2.5};--n:{i}"/>' for i,c in enumerate(fc))
 ST=[None]*6
 ST[0]=f'''{seg("at",("Skica","Barvy","Tisková data"))}
-<svg class="at-v" viewBox="0 0 220 190" role="img" aria-label="Logo ESKIRA od skici po tisková data"><g class="at-k"><circle cx="110" cy="164" r="150"/><circle cx="110" cy="164" r="38"/><path d="M110 6v176M8 164h204"/></g><g class="at-f">{fan}</g><g class="at-f at-s2" aria-hidden="true">{fan}</g><g class="at-m"><path d="M6 14h12M14 6v12M214 14h-12M206 6v12M6 176h12M14 184v-12M214 176h-12M206 184v-12"/><rect x="20" y="20" width="180" height="150"/></g></svg>
+<svg class="at-v" viewBox="-18 0 256 190" role="img" aria-label="Logo ESKIRA od skici po tisková data"><g class="at-k"><circle cx="110" cy="164" r="150"/><circle cx="110" cy="164" r="38"/><path d="M110 6v176M8 164h204"/></g><g class="at-f">{fan}</g><g class="at-f at-s2" aria-hidden="true">{fan}</g><g class="at-m"><path d="M6 14h12M14 6v12M214 14h-12M206 6v12M6 176h12M14 184v-12M214 176h-12M206 184v-12"/><rect x="20" y="20" width="180" height="150"/></g></svg>
 <ul class="at-c" aria-hidden="true">{"".join(f'<li style="--c:{c};--n:{i}"><i></i><span>{' '.join(v.split()[:2])}<br>{' '.join(v.split()[2:])}</span></li>' for i,(c,v) in enumerate(zip(fc,("47 0 0 0","73 0 0 0","84 25 0 0","100 62 0 2","100 86 4 1","100 86 43 52"))))}</ul>
 <p class="dt-cap" aria-live="polite"></p>'''
 ST[1]=f'''{seg("pt",("Vizitky","Letáky","Brožury"),1)}
