@@ -218,13 +218,15 @@ header{display:none}.hero,.js .hero{min-height:calc(100svh - var(--tb) - var(--d
 @media (max-height:480px) and (orientation:landscape){.cover{inset:46px 0 0}.pick{display:none}}
 @media print{.cover,.cur,.bm b{display:none!important}}
 
+/* a copy of the same picture hangs a little differently */
+.mf{rotate:var(--b,0deg)}
 /* ---- phone: small life between the big moves */
 .ds{position:absolute;left:4px;bottom:calc(env(safe-area-inset-bottom,0px) + 3px);width:calc((100% - 8px)/6);height:3px;pointer-events:none;opacity:0;transition:transform .5s var(--spring),opacity .2s}.ds.on{opacity:1}.ds:before{content:"";display:block;width:26px;height:3px;margin:auto;border-radius:2px;background:var(--c);transition:background .3s}
 .ink{position:fixed;left:0;top:0;z-index:95;pointer-events:none}.ink i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:4px solid #00AEEF;opacity:0}.ink i:nth-child(2){border-color:#EC008C}.ink i:nth-child(3){border-color:#FFD400}
 .ph .logo.shut rect{transform:rotate(calc(var(--i)*5deg));transition-duration:.22s;transition-timing-function:ease-out}
 .wave .s{animation:wv .62s cubic-bezier(.3,.6,.3,1) calc((var(--i) + 2.5)*85ms)}@keyframes wv{45%{scale:1.075}}
 .ph:not(.calm) .mc.on .mf{animation:fl 2.3s ease-in-out infinite alternate}.ph:not(.calm) .mc.on .mf.pd{animation:fp 2.9s ease-in-out infinite alternate}.ph .mc.on .mf:nth-child(2n){animation-duration:2.9s!important;animation-delay:-1.1s!important}.ph .mc.on .mf:nth-child(3n){animation-duration:3.5s!important;animation-delay:-2s!important}.ph .held .mf,.ph .zoom .mf{animation-play-state:paused!important}
-@keyframes fl{from{translate:0 5px;rotate:-5deg}to{translate:0 -7px;rotate:6deg}}@keyframes fp{from{translate:0 2px}to{translate:0 -4px}}
+@keyframes fl{from{translate:0 5px;rotate:calc(var(--b,0deg) - 4deg)}to{translate:0 -7px;rotate:calc(var(--b,0deg) + 4deg)}}@keyframes fp{from{translate:0 2px}to{translate:0 -4px}}
 .ph:not(.calm) .mc.on h3{animation:reg .6s cubic-bezier(.3,.6,.2,1)}
 .ph:not(.calm) .live.deck li:not([inert]) b{animation:dl .6s var(--spring)}@keyframes dl{from{transform:scale(.72) rotate(-9deg)}to{transform:none}}.live.deck b{transform-origin:0 100%}
 .ph .how li{position:relative}.ph .how li:after{content:"";position:absolute;left:25px;top:78px;bottom:-16px;width:3px;border-radius:2px;background:#fff;transform-origin:50% 0;transform:scaleY(0);transition:transform .6s cubic-bezier(.3,.7,.2,1) .35s}.ph .how li.in:after{transform:none}.ph .how li:last-child:after{display:none}

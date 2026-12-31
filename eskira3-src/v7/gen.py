@@ -79,7 +79,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?24">
+<link rel="stylesheet" href="style.css?25">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -122,5 +122,16 @@ open('site/index.html','w').write(f'''<!doctype html>
 </body>
 </html>''')
 import re as _q
-_h=open('site/index.html').read();_h=_q.sub(r'((?:src|srcset|href)="[^"]*")',lambda k:_q.sub(r'(img/[pl]/[\w.-]+\.webp)(?!\?)',r'\1?15',k[1]),_h);open('site/index.html','w').write(_h)
+_h=open('site/index.html').read();
+# copies of one picture never hang at the same angle: a small tilt each, small enough for gravity
+TILT=dict(org=(-6,13),ani=(-8,16),str=(-9,8),ice=(8,-11),shl=(-5,15),star=(9,-9),snl=(-6,16),bw=(-10,14),dn=(9,-14),dr=(-9,13),tomh=(-9,14),leaf=(-6,11),sd1=(9,-12),sd2=(-10,13),t1=(-5,14))
+def tilt(card,css):
+    seen={}
+    def one(k):
+        n=k[2]
+        if n not in TILT or len(_q.findall(r'img/p/[fo]_'+n+r'(?:-s)?\.webp',card))<2:return k[0]
+        i=seen.get(n,0);seen[n]=i+1;return k[1]+css+str(TILT[n][i%2])+'deg;'
+    return _q.sub(r'(<img(?=[^>]*src="img/p/[fo]_(\w+?)(?:-s)?\.webp)[^>]*style=")',one,card)
+_h=_q.sub(r'<article class="sl .*?</article>',lambda k:tilt(k[0],'rotate:'),_h,flags=_q.S);_h=_q.sub(r'<li class="mc .*?</li>',lambda k:tilt(k[0],'--b:'),_h,flags=_q.S)
+_h=_q.sub(r'((?:src|srcset|href)="[^"]*")',lambda k:_q.sub(r'(img/[pl]/[\w.-]+\.webp)(?!\?)',r'\1?15',k[1]),_h);open('site/index.html','w').write(_h)
 open('site/m/index.html','w').write('<!doctype html><html lang="cs"><meta charset="utf-8"><title>ESKIRA</title><script>location.replace("../"+location.hash)</script><meta http-equiv="refresh" content="0;url=../"><a href="../">ESKIRA</a></html>')
