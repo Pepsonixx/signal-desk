@@ -154,7 +154,7 @@
     /* 3. services swing in on the rivet */
     const b = y - sTop; if (b > -H && b < serv.offsetHeight) { { const go0 = b > -H * .52 ? 1 : 0, st = go0 - s0; s0 = Math.abs(st) < .004 ? go0 : s0 + st * .09; sIn = s0 !== go0; } const g = swing(cl(b / (desk ? 430 : sv * .48), 0, 5)), gn = sG + 1; if (gn !== svN) { svN = gn; svB.textContent = gn; } for (let i = 0; i < 6; i++) { const d = i - g, e = i === 0 ? s0 : cl(1 - d), on = e > 0; if (SW[i]._o !== on) { SW[i]._o = on; SW[i].classList.toggle('on', on); } if (on) SW[i].style.transform = `translateY(${i ? (((1 - cl(e * 2.4)) ** 2) * H * .42).toFixed(1) : 0}px) rotate(${((1 - out(e)) * 96 - cl(g - i, 0, 5) * (desk ? 6.5 : 2.6)).toFixed(3)}deg)`; } } else { sg = sG; sv1 = 0; sIn = false; if (b <= -H) s0 = 0; }
     /* 5. a drop of blue floods the page, the fan opens again */
-    if (y + H > kTop - 10) { const k = io(cl((y + H - kTop) / (H * .62))); cg.style.transform = `scale(${k * Math.hypot(W / 2, kH) / 48})`; const e = cl((y + H - eTop) / (end.offsetHeight * .98)); end.style.setProperty('--es', 1.5 + 17 * out(e) + 'deg'); }
+    if (y + H > kTop - 10) { const k = io(cl((y + H - kTop) / (H * .62))); cg.style.clipPath = k >= 1 ? 'none' : `circle(${(k * Math.hypot(W / 2, kH) * 1.04).toFixed(1)}px at 50% 0)`; const e = cl((y + H - eTop) / (end.offsetHeight * .98)); end.style.setProperty('--es', 1.5 + 17 * out(e) + 'deg'); }
     return Math.abs(dv) > .1 || Math.abs(vel) > .08 || Math.abs(tx - mx) + Math.abs(ty - my) > .004 || cv || sx || pulse || pv || nt || sg !== sG || sIn;
   }
   /* nothing happens for a while in the portfolio: the next card looks in from the right and goes back, so it is clear the page goes on */
