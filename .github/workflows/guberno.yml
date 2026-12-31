@@ -1,0 +1,18 @@
+name: Publish guberno concept to Neocities
+on:
+  push:
+    branches: [deploy-guberno]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload the guberno folder only
+        env:
+          KEY: ${{ secrets.NEOCITIES_API_KEY }}
+        run: |
+          set -euo pipefail
+          auth=(-H "Authorization: Bearer $KEY")
+          curl -sS --retry 3 --fail-with-body "${auth[@]}" https://neocities.org/api/info | grep -q '"sitename": *"pepsonixxx"'
+          args=(); while IFS= read -r f; do args+=(-F "$f=@$f"); done < <(find guberno -type f | sort)
+          curl -sS --retry 3 --retry-delay 20 --fail-with-body "${auth[@]}" "${args[@]}" https://neocities.org/api/upload
