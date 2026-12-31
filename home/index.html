@@ -7,9 +7,9 @@
 <script>if(matchMedia("(min-width:900px) and (hover:hover)").matches)location.replace("pc.html"+location.search)</script>
 <title>Josef Kolar – weby pro malé podniky</title>
 <meta name="claude:search" content="Kartičkový osobní web Josefa Kolara v zelené: návrh zdarma, ceník se slevou, ukázka starého a nového webu">
-<meta name="description" content="Weby pro malé podniky v Praze. První návrh zdarma, základní web za 3 000 Kč.">
+<meta name="description" content="Weby pro malé podniky v Praze. První návrh zdarma, základní web za 2 900 Kč.">
 <meta property="og:title" content="Josef Kolar – web pro váš podnik">
-<meta property="og:description" content="První návrh zdarma. Základní web za 3 000 Kč.">
+<meta property="og:description" content="První návrh zdarma. Základní web za 2 900 Kč.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#082117">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23082117'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='18' font-weight='900' text-anchor='middle' fill='%23c9f75d'%3EJK%3C/text%3E%3C/svg%3E">
@@ -461,7 +461,7 @@ html{background:var(--forest)}
 <section class="slot" id="cenik"><div class="card arch price" id="price">
   <h2>Teď u mě se slevou</h2>
   <s aria-label="původně 5 000 Kč">5 000 Kč</s>
-  <div class="sum" id="sum" aria-label="3 000 Kč">3000</div>
+  <div class="sum" id="sum" aria-label="2 900 Kč">2900</div>
   <div class="kc">Kč za základní web</div>
   <ul>
     <li><span>První návrh</span><b>zdarma</b></li>
@@ -1675,7 +1675,7 @@ steps.forEach((s, i) => s.onclick = () => $("dots").children[i].click());
 onSeen($("price"), () => {
   $("price").classList.add("seen"); if (still) return;
   const v = {n:5000};
-  gsap.to(v, {n:3000, duration:1.7, delay:.25, ease:"power4.out", onUpdate:() => $("sum").textContent = Math.round(v.n / 50) * 50, onComplete:() => { gsap.fromTo("#sum", {scale:1.14}, {scale:1, duration:.8, ease:"elastic.out(1,.35)"}); if ($("sum").getBoundingClientRect().top > 0) party($("sum"), 45); }});
+  gsap.to(v, {n:2900, duration:1.7, delay:.25, ease:"power4.out", onUpdate:() => $("sum").textContent = Math.round(v.n / 50) * 50, onComplete:() => { gsap.fromTo("#sum", {scale:1.14}, {scale:1, duration:.8, ease:"elastic.out(1,.35)"}); if ($("sum").getBoundingClientRect().top > 0) party($("sum"), 45); }});
   gsap.from(".price li", {x:40, opacity:0, stagger:.1, delay:.5, duration:.6, ease:"back.out(2)"});
 }, .4);
 
