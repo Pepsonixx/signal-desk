@@ -1,0 +1,30 @@
+name: Publish prompts page to Neocities
+on:
+  push:
+    branches: [deploy-prompts]
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload the page and link it from /main
+        env:
+          KEY: ${{ secrets.NEOCITIES_API_KEY }}
+        run: |
+          set -euo pipefail
+          auth=(-H "Authorization: Bearer $KEY")
+          curl -sSf "${auth[@]}" https://neocities.org/api/info | grep -q '"sitename": *"pepsonixxx"'
+          curl -sSf "${auth[@]}" https://neocities.org/api/list > list.json
+          hub=$(python3 -c 'import json;f={x["path"] for x in json.load(open("list.json"))["files"]};print(next((p for p in ("main.html","main/index.html") if p in f),""))')
+          [ -n "$hub" ] || { echo "hub page not found"; exit 1; }
+          echo "hub=$hub"
+          curl -sSfL "https://pepsonixxx.neocities.org/$hub?t=$GITHUB_RUN_ID" -o hub.html
+          cp hub.html hub.backup.html
+          python3 prompts-src/link.py hub.html
+          curl -sSf "${auth[@]}" -F "prompts/index.html=@prompts/index.html" -F "$hub=@hub.html" https://neocities.org/api/upload
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hub-backup
+          path: hub.backup.html
+          if-no-files-found: ignore
