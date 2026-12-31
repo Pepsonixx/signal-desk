@@ -85,9 +85,9 @@
     T.forEach((t) => { const h = (b) => () => { t.hold = b; go(); }; t.el.addEventListener('pointerenter', h(true)); for (const n of ['pointerleave', 'pointercancel']) t.el.addEventListener(n, h(false)); t.el.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') h(false)(); }); }); fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit); }
 
   /* services: a card opens over the whole screen. The code for it is fetched when the section comes near */
-  let lock = () => {}, front = () => -1, dtl = null; const detail = () => dtl ||= import('./detail.js?6').then((m) => m.default({ phone, calm, buzz, lock: (b) => lock(b) })), more = (i, list, li) => detail().then((d) => d.open(i, list, li));
+  let lock = () => {}, front = () => -1, dtl = null; const detail = () => dtl ||= import('./detail.js?7').then((m) => m.default({ phone, calm, buzz, lock: (b) => lock(b) })), more = (i, list, li) => detail().then((d) => d.open(i, list, li));
   { const o = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); detail(); } }, { rootMargin: '900px' }); o.observe($(phone ? '.ms' : '.serv')); }
-  $$('.serv ul li').forEach((li, k) => li.addEventListener('click', (e) => { if (e.target.closest('a')) return; const f = front(); if (f < 0 || f === k) more(k, li.parentNode, li); else jumpSv(k); })); let jumpSv = () => {};
+  /* the focus ring is for people who move with the Tab key, a mouse or a finger never lights it up */ root.classList.add('ptr'); addEventListener('keydown', (e) => { if (e.key === 'Tab') root.classList.remove('ptr'); }, true); addEventListener('pointerdown', () => root.classList.add('ptr'), true); $$('.serv ul li').forEach((li, k) => li.addEventListener('click', (e) => { if (e.target.closest('a')) return; const f = front(); if (f < 0 || f === k) more(k, li.parentNode, li); else jumpSv(k); })); let jumpSv = () => {};
   if (phone) return mobile();
 
   /* the box */

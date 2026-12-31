@@ -312,3 +312,4 @@ html:not(.js) header{position:absolute}
 @media(max-width:1399px) and (min-width:900px) and (orientation:landscape){.wb-x:not(.wb-h) span{display:grid;justify-items:center;border-radius:12px;font-size:15.5px;line-height:1.25;padding:3px 6px}.dt-seg{gap:6px}.ar-s{flex-wrap:nowrap}.ar-s span{padding:0 13px;font-size:15.5px;white-space:nowrap}}
 @media(max-width:1120px) and (min-width:900px) and (orientation:landscape){.ar-s span{white-space:normal;text-align:center;line-height:1.1;padding:3px 10px;border-radius:14px}.dt-i{gap:0 22px}}
 .calm .dt *{animation:none!important}.dt-b span{transition:opacity .2s}.at-c li{word-spacing:.22em}
+.dt:focus{outline:none}.ptr a:focus-visible,.ptr button:focus-visible,.ptr label input:focus-visible+span{outline:none!important}

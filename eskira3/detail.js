@@ -24,7 +24,7 @@ export default function ({ phone, calm, buzz, lock }) {
   async function open(i, list, li) {
     if (busy || cur !== null) return; busy = true; cur = { i, list, li, d: D[i], last: document.activeElement }; const d = D[i]; buzz(9);
     history.pushState({ dt: i }, ''); setup(i); w2.href = $('.dt-w', d).href; box.style.setProperty('--c', getComputedStyle(d).getPropertyValue('--c')); box.style.setProperty('--t', getComputedStyle(d).getPropertyValue('--t'));
-    if (calm || !d.animate) { box.classList.add('on', 'run1', 'still'); d.classList.add('on'); d.scrollTop = 0; lock(true); root.style.overflow = 'hidden'; off(); back.focus({ preventScroll: true }); busy = false; play(i); return; }
+    if (calm || !d.animate) { box.classList.add('on', 'run1', 'still'); d.classList.add('on'); d.scrollTop = 0; lock(true); root.style.overflow = 'hidden'; off(); d.focus({ preventScroll: true }); busy = false; play(i); return; }
     const next = !phone && li.nextElementSibling; words(li).forEach((n) => { n.animate({ opacity: [1, 0] }, { duration: 130, fill: 'forwards', id: 'card' }); }); if (next) next.animate({ rotate: ['0deg', '22deg'] }, { duration: 260, easing: 'ease-in', fill: 'forwards', id: 'card' });
     lock(true); turn(d, 0, true); await wait(110); box.classList.add('run1'); d.classList.add('on'); d.scrollTop = 0; const r = list.getBoundingClientRect(), P = d.getBoundingClientRect(), Q = D.map((n) => getComputedStyle(n).getPropertyValue('--c'));
     U.forEach((u, k) => { u.style.setProperty('--c', Q[(i + 1 + k) % 6]); go(u, frames(r, P, LG, rad), { duration: 640, delay: k * 85 }); });
@@ -34,7 +34,7 @@ export default function ({ phone, calm, buzz, lock }) {
     if (phone) { go(bar, { backgroundColor: ['rgba(255,255,255,0)', '#fff'], borderColor: ['rgba(220,226,232,0)', '#DCE2E8'] }, { duration: 260, delay: 260 }); go(w2, { opacity: [0, 1], transform: ['translateY(20px)', 'none'] }, { duration: 340, delay: 700, easing: 'ease-out' }); }
     go($('.dt-x', d), { transform: ['translate(34px,90px) rotate(8deg)', 'none'], opacity: [0, 1] }, { duration: 760, delay: 520, easing: 'cubic-bezier(.2,1.15,.35,1)' });
     rest(d).forEach((n, k) => go(n, { transform: ['translateY(30px)', 'none'], opacity: [0, 1] }, { duration: 460, delay: 600 + k * 60, easing: 'cubic-bezier(.2,.8,.2,1)' })); box.classList.add('on'); off();
-    await main.finished; box.classList.add('still'); root.style.overflow = 'hidden'; await wait(330); play(i); await wait(260); drop(d); back.focus({ preventScroll: true }); busy = false; if (wantShut) { wantShut = false; shut(); }
+    await main.finished; box.classList.add('still'); root.style.overflow = 'hidden'; await wait(330); play(i); await wait(260); drop(d); d.focus({ preventScroll: true }); busy = false; if (wantShut) { wantShut = false; shut(); }
   }
 
   async function shut() {
