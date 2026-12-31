@@ -18,25 +18,32 @@
   const show = $('.show'), fan = $('.fan'), S = $$('.s'), hero = $('.hero'), riv = $('.riv'), src = (a) => (phone ? a.s : a.src); let ground = $('.ground'), now = 0, shown = 0, turn = 0, busy = false, ink = '', inHero = true, rolled = 0;
   const setInk = (c) => { if (c !== ink) { ink = c; root.style.setProperty('--ink', c); } };
   const load = (n) => A[n].ok || (A[n].ok = (() => { const i = new Image(); i.src = src(A[n]); return i.decode().catch(() => {}); })()); A[0].ok = Promise.resolve();
-  async function reprint(from = 0, step = 1) {
+  async function reprint(from = 0, step = 1, at = null) {
     if (busy) return; busy = true; const n = (now + step + A.length) % A.length, a = A[n]; await load(n); turn += step;
     S.forEach((s, i) => { const f = $(turn % 2 ? '.fb img' : '.fa img', s); f.removeAttribute('srcset'); f.src = src(a); s.style.setProperty('--d', Math.abs(i - from)); s.style.setProperty('--y', turn * 180 + 'deg'); }); riv.style.setProperty('--rv', turn * 90 + 'deg');
-    /* three rings of colour run out from the rivet: two inks, then the new page */
-    const h = hero.getBoundingClientRect(), r = riv.getBoundingClientRect(), x = r.left - h.left + r.width / 2, y = r.top - h.top + r.height / 2, z = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y)) / 47; ground.style.cssText = `left:${x}px;top:${y}px`;
+    /* three rings of colour run out from the rivet, or from the spot that was clicked: two inks, then the new page */
+    const h = hero.getBoundingClientRect(), r = riv.getBoundingClientRect(), x = at ? at[0] - h.left : r.left - h.left + r.width / 2, y = at ? at[1] - h.top : r.top - h.top + r.height / 2, z = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y)) / 47; ground.style.cssText = `left:${x}px;top:${y}px`;
     ground.innerHTML = [...a.ac, a.bg].map((c, k) => `<i style="background:${c};--k:${k}"></i>`).join(''); void ground.offsetWidth; ground.classList.add('run'); for (const i of ground.children) i.style.transform = `scale(${z})`; now = n;
+    /* the scrollbar takes each colour the moment its ring reaches the right edge */
+    if (fine) { const G = [...ground.children], cs = [...a.ac, a.bg]; let k = 0; const reach = () => { while (k < G.length && G[k].getBoundingClientRect().right >= innerWidth + 6) { if (inHero && !barC) bar0(cs[k]); k++; } if (busy && k < G.length) requestAnimationFrame(reach); }; requestAnimationFrame(reach); }
     setTimeout(() => { root.style.setProperty('--bt', a.bt); setInk(a.ink); navInk(); }, calm ? 0 : 420);
     setTimeout(() => { shown = n; if (inHero) setPage(a.bg); navInk(); const g = document.createElement('div'); g.className = 'ground'; g.setAttribute('aria-hidden', 'true'); ground.replaceWith(g); ground = g; busy = false; load((n + 1) % A.length); }, calm ? 60 : 1240);
   }
   let clock = 0; const tick = () => { clearTimeout(clock); if (!calm) clock = setTimeout(() => { if (!document.hidden && scrollY < innerHeight * .4) reprint(0); tick(); }, 6700); }; tick(); addEventListener('load', () => setTimeout(() => load(1), 600));
   let spv = 0, hot = -1; const sp0 = () => spv || (spv = parseFloat(getComputedStyle(show).getPropertyValue('--sp0')));
   const part = (k) => { if (rolled > .02) k = -1; if (k === hot) return; if (k >= 0 && hot >= 0) buzz(4); hot = k; S.forEach((s, i) => { const d = i - k; s.style.setProperty('--p', k < 0 || !d ? '0deg' : sgn(d) * 5.2 / Math.abs(d) + 'deg'); s.style.setProperty('--u', i === k ? '-5.5%' : '0px'); }); };
-  const which = (e) => { const r = riv.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = r.top + r.height / 2 - e.clientY; return dy < 0 ? -1 : cl(Math.round(Math.atan2(dx, dy) * 57.3 / sp0() + 2.5), 0, 5); };
+  /* only the paper itself counts: the nearest card by angle, and only if the point lies on one of the cards */
+  const near = (e) => { const r = riv.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = r.top + r.height / 2 - e.clientY; return [dx, dy, cl(Math.round((Math.atan2(dx, dy) * 57.3 - (parseFloat(fan.style.rotate) || 0)) / sp0() + 2.5), 0, 5)]; };
+  const which = (e) => { const [dx, dy, k] = near(e); if (dy < 0) return -1; const w = S[0].offsetWidth, h = S[0].offsetHeight * .893, a = ((k - 2.5) * sp0() + (parseFloat(fan.style.rotate) || 0)) / 57.3, u = dx * Math.cos(a) - dy * Math.sin(a), v = dx * Math.sin(a) + dy * Math.cos(a), m = phone ? 8 : 1; return Math.abs(u) <= w / 2 + m && v <= h * (k === hot ? 1.062 : 1) + m ? k : -1; };
   const T = $$('.tabs a').length ? $$((phone ? '.dock' : '.tabs') + ' a') : [], names = T.map((a) => $('span', a).textContent), pick = $('.pick'), rest = 'Vytáhněte si kartu';
   const say = (k) => { const w = k < 0 ? rest : names[k]; if (pick.textContent === w) return; pick.firstChild.textContent = w; pick.classList.remove('sw1'); void pick.offsetWidth; pick.classList.add('sw1'); };
   /* a card is a tab: point at it and it slides out, press it and it opens its part of the page */
   const feel = (e) => { const k = which(e); part(k); if (phone) say(k); };
   fan.addEventListener('pointermove', feel); fan.addEventListener('pointerdown', feel); for (const n of ['pointerleave', 'pointercancel']) fan.addEventListener(n, () => { part(-1); say(-1); });
   fan.addEventListener('pointerup', (e) => { if (e.target.closest('.riv') || e.button > 0) return; const k = which(e); if (k >= 0 && rolled < .02) { buzz(9); open(k, e.clientX, e.clientY); } setTimeout(() => { part(-1); say(-1); }, 700); });
+  /* the empty space around the cards prints the next colour, starting where it was clicked */
+  let hx = 0, hy = 0; hero.addEventListener('pointerdown', (e) => { hx = e.clientX; hy = e.clientY; });
+  hero.addEventListener('click', (e) => { if (e.target.closest('a,button,h1,.lead') || rolled > .02 || going || Math.hypot(e.clientX - hx, e.clientY - hy) > 8 || which(e) >= 0) return; buzz(9); reprint(near(e)[2], 1, [e.clientX, e.clientY]); tick(); });
   riv.addEventListener('click', () => { buzz(9); reprint(0); tick(); });
   let place = () => 0, jump = (y) => scrollTo({ top: y, behavior: 'instant' }), going = false, navInk = () => {};
   /* the picked colour floods the screen, the page changes behind it, the letter folds into the bookmark */
@@ -163,7 +170,7 @@
     /* the text bar comes only when the hand is on the letters themselves, not on the empty rest of the paragraph */
     const rg = document.createRange(), onText = (t) => { if (t.matches('textarea')) return true; let n, o; if (document.caretPositionFromPoint) { const c = document.caretPositionFromPoint(px, py); if (c) { n = c.offsetNode; o = c.offset; } } else if (document.caretRangeFromPoint) { const c = document.caretRangeFromPoint(px, py); if (c) { n = c.startContainer; o = c.startOffset; } } if (!n || n.nodeType !== 3 || !t.contains(n)) return false; rg.setStart(n, Math.max(0, o - 1)); rg.setEnd(n, Math.min(n.length, o + 1)); for (const r of rg.getClientRects()) if (px > r.left - 4 && px < r.right + 4 && py > r.top && py < r.bottom) return true; return false; };
     const read = (t) => { if (!t.closest) return; const k = kind(t); if (k !== shape) { shape = k; cur1.dataset.s = k; } if (k === 'text') cur1.style.setProperty('--h', Math.min(110, parseFloat(getComputedStyle(t).fontSize) * 1.15) + 'px'); const c = colour(t); if (c !== cf) { cf = c; cur1.style.setProperty('--cf', c); cur1.style.setProperty('--cs', c[0] === '#' && lum(c.length < 5 ? '#ffffff' : c) > .5 ? '#0B1D3A' : '#ffffff'); }
-      const f = t.closest('.fan') && !t.closest('.riv') && rolled < .02 ? which({ clientX: px, clientY: py }) : -1, w = f >= 0 ? names[f] : t.closest('.riv') && rolled < .02 ? 'Přetisknout' : ''; if (w !== wd) { wd = w; tag.classList.toggle('on', !!w); if (w) tag.textContent = w; } };
+      const f = t.closest('.fan') && !t.closest('.riv') && rolled < .02 ? which({ clientX: px, clientY: py }) : -1, w = f >= 0 ? names[f] : t.closest('.fan') && rolled < .02 ? 'Přetisknout' : ''; if (w !== wd) { wd = w; tag.classList.toggle('on', !!w); if (w) tag.textContent = w; } };
     addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') { root.classList.remove('hascur'); return; } if (px === -99) root.classList.add('hascur'); px = e.clientX; py = e.clientY; const m = `translate3d(${px}px,${py}px,0)`; cur1.style.transform = m; if (wd) tag.style.transform = `translate3d(${px + 26}px,${py + 20}px,0)`; read(e.target); if (wd) tag.style.transform = `translate3d(${px + 26}px,${py + 20}px,0)`; }, { passive: true });
     addEventListener('pointerdown', () => cur1.classList.add('dwn')); addEventListener('pointerup', () => cur1.classList.remove('dwn')); root.addEventListener('pointerleave', () => { cur1.classList.add('off'); tag.classList.remove('on'); wd = ''; }); root.addEventListener('pointerenter', () => cur1.classList.remove('off'));
     let sc = 0; addEventListener('scroll', () => { if (!sc) sc = setTimeout(() => { sc = 0; const n = document.elementFromPoint(px, py); if (n) read(n); }, 90); }, { passive: true });
