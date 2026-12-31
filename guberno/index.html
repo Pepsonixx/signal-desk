@@ -1,160 +1,106 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>guberno, návrh redesignu (nezávislý koncept)</title>
 <meta name="description" content="Nezávislý návrh nové podoby webu guberno. Oficiální web je guberno.eu.">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f3f8f5">
-<meta property="og:title" content="guberno, návrh redesignu">
-<meta property="og:description" content="Řídili byste auto jen podle zrcátka? Nezávislý koncept, oficiální web je guberno.eu.">
-<meta property="og:image" content="https://pepsonixxx.neocities.org/guberno/nahled.jpg">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0e1f18">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/host-grotesk-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style2.css">
 </head>
 <body>
 <a class="skip" href="#obsah">Přejít na obsah</a>
 <p class="koncept">Nezávislý návrh redesignu, autor Josef Kolář. <a href="https://guberno.eu/">Oficiální web je guberno.eu</a></p>
 <header class="top">
-  <a class="brand" href="#uvod" aria-label="guberno, na začátek"><img src="logo.svg" alt="" width="36" height="36"><span>guberno</span></a>
-  <nav id="menu" aria-label="Sekce webu">
-    <a href="#vyhled">Výhled</a><a href="#otazky">Na co odpoví</a><a href="#technologie">Technologie</a><a href="#start">Jak začít</a><a href="#faq">Časté otázky</a>
-  </nav>
-  <a class="btn small" href="#friendly">Friendly program</a>
-  <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
+  <a class="brand" href="#uvod" aria-label="guberno, na začátek"><img src="logo.svg" alt="" width="30" height="30">guberno</a>
+  <nav id="menu" aria-label="Sekce webu"><a href="#video">Ukázka aplikace</a><a href="#vyhled">Výhled 13 týdnů</a><a href="#technologie">Technologie</a><a href="#faq">Časté otázky</a></nav>
+  <a class="btn o small" href="#friendly">Friendly program</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
-
 <main id="obsah">
-<section class="hero" id="uvod" aria-label="Úvod">
-  <canvas id="road" aria-hidden="true"></canvas>
-  <canvas id="glass" aria-hidden="true"></canvas>
-  <div class="wiper" aria-hidden="true"></div>
-  <div class="hero-text">
-    <h1>Účetnictví ukazuje, kde jste byli. guberno ukáže, kam se vydat.</h1>
-    <p>Propojí účetnictví, CRM a výrobu do jednoho přehledu peněz a výhledu na 13 týdnů. Čísla počítá kód, AI je vysvětlí a rozhodnutí zůstává na vás.</p>
-    <div class="row"><a class="btn" href="#friendly">Chci do friendly programu</a><a class="btn line" href="https://demo.guberno.eu">Vyzkoušet demo</a></div>
+<section class="hero" id="uvod">
+  <div class="h-main">
+    <div class="h-title"><h1><span class="lead">Účetnictví ukazuje, kde jste byli.</span> <span class="ln"><span>guberno ukáže,</span></span> <span class="ln"><span>kam se vydat.</span></span></h1></div>
+    <div class="h-photo"><img src="silnice.jpg" alt="Dálnice, která mizí v mlze" width="1470" height="729"><div class="weeks" id="weeks" aria-hidden="true"></div></div>
   </div>
-  <button class="play" id="play">
-    <span class="play-sq" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></span>
-    <span class="play-tx"><b>Řídili byste auto jen podle zrcátka?</b><span>Přehrát film, 34 sekund</span></span>
-  </button>
-  <div class="ctl" id="ctl" hidden>
-    <button id="pp" aria-label="Pozastavit"><svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
-    <input id="seek" type="range" min="0" max="34" step=".05" value="0" aria-label="Pozice ve filmu">
-    <output id="time">0:00</output>
-    <button id="snd" aria-label="Vypnout zvuk"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="i-on" d="M15 8.500a5 5 0 0 1 0 7M17.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="i-off" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg></button>
-    <button id="full" aria-label="Celá obrazovka"><svg viewBox="0 0 24 24"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button id="close" class="txt">Zavřít film</button>
-  </div>
-  <div class="end" id="end" hidden><a class="btn" href="#vyhled" id="try">Zkusit to na číslech</a><button class="btn line" id="again">Přehrát znovu</button></div>
+  <aside class="panel" aria-label="Obrazovky aplikace">
+    <p class="p-lead">Finanční navigátor pro CFO a vedení. Spojí účetnictví, CRM a výrobu do výhledu na 13 týdnů.</p>
+    <div class="p-list"><p class="mono head"><span>Stav firmy</span><span>testovací data</span></p><ul id="mods"></ul></div>
+    <div class="p-chart"><p class="mono head"><span>Prognóza 13T</span><span id="pv">mil. Kč</span></p><svg id="mini" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    <a class="p-cta" href="#friendly"><span>Chci do friendly programu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8.500 6H18v9.500"/></svg></a>
+  </aside>
 </section>
 
-<section class="wrap look" id="vyhled">
-  <div class="head"><h2>Kdy budete mít na účtu nejméně?</h2><p>Zapněte rozhodnutí, které zvažujete, a sledujte dalších 13 týdnů.</p></div>
-  <div class="sim">
+<section class="vid" id="video">
+  <div class="v-head"><h2>Osm minut videa. Nebo jen ta otázka, která vás pálí.</h2><p>Vyberte ji a video skočí rovnou na odpověď přímo v aplikaci.</p></div>
+  <div class="v-grid">
+    <ol class="qs" id="qs"></ol>
+    <div class="v-stick"><div class="player" id="player"><video id="v" playsinline preload="none" poster="video.jpg" controls></video><button class="bigplay" id="bigplay"><span>Přehrát od začátku</span><i class="mono">8 min</i></button></div>
+      <p class="mono now"><span id="nowq">Aplikace guberno, testovací data</span><a id="orig" href="https://guberno.eu/assets/video/guberno-navigator-v6.mp4">Otevřít na guberno.eu</a></p></div>
+  </div>
+</section>
+
+<section class="trio" id="princip">
+  <div class="t-pin">
+    <ol class="t-text"><li><h2>Čísla spočte kód.</h2><p>Stejná data dají vždy stejný výsledek. Když AI vypnete, čísla se nezmění.</p></li><li><h2>Vysvětlí AI.</h2><p>Popíše souvislosti a navrhne kroky. Vedle návrhu vidíte data, ze kterých vycházela.</p></li><li><h2>Rozhodne člověk.</h2><p>Každý zápis začíná jako návrh. Bez vašeho schválení se nic nezaúčtuje ani nezaplatí.</p></li></ol>
+    <div class="t-fig" aria-hidden="true"><div class="sq s3"><span>Vy</span><div class="sq s2"><span>AI</span><div class="sq s1"><span>Kód</span></div></div></div></div>
+  </div>
+</section>
+
+<section class="sim" id="vyhled">
+  <div class="s-top"><h2>Kdy budete mít na účtu nejméně?</h2><p>Zapněte rozhodnutí, které zvažujete.</p></div>
+  <div class="s-grid">
+    <div class="s-num" id="verdict" aria-live="polite"></div>
+    <div class="s-chart"><svg id="chart" viewBox="0 0 1000 400" role="img" aria-labelledby="verdict"></svg></div>
     <div class="opts" role="group" aria-label="Rozhodnutí">
-      <label><input type="checkbox" value="clovek"><span class="sw"></span><span><b>Přijmout člověka</b><small>od 3. týdne, 25 tisíc týdně</small></span></label>
-      <label><input type="checkbox" value="stroj"><span class="sw"></span><span><b>Koupit stroj</b><small>v 5. týdnu, 1,4 mil. Kč</small></span></label>
-      <label><input type="checkbox" value="pozde"><span class="sw"></span><span><b>Zákazník zaplatí pozdě</b><small>1,1 mil. Kč až v 8. týdnu místo ve 4.</small></span></label>
-      <p class="verdict" id="verdict" aria-live="polite"></p>
+      <label><input type="checkbox" value="clovek"><span><b>Přijmout člověka</b><i class="mono">od 3. týdne, 25 tis. týdně</i></span></label>
+      <label><input type="checkbox" value="stroj"><span><b>Koupit stroj</b><i class="mono">5. týden, 1,4 mil. Kč</i></span></label>
+      <label><input type="checkbox" value="pozde"><span><b>Zákazník zaplatí pozdě</b><i class="mono">1,1 mil. Kč o 4 týdny později</i></span></label>
     </div>
-    <div class="chart"><svg id="chart" viewBox="0 0 760 420" role="img" aria-labelledby="verdict"></svg><p class="note">Ilustrativní data smyšlené firmy.</p></div>
   </div>
+  <p class="mono fine">Ilustrativní data smyšlené firmy.</p>
 </section>
 
-<section class="band">
-  <div class="wrap trust">
-    <div><h2>Čísla spočte kód. Vysvětlí AI. Rozhodne člověk.</h2>
-      <p>Každé číslo má svůj zdroj. Každý návrh AI vidíte spolu s daty, ze kterých vycházel.</p>
-      <label class="aisw"><input type="checkbox" id="ai" checked><span class="sw"></span><span id="aitx">AI je zapnutá. Zkuste ji vypnout.</span></label></div>
-    <dl class="report" id="report">
-      <div><dt>Kód</dt><dd><strong>1,6 mil. Kč</strong> bude na účtu v 7. týdnu. Stejná data dají vždy stejný výsledek.</dd></div>
-      <div class="ai"><dt>AI</dt><dd><span>Pod rezervu vás stáhne nákup materiálu v 6. týdnu. Navrhuje ho o dva týdny posunout.</span></dd></div>
-      <div><dt>Vy</dt><dd>Návrh schválíte, upravíte, nebo zamítnete. Bez vás se nic nezmění.</dd></div>
-      <p class="note">Ilustrativní příklad.</p>
-    </dl>
-  </div>
-</section>
-
-<section class="wrap" id="otazky">
-  <div class="head"><h2>Na co guberno odpoví</h2></div>
-  <dl class="qs">
-    <div><dt>Proč nám klesla marže, když tržby rostou?</dt><dd>Propojí účetnictví s provozem a výrobou a ukáže, kde se odchýlily náklady, zakázky nebo vstupy.</dd></div>
-    <div><dt>Kam nám tečou peníze?</dt><dd>Sleduje peníze napříč účty, převody mezi firmami, pracovním kapitálem a druhy nákladů.</dd></div>
-    <div><dt>Které zakázky a zákazníci nás stojí peníze?</dt><dd>Porovná výnosy, přímé náklady, vytížení a placení podle zakázek i odběratelů.</dd></div>
-    <div><dt>Můžeme si dovolit dalšího člověka nebo investici?</dt><dd>Spočítá dopad na peníze, rezervy a podmínky úvěrů dřív, než podepíšete.</dd></div>
-    <div><dt>Na co se mám tento měsíc podívat jako první?</dt><dd>Seřadí priority a odchylky a připraví doporučené kroky ke schválení.</dd></div>
+<section class="tech" id="technologie">
+  <div class="k-head"><h2>Vaše systémy zůstávají. guberno z nich čte a staví nad nimi.</h2></div>
+  <ul class="cards">
+    <li><svg id="d1" viewBox="0 0 200 200"></svg><h3>Datové pumpy</h3><p>Data z ERP, CRM a výroby se přenášejí sama, denně i častěji. Žádné ruční exporty.</p></li>
+    <li><svg id="d2" viewBox="0 0 200 200"></svg><h3>Datové jezero</h3><p>Všechno v jednom modelu v BigQuery, v regionu EU, oddělené podle klienta.</p></li>
+    <li><svg id="d3" viewBox="0 0 200 200"></svg><h3>MCP servery</h3><p>AI se přes ně doptává na související data. Nástroje i otázky si upravíte.</p></li>
+    <li><svg id="d4" viewBox="0 0 200 200"></svg><h3>Výpočty v kódu</h3><p>Hodnoty, limity a kontroly počítá přesný kód, ne jazykový model.</p></li>
+    <li><svg id="d5" viewBox="0 0 200 200"></svg><h3>Schválení a audit</h3><p>Pravidla mají verze a záznam každého běhu i rozhodnutí nejde změnit.</p></li>
+  </ul>
+  <dl class="sec">
+    <div><dt>Data</dt><dd>Region EU</dd></div><div><dt>Trénování AI</dt><dd>Nikdy na vašich datech</dd></div><div><dt>Zdrojové systémy</dt><dd>Jen čtení</dd></div><div><dt>Přihlášení</dt><dd>Dva faktory, jako do banky</dd></div>
   </dl>
 </section>
 
 <section class="hours">
-  <div class="wrap">
-    <div class="head"><h2>Kolik času se vám uvolní</h2><p>Jeden čtvereček je jedna hodina z 298, které teď měsíčně zaberou sledované rutiny: 232 hodin týmu a 66 hodin CFO.</p></div>
-    <div class="hbox">
-      <div class="hctl"><p class="big"><span id="hnum">94 až 97</span> hodin měsíčně</p>
-        <div class="seg" role="radiogroup" aria-label="Scénář odhadu"><label><input type="radio" name="h" value="49,51"><span>Nízký</span></label><label><input type="radio" name="h" value="94,97" checked><span>Základní</span></label><label><input type="radio" name="h" value="142,148"><span>Vysoký</span></label></div>
-        <p class="note">Odhad modelu guberno, uvedený na guberno.eu.</p></div>
-      <div class="cells" id="cells" aria-hidden="true"></div>
-    </div>
-  </div>
+  <div class="d-fig"><canvas id="dots" aria-hidden="true"></canvas></div>
+  <div class="d-tx"><h2><span id="hnum">94 až 97</span> hodin měsíčně zpět</h2>
+    <p>Jeden bod je jedna hodina z 298, které teď tým a CFO tráví sledovanými rutinami.</p>
+    <div class="seg" role="radiogroup" aria-label="Scénář odhadu"><label><input type="radio" name="h" value="49,51"><span>Nízký odhad</span></label><label><input type="radio" name="h" value="94,97" checked><span>Základní</span></label><label><input type="radio" name="h" value="142,148"><span>Vysoký</span></label></div>
+    <p class="mono fine">Odhad modelu guberno z guberno.eu.</p></div>
 </section>
 
-<section class="wrap" id="technologie">
-  <div class="head"><h2>Jak to funguje pod kapotou</h2><p>Vaše systémy zůstávají. guberno z nich jen čte a staví nad nimi.</p></div>
-  <ol class="flow">
-    <li><h3>Zdroje</h3><p>ERP, CRM a výroba. Data se přenášejí sama, denně i častěji.</p></li>
-    <li><h3>Úložiště</h3><p>Datové jezero v BigQuery v regionu EU, vše v jednom modelu.</p></li>
-    <li><h3>Výpočty</h3><p>Kód počítá hodnoty, limity a kontroly. Vždy stejně.</p></li>
-    <li><h3>Výklad</h3><p>AI se přes MCP servery doptává na souvislosti a navrhuje kroky.</p></li>
-    <li><h3>Schválení</h3><p>Poslední slovo má člověk. Vše zůstává v auditním záznamu.</p></li>
-  </ol>
-  <div class="sec"><h3>Bezpečnost</h3>
-    <ul><li>Data jsou uložená v regionu EU a oddělená podle klienta.</li><li>Model se na vašich datech netrénuje.</li><li>Zdroje se jen čtou. Každý zápis je návrh ke schválení.</li><li>Záznam každého běhu a rozhodnutí nejde změnit.</li><li>Přihlášení má dva faktory, stejně jako do banky.</li></ul></div>
+<section class="fr" id="friendly">
+  <div class="f-l"><h2>První zákazníci mají nastavení v ceně.</h2>
+    <p>Friendly program má omezený počet míst. Podmínkou je, že vaše systémy jde napojit automaticky. To guberno ověří předem.</p>
+    <div class="row"><a class="btn k" href="https://guberno.eu/#demo-a-friendly">Předregistrovat se na guberno.eu</a><a class="btn kl" href="https://demo.guberno.eu">Vyzkoušet demo</a></div></div>
+  <ol class="steps"><li><h3>Audit dat</h3><p>Projdeme systémy, najdeme překryvy a doplníme, co chybí, třeba leasingy.</p></li><li><h3>Napojení</h3><p>Automatický a zabezpečený přenos bez zásahu do chodu ERP.</p></li><li><h3>Pravidla a přístupy</h3><p>Metriky, limity, role a schvalovací kroky.</p></li><li><h3>Provoz</h3><p>Rutiny běží, odchylky hlídáme a kroky schvalujete vy.</p></li></ol>
 </section>
 
-<section class="wrap start" id="start">
-  <div class="head"><h2>Od auditu dat po ostrý provoz</h2></div>
-  <svg class="way" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path id="wayb" d="M-20 100C140 20 260 20 400 78S700 140 860 74S1090 20 1220 60"/><path class="dash" d="M-20 100C140 20 260 20 400 78S700 140 860 74S1090 20 1220 60"/></svg>
-  <ol class="steps">
-    <li><h3>Audit dat</h3><p>Projdeme vaše systémy, najdeme překryvy a doplníme, co chybí, třeba leasingy.</p></li>
-    <li><h3>Napojení</h3><p>Nastavíme automatický a zabezpečený přenos bez zásahu do chodu ERP.</p></li>
-    <li><h3>Pravidla a přístupy</h3><p>Nastavíme metriky, limity, role a schvalovací kroky.</p></li>
-    <li><h3>Provoz</h3><p>Spustíme rutiny, sledujeme odchylky a vy schvalujete doporučené kroky.</p></li>
-  </ol>
-</section>
-
-<section class="band" id="friendly">
-  <div class="wrap friendly">
-    <div><h2>Friendly program: nastavení v ceně</h2>
-      <p>Pro první zákazníky připraví guberno napojení a nastavení bez konfiguračního poplatku. Počet míst je omezený a podmínkou je, že vaše systémy jde napojit automaticky.</p>
-      <p>Připravte si název a verzi systémů. Dvě otázky ve formuláři napoví, jak na tom jste.</p></div>
-    <form id="fit" class="fit">
-      <fieldset><legend>Které systémy používáte?</legend><div class="chips"><label><input type="checkbox" name="s" value="účetnictví nebo ERP"><span>Účetnictví nebo ERP</span></label><label><input type="checkbox" name="s" value="CRM"><span>CRM</span></label><label><input type="checkbox" name="s" value="výroba nebo MES"><span>Výroba nebo MES</span></label></div></fieldset>
-      <fieldset><legend>Mají API nebo jiný automatický přístup k datům?</legend><div class="chips"><label><input type="radio" name="a" value="ano"><span>Ano</span></label><label><input type="radio" name="a" value="ne"><span>Ne</span></label><label><input type="radio" name="a" value="nevim"><span>Nevím</span></label></div></fieldset>
-      <p id="fitout" aria-live="polite">Vyberte systémy a přístup k datům.</p>
-      <a class="btn" href="https://guberno.eu/#demo-a-friendly">Předregistrovat se na guberno.eu</a>
-      <p class="note">Tento návrh nic neukládá ani neodesílá.</p>
-    </form>
-  </div>
-</section>
-
-<section class="wrap faq" id="faq">
-  <h2>Časté otázky</h2>
-  <div>
-    <details><summary>Kde jsou data uložená?</summary><p>V cloudu v regionu EU, oddělená podle klienta a role.</p></details>
-    <details><summary>Používají se data k trénování AI?</summary><p>Ne. Modely běží v placeném režimu, který se na datech zákazníků netrénuje.</p></details>
-    <details><summary>Jak často se data aktualizují?</summary><p>Obvykle každý den. Data, u kterých záleží na čase, třeba příchozí platby, i častěji.</p></details>
-    <details><summary>Musíme ručně nahrávat tabulky?</summary><p>Ne, přenos je automatický. Výjimkou je podklad k investičnímu záměru.</p></details>
-    <details><summary>Může si AI vymyslet čísla?</summary><p>Ne. Čísla počítá a kontroluje kód. AI je vysvětluje a navrhuje kroky, které schvalujete.</p></details>
-    <details><summary>Provede systém změnu nebo platbu sám?</summary><p>Ne. Každý zápis začíná jako návrh pro člověka.</p></details>
-  </div>
-</section>
-
-<section class="last"><div class="wrap"><h2>Kormidlo držíte vy.</h2><p>Název guberno vychází z latinského slova pro kormidlování a řízení.</p><div class="row"><a class="btn inv" href="#friendly">Chci do friendly programu</a><button class="btn ghost" id="replay">Přehrát film</button></div></div></section>
+<section class="faq" id="faq"><h2>Časté otázky</h2><div>
+  <details><summary>Musíme ručně nahrávat tabulky?</summary><p>Ne, přenos je automatický. Výjimkou je podklad k investičnímu záměru.</p></details>
+  <details><summary>Může si AI vymyslet čísla?</summary><p>Ne. Čísla počítá a kontroluje kód. AI je vysvětluje a navrhuje kroky, které schvalujete.</p></details>
+  <details><summary>Provede systém změnu nebo platbu sám?</summary><p>Ne. Každý zápis začíná jako návrh pro člověka.</p></details>
+  <details><summary>Jak často se data aktualizují?</summary><p>Obvykle každý den. Data, u kterých záleží na čase, třeba příchozí platby, i častěji.</p></details>
+  <details><summary>Co o našich systémech potřebujete vědět?</summary><p>Název a verzi systému a jestli má API nebo jiný automatický přístup k datům. Některé databáze nejsou přístupné zvenku, proto se napojení ověřuje předem.</p></details>
+  <details><summary>Kde jsou data uložená?</summary><p>V cloudu v regionu EU, oddělená podle klienta a role.</p></details>
+</div></section>
 </main>
-<footer class="wrap foot"><p>Nezávislý návrh redesignu, © 2026 Josef Kolář. Není to oficiální web.</p><p>guberno je produkt společnosti <a href="https://www.logicstream.eu">LogicStream s.r.o.</a> Přihlášení a registrace jsou na <a href="https://guberno.eu/">guberno.eu</a>.</p></footer>
-<script src="road.js" defer></script><script src="film.js" defer></script><script src="app.js" defer></script>
+<footer><p class="word" aria-hidden="true">guberno</p><div class="f-row"><p>Nezávislý návrh redesignu, © 2026 Josef Kolář. Není to oficiální web.</p><p>guberno je produkt společnosti <a href="https://www.logicstream.eu">LogicStream s.r.o.</a> Přihlášení a registrace jsou na <a href="https://guberno.eu/">guberno.eu</a>.</p><p>Fotka <a href="https://unsplash.com/photos/road-passing-by-in-road-while-fogging-_v6mhdOK2g0">Markus Spiske, Unsplash</a></p></div></footer>
+<script src="app2.js" defer></script>
 </body></html>
