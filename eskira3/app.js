@@ -85,7 +85,7 @@
     T.forEach((t) => { const h = (b) => () => { t.hold = b; go(); }; t.el.addEventListener('pointerenter', h(true)); for (const n of ['pointerleave', 'pointercancel']) t.el.addEventListener(n, h(false)); t.el.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') h(false)(); }); }); fit(); document.fonts?.ready.then(fit); addEventListener('resize', fit); }
 
   /* services: a card opens over the whole screen. The code for it is fetched when the section comes near */
-  let lock = () => {}, front = () => -1, dtl = null; const detail = () => dtl ||= import('./detail.js?7').then((m) => m.default({ phone, calm, buzz, lock: (b) => lock(b) })), more = (i, list, li) => detail().then((d) => d.open(i, list, li));
+  let lock = () => {}, front = () => -1, dtl = null; const detail = () => dtl ||= import('./detail.js?8').then((m) => m.default({ phone, calm, buzz, lock: (b) => lock(b) })), more = (i, list, li) => detail().then((d) => d.open(i, list, li));
   { const o = new IntersectionObserver((l) => { if (l.some((x) => x.isIntersecting)) { o.disconnect(); detail(); } }, { rootMargin: '900px' }); o.observe($(phone ? '.ms' : '.serv')); }
   /* the focus ring is for people who move with the Tab key, a mouse or a finger never lights it up */ root.classList.add('ptr'); addEventListener('keydown', (e) => { if (e.key === 'Tab') root.classList.remove('ptr'); }, true); addEventListener('pointerdown', () => root.classList.add('ptr'), true); $$('.serv ul li').forEach((li, k) => li.addEventListener('click', (e) => { if (e.target.closest('a')) return; const f = front(); if (f < 0 || f === k) more(k, li.parentNode, li); else jumpSv(k); })); let jumpSv = () => {};
   if (phone) return mobile();
@@ -118,7 +118,7 @@
 
   let svN = 1; const svC = $('.serv .cue'), svB = $('b', svC);
   /* the scroll only says which card should be on top. The card then swings in by itself and always finishes, so none of them can stay lying askew */
-  let sg = 0, sG = 0, sv1 = 0, sT = 0; const swing = (raw) => { if (Math.abs(raw - sG) > .56) sG = cl(Math.round(raw), 0, 5); const t = performance.now(), dt = Math.min(.034, (t - sT) / 1000 || .016); sT = t; for (let n = 0; n < 2; n++) { sv1 += ((sG - sg) * 78 - sv1 * 15.5) * dt / 2; sg += sv1 * dt / 2; } if (Math.abs(sG - sg) < .0015 && Math.abs(sv1) < .01) { sg = sG; sv1 = 0; } return sg; };
+  let s0 = 0, sIn = false, sg = 0, sG = 0, sv1 = 0, sT = 0; const swing = (raw) => { if (Math.abs(raw - sG) > .56) sG = cl(Math.round(raw), 0, 5); const t = performance.now(), dt = Math.min(.034, (t - sT) / 1000 || .016); sT = t; for (let n = 0; n < 2; n++) { sv1 += ((sG - sg) * 78 - sv1 * 15.5) * dt / 2; sg += sv1 * dt / 2; } if (Math.abs(sG - sg) < .0015 && Math.abs(sv1) < .01) { sg = sG; sv1 = 0; } return sg; };
   let nd = 0; const peek = () => { nd = 0; if (!nt) return 0; const k = (performance.now() - nt) / 1300; if (k >= 1) { nt = 0; return 0; } return nd = .075 * Math.sin(Math.PI * io(k)); };
   function frame() {
     const y = scrollY, dv = y - last; last = y; vel += (cl(dv, -90, 90) - vel) * .18; mx += (tx - mx) * .09; my += (ty - my) * .09; if (sd === null) { sx *= .82; if (Math.abs(sx) < .3) sx = 0; } pv += -pulse * .16; pv *= .8; pulse += pv; if (Math.abs(pulse) + Math.abs(pv) < .002) pulse = pv = 0; if (cid === null && cv) { cv *= .95; cy += cv; if (Math.abs(cv) < .05) cv = 0; }
@@ -149,15 +149,15 @@
     /* past the portfolio the header steps aside on the way down and comes back on the way up */
     const so = s > TL + H * .9; if (so !== solid) { solid = so; head.classList.toggle('solid', so); } const hd = so && (dv > 2 ? true : dv < -2 ? false : hidden); if (hd !== hidden) { hidden = hd; head.classList.toggle('hid', hd); }
     /* 3. services swing in on the rivet */
-    const b = y - sTop; if (b > -H && b < serv.offsetHeight) { const g = swing(cl(b / (desk ? 430 : sv * .48), 0, 5)), gn = sG + 1; if (gn !== svN) { svN = gn; svB.textContent = gn; } for (let i = 0; i < 6; i++) { const d = i - g, e = i === 0 ? cl((b + H * .75) / (H * .75)) : cl(1 - d), on = e > 0; if (SW[i]._o !== on) { SW[i]._o = on; SW[i].classList.toggle('on', on); } if (on) SW[i].style.transform = `translateY(${i ? (((1 - cl(e * 2.4)) ** 2) * H * .42).toFixed(1) : 0}px) rotate(${((1 - out(e)) * 96 - cl(g - i, 0, 5) * (desk ? 6.5 : 2.6)).toFixed(3)}deg)`; } } else if (sg !== sG || sv1) { sg = sG; sv1 = 0; }
+    const b = y - sTop; if (b > -H && b < serv.offsetHeight) { { const go0 = b > -H * .52 ? 1 : 0, st = go0 - s0; s0 = Math.abs(st) < .004 ? go0 : s0 + st * .09; sIn = s0 !== go0; } const g = swing(cl(b / (desk ? 430 : sv * .48), 0, 5)), gn = sG + 1; if (gn !== svN) { svN = gn; svB.textContent = gn; } for (let i = 0; i < 6; i++) { const d = i - g, e = i === 0 ? s0 : cl(1 - d), on = e > 0; if (SW[i]._o !== on) { SW[i]._o = on; SW[i].classList.toggle('on', on); } if (on) SW[i].style.transform = `translateY(${i ? (((1 - cl(e * 2.4)) ** 2) * H * .42).toFixed(1) : 0}px) rotate(${((1 - out(e)) * 96 - cl(g - i, 0, 5) * (desk ? 6.5 : 2.6)).toFixed(3)}deg)`; } } else { sg = sG; sv1 = 0; sIn = false; if (b <= -H) s0 = 0; }
     /* 5. a drop of blue floods the page, the fan opens again */
     if (y + H > kTop - 10) { const k = io(cl((y + H - kTop) / (H * .62))); cg.style.transform = `scale(${k * Math.hypot(W / 2, kH) / 48})`; const e = cl((y + H - eTop) / (end.offsetHeight * .98)); end.style.setProperty('--es', 1.5 + 17 * out(e) + 'deg'); }
-    return Math.abs(dv) > .1 || Math.abs(vel) > .08 || Math.abs(tx - mx) + Math.abs(ty - my) > .004 || cv || sx || pulse || pv || nt || sg !== sG;
+    return Math.abs(dv) > .1 || Math.abs(vel) > .08 || Math.abs(tx - mx) + Math.abs(ty - my) > .004 || cv || sx || pulse || pv || nt || sg !== sG || sIn;
   }
   /* nothing happens for a while in the portfolio: the next card looks in from the right and goes back, so it is clear the page goes on */
   let nt = 0, nTimer = 0, seen = 0; const told = {}, look1 = () => { clearTimeout(nTimer); nTimer = setTimeout(() => { if (rolled >= 1 && cid === null && cur >= 0 && cur < N - 1 && seen < 5 && (told[cur] || 0) < 2 && !document.hidden && scrollY - top0 < HL + (N - 1) * ST) { told[cur] = (told[cur] || 0) + 1; nt = performance.now(); wake(); } look1(); }, 3600); };
   addEventListener('scroll', look1, { passive: true });
-  let run = false, idle = 0; function loop() { if (frame()) idle = 0; else idle++; if (idle < 6) requestAnimationFrame(loop); else run = false; } function wake() { idle = 0; if (!run) { run = true; requestAnimationFrame(loop); } }
+  let run = false, idle = 0; function loop() { let m = false; try { m = frame(); } catch (e) { console.error(e); } if (m) idle = 0; else idle++; if (idle < 6) requestAnimationFrame(loop); else run = false; } function wake() { idle = 0; if (!run) { run = true; requestAnimationFrame(loop); } }
   addEventListener('scroll', wake, { passive: true }); let ow = 0; const rs = () => { if (innerWidth !== ow || deskQ.matches) { ow = innerWidth; size(); } }; addEventListener('resize', rs); rs(); document.fonts?.ready.then(size); addEventListener('load', () => { size(); warm(0); warm(1); });
   /* depth follows the mouse, or the tilt of the phone where that is allowed without asking */
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
