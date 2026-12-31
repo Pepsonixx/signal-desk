@@ -50,7 +50,7 @@ chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s
 assert SV[1][0]=='Digitální tisk' and SV[2][0]=='Ofsetový tisk'
 SV=[SV[0],('Tisk','','Digitální pro menší náklady, expresně i do druhého dne, do 300 g/m² a A3+. Ofsetový pro vyšší, s přímými barvami, lakem, laminem, výsekem a šitou i vázanou vazbou.',''),('Tvorba webů','','Web, který ladí s vaším logem i obaly, na počítači i v mobilu. Jak to může vypadat? Právě na jednom jste.','')]+list(SV[3:])
 SV[3]=('Obaly','','Krabičky na míru, od tvaru přes potisk až po hotový kus. Jednu, nebo celou řadu, která v regálu drží pohromadě. I s odesláním.','')
-SV[5]=('Akce a reklama','','Reklamní rolety, stojany do obchodů, tašky, potisk předmětů, plakáty a letáky. Aby vás bylo vidět na veletrhu i v obchodě.','')
+SV[5]=('Akce a reklama','','Navrhneme reklamní rolety, stojany do obchodů, tašky, potisk předmětů, plakáty a letáky. Aby vás bylo vidět na veletrhu i v obchodě.','')
 subj=['Logo nebo grafika','Digitální nebo ofsetový tisk','Web','Obal','Časopis nebo kniha','Akce a reklama']
 sv=''.join(f'''<li class="sw" data-i="{i}" style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><span class="lks"><button type="button" class="ln mo">Zjistit více</button><a class="ln" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat o tom</a></span><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
 cl=' '.join(f'<li>{z(c)}{"," if i<len(CL)-1 else ""}</li>' for i,c in enumerate(CL))
@@ -125,7 +125,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?55" defer></script>
+<script src="app.js?56" defer></script>
 </body>
 </html>''')
 import re as _q
