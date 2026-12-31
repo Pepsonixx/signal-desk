@@ -118,7 +118,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?23" defer></script>
+<script src="app.js?24" defer></script>
 </body>
 </html>''')
 import re as _q

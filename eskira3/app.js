@@ -25,7 +25,7 @@
     const h = hero.getBoundingClientRect(), r = riv.getBoundingClientRect(), x = at ? at[0] - h.left : r.left - h.left + r.width / 2, y = at ? at[1] - h.top : r.top - h.top + r.height / 2, z = Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y)) / 47; ground.style.cssText = `left:${x}px;top:${y}px`;
     ground.innerHTML = [...a.ac, a.bg].map((c, k) => `<i style="background:${c};--k:${k}"></i>`).join(''); void ground.offsetWidth; ground.classList.add('run'); for (const i of ground.children) i.style.transform = `scale(${z})`; now = n;
     /* the scrollbar takes each colour the moment its ring reaches the right edge */
-    if (fine) { const G = [...ground.children], cs = [...a.ac, a.bg]; let k = 0; const reach = () => { while (k < G.length && G[k].getBoundingClientRect().right >= innerWidth + 6) { if (inHero && !barC) bar0(cs[k]); k++; } if (busy && k < G.length) requestAnimationFrame(reach); }; requestAnimationFrame(reach); }
+    if (!phone) { const G = [...ground.children], cs = [...a.ac, a.bg]; let k = 0; const reach = () => { while (k < G.length && G[k].getBoundingClientRect().right >= innerWidth + 6) { if (inHero && !barC) bar0(cs[k]); k++; } if (busy && k < G.length) requestAnimationFrame(reach); }; requestAnimationFrame(reach); }
     setTimeout(() => { root.style.setProperty('--bt', a.bt); setInk(a.ink); navInk(); }, calm ? 0 : 420);
     setTimeout(() => { shown = n; if (inHero) setPage(a.bg); navInk(); const g = document.createElement('div'); g.className = 'ground'; g.setAttribute('aria-hidden', 'true'); ground.replaceWith(g); ground = g; busy = false; load((n + 1) % A.length); }, calm ? 60 : 1240);
   }
