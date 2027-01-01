@@ -363,3 +363,24 @@ footer{align-items:flex-end}footer .lang{margin:0 0 -13px;gap:22px;font-size:15p
 .ev-s{display:flex;justify-content:center;gap:clamp(6px,1vw,14px)}.ev-s label{position:relative;width:48px;height:48px;cursor:pointer}.ev-s span{position:absolute;inset:4px;border-radius:50%;background:linear-gradient(135deg,var(--a) 0 62%,var(--b) 62%);transition:box-shadow .2s,scale .2s}.ev-s input:checked+span{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--nv)}.ev-s input:focus-visible+span{outline:3px solid #0062AE;outline-offset:7px}.ev-s+.dt-cap{align-self:center;text-align:center;min-height:0}
 @media(max-width:599px){.ev-l span{display:none}.ev-i{flex-basis:100%}.ev-s{justify-content:space-between}.ev-s label{width:44px;height:44px}}
 @media(max-width:350px){.ev-s label{width:40px}}
+
+/* ---- phone: depth while scrolling. The browser moves these by itself, in step with the finger, no script runs. Phones that cannot do it keep the page as it was ---- */
+@supports (animation-timeline:view()) and (animation-range:cover 0px cover 10px){
+.ph:not(.calm) .wheel{animation:phw linear both;animation-timeline:scroll(root block);animation-range:0px 82svh;transform-origin:50% 78%}
+@keyframes phw{0%{translate:0 0;rotate:0deg;scale:1}42%{translate:0 7svh;rotate:16deg;scale:.82}100%{translate:118vw 17svh;rotate:150deg;scale:.76}}
+.ph:not(.calm) .s{animation:phs linear both;animation-timeline:scroll(root block);animation-range:0px 36svh}
+.ph:not(.calm) .wave .s{animation:wv .9s cubic-bezier(.3,.6,.3,1) calc((var(--i) + 2.5)*85ms),phs linear both;animation-timeline:auto,scroll(root block);animation-range:normal,0px 36svh}
+@keyframes phs{to{rotate:calc(var(--i)*48.6deg)}}
+.ph:not(.calm) .hero h1>span,.ph:not(.calm) .pick{animation:phl linear both;animation-timeline:scroll(root block);animation-range:0px 34svh}.ph:not(.calm) .hero h1>span:nth-child(2){animation-name:phr}.ph:not(.calm) .pick{animation-name:pho;animation-range:0px 9svh}
+@keyframes phl{7%{translate:0 0}to{translate:-112vw 0}}@keyframes phr{7%{translate:0 0}to{translate:112vw 0}}@keyframes pho{to{opacity:0}}
+.ph:not(.calm) .mw{view-timeline:--mw block}
+.ph:not(.calm) .mc .ma{animation:pma linear both;animation-timeline:--mw}.ph:not(.calm) .mc h3{animation:pmh linear both;animation-timeline:--mw}
+@keyframes pma{0%{translate:-50% 130px}46%,54%{translate:-50% 0}100%{translate:-50% -90px}}@keyframes pmh{0%{translate:0 -70px}46%,54%{translate:0 0}100%{translate:0 120px}}
+.ph:not(.calm) .cli{view-timeline:--cli block}.ph:not(.calm) .con{view-timeline:--con block}
+.ph:not(.calm) .tape .tr{animation:ptl linear both;animation-timeline:--cli}.ph:not(.calm) .tb .tr{animation-name:ptr}
+@keyframes ptl{from{translate:0 0}to{translate:-70vw 0}}@keyframes ptr{from{translate:-70vw 0}to{translate:0 0}}
+.ph:not(.calm) .cg{display:block;position:absolute;inset:0;background:#0062AE;clip-path:none;animation:pcg linear both;animation-timeline:--con;animation-range:cover var(--db) cover 72svh}
+@keyframes pcg{0%{clip-path:circle(0px at 50% 0)}60%{clip-path:circle(72vw at 50% 0)}100%{clip-path:circle(260vh at 50% 0)}}
+.ph:not(.calm) .con>.bm b{animation:pbm linear both;animation-timeline:--con;animation-range:cover 47svh cover 58svh}.ph:not(.calm) .con>.bm span{animation:pbs linear both;animation-timeline:--con;animation-range:cover 54svh cover 62svh}
+@keyframes pbm{from{translate:0 -150%}}@keyframes pbs{from{opacity:0;translate:-14px 0}}
+}

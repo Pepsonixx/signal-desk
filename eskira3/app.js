@@ -206,7 +206,7 @@
     const sec = $('.mw'), track = $('.mt'), C = $$('.mc'), G = $$('.mg i'), pz = $('.mpz'), con = $('.con'), N = C.length, half = N / 2; let i = 0, w = 1;
     /* no pointer hovers here, so headings go back to plain words */
     $$('.hw i, .hero h1 em').forEach((n) => { n.textContent = n.textContent; });
-    $('.cg').remove(); con.style.background = '#0062AE'; $('.end').style.setProperty('--es', '4deg'); sec.classList.add('live', 'held');
+    /* the blue half circle opens with the finger where the browser can do it by itself */ const grow = !calm && window.CSS?.supports('(animation-timeline:view()) and (animation-range:cover 0px cover 10px)'); if (!grow) { $('.cg').remove(); con.style.background = '#0062AE'; } $('.end').style.setProperty('--es', '4deg'); sec.classList.add('live', 'held');
     const warm = (k) => { const c = C[(k + N) % N]; if (!c.w) { c.w = 1; $$('img[loading=lazy]', c).forEach((n) => { n.loading = 'eager'; n.decode?.().catch(() => {}); }); } };
     const rel = (k) => ((k - i + N + half) % N + N) % N - half;
     /* only the shown job and its two neighbours exist on screen */
