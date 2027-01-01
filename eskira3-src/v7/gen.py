@@ -39,7 +39,11 @@ OB=[ob2('org',820,50,190,.14,-.2,16)+ob2('ani',135,50,205,.1,-.16,-14)+pic('vz',
  ob('wheel',-130,90,270,.1,-.1,-120)+pic('book',150,40,827,.22,-.04,10)+ob('dn',1010,120,150,.6,-.18,60)+ob('dr',-40,730,170,.7,.12,-60)+ob('dr',1040,760,100,.95,.12,50)+ob('dn',420,-10,80,.8,-.2,40),
  pic('hands',30,120,330,.05,-.05,-12)+pic('let',400,50,410,.16,.03,6)+pic('f_peg',860,110,232,.4,-.7,-16)+ob('leaf',-100,40,130,.5,-.2,-22)+ob('sd1',330,850,64,.8,.2,40)+ob('leaf',1090,520,150,.7,.12,26)+ob('sd2',770,30,80,.7,-.2,-40)+ob('sd2',-20,820,90,.95,.14,40)+ob('sd1',880,880,58,1,.14,-50),
  st('parket',4,4,34,.2,-.1,-8)+st('ochotnici',68,4,26,.45,-.2,14)+st('kuks',40,24,30,.12,-.05,5)+st('mia',-6,38,38,.62,.05,-12)+st('super',70,42,34,.28,.05,8)+st('pony',26,56,23,.38,.15,-10)+st('home4',56,74,40,.8,.2,9)+st('fytona',4,72,30,.34,.15,-6),
- ob2('kom',-360,168,450,.1,-.06)+'<img class="grp" src="img/p/vc5-m.webp" srcset="img/p/vc5-m.webp 1500w, img/p/vc5.webp 2500w" sizes="92vw" alt="Pět krabiček z limitované edice vánočních čajů" loading="lazy" decoding="async" draggable="false">'+ob2('org',1030,320,185,.3,-.14,18)+ob2('sko',1215,275,245,.5,.1,-14)+ob2('ani',345,925,130,.45,.14,26)]
+ ob2('ani',475,46,140,.12,-.16,20)+'<img class="grp" src="img/p/vc.webp" alt="Pět krabiček z limitované edice vánočních čajů" loading="lazy" decoding="async" draggable="false">'+ob2('org',20,214,205,.3,-.14,-20)+ob2('ani',912,210,180,.36,-.12,16)+pic('vz_sko',-190,565,265,.5,.14,10,fl=1)+ob2('org',1045,605,205,.6,.16,20)]
+# RULES every work follows (look at all of them side by side with all.py before changing one):
+#  - title: default size and place, two lines centred on the screen, behind the product; no own rules for one slide
+#  - product: in the middle, about half the width, letters show on both sides
+#  - 5 to 7 things around: ring round the outline of the product, touching its corners, never over the print or alone in space
 #      title lines            background  ink      title    pale   text index
 SL=[(('Vůně','zimy'),'#8C2F14','#ffffff','#F7B733','#F3DDD2',None),(('Ledové','čaje'),'#BDE5F7','#0B1D3A','#0077B8','#E2F3FB',1),(('Ovocné','čaje'),'#1F6B4A','#ffffff','#F7D774','#D5E8DD',0),(('AquaMare',),'#6FD6F6','#0B1D3A','#15268A','#D9F4FD',2),(('Bepella',),'#F8BDD4','#4A0E33','#B62F8F','#FCE4EE',3),(('…a voní','zdravím'),'#F28C28','#16202B','#16202B','#FCE0C5',4),(('Flema','2019'),'#532380','#ffffff','#A5D43F','#E4D8EF',5),(('Romština',),'#14204A','#ffffff','#FF4B3E','#D9DDEB',6),(('Zasaď','semínko'),'#FFE14D','#14351F','#1E7A36','#FFF6C9',7),(('Loga',),'#0062AE','#ffffff','#7FD0F7','#D3E6F5',8),(('Vánoční','čaje'),'#B3152B','#ffffff','#FFC9A3','#F7D5D3',None)]
 # the whole tea edition comes right after the single box
@@ -89,7 +93,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="alternate" hreflang="cs" href="./"><link rel="alternate" hreflang="en" href="en.html"><link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?64">
+<link rel="stylesheet" href="style.css?65">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
