@@ -28,7 +28,8 @@ PH='org ani mint mint2 str blu lem che che2 tom tomh cuc leaf sd1 sd2 ice star s
 fn=lambda n:('f_' if n in PH else 'o_')+n
 ob=lambda n,x,y,w,d,dy=0,r=0:pic(fn(n),x,y,w,d,dy,r)
 st=lambda n,x,y,w,d,dy,r:f'<img class="ly" src="img/l/s_{n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:{x}%;top:{y}%;width:{w}%" data-m="{d},{dy},{r}">'
-OB=[f'<div class="cw" id="cube">{ob("org",800,62,210,.14,-.2,16)}{ob("ani",110,40,210,.1,-.16,-14)}<div class="cube">{cube}</div>{pic("f_fruit",560,555,560,.42,.16,-20)}{ob("org",20,650,200,.62,.24,-22)}{ob("ani",980,330,170,.7,-.1,20)}</div>',
+ob2=lambda n,x,y,w,d,dy=0,r=0:pic('vz_'+n,x,y,w,d,dy,r)
+OB=[ob2('org',820,50,190,.14,-.2,16)+ob2('ani',135,50,205,.1,-.16,-14)+pic('vz',185,165,760,.05,-.02)+ob2('sko',790,545,290,.42,.16,-10)+ob2('org',40,640,205,.62,.24,-22)+ob2('ani',1000,330,150,.7,-.1,20),
  pic('jah',610,40,400,.3,-.08,5)+pic('bez',110,330,400,.12,.04,-4)+ob('str',470,120,150,.6,-.22,-16)+ob('ice',930,640,170,.75,.16,50)+ob('mint2',40,110,130,.5,-.2,-20)+ob('str',640,730,190,.95,.2,18)+ob('ice',-60,560,140,.9,.12,-60)+ob('mint',1010,250,170,1.05,-.1,24),
  ob('pom1',-150,60,250,.1,-.1,-20)+ob('che2',1090,120,200,.16,-.16,12)+pr('teaR',.2,-.03,2)+pr('teaL',.34,.04,-2)+ob('pom2',1060,640,220,.62,.14,40)+ob('che',470,20,170,.5,-.24,-12)+ob('blu',-190,650,330,.7,.1,-8)+ob('lem',540,850,180,.95,.2,30),
  ob('shl',-120,150,200,.08,-.1,-30)+pr('aqA',.18,-.02,-2)+pic('aqC',545,222,540,.42,.05,3)+ob('star',470,40,190,.6,-.22,24)+ob('snl',1070,140,130,.7,-.12,30)+ob('star',-150,650,290,.8,.14,-16)+ob('shl',470,870,130,.95,.12,40)+ob('snl',1085,880,90,1.1,.1,-70),
@@ -37,15 +38,18 @@ OB=[f'<div class="cw" id="cube">{ob("org",800,62,210,.14,-.2,16)}{ob("ani",110,4
  '<div class="ly fsheet" data-m=".16,0,14"><img src="img/p/flema.webp" alt="" loading="lazy" draggable="false"></div>'+ob('t1',-90,120,200,.45,-.2,80)+ob('t2',960,70,170,.7,-.26,-110)+ob('t3',1000,620,210,.42,.18,90)+ob('t4',0,740,150,.8,.24,-90)+ob('t5',160,20,110,1,-.24,140)+ob('t1',840,900,110,1.1,.2,-130),
  ob('wheel',-130,90,270,.1,-.1,-120)+pic('book',150,40,827,.22,-.04,10)+ob('dn',1010,120,150,.6,-.18,60)+ob('dr',-40,730,170,.7,.12,-60)+ob('dr',1040,760,100,.95,.12,50)+ob('dn',420,-10,80,.8,-.2,40),
  pic('hands',30,120,330,.05,-.05,-12)+pic('let',400,50,410,.16,.03,6)+pic('f_peg',860,110,232,.4,-.7,-16)+ob('leaf',-100,40,130,.5,-.2,-22)+ob('sd1',330,850,64,.8,.2,40)+ob('leaf',1090,520,150,.7,.12,26)+ob('sd2',770,30,80,.7,-.2,-40)+ob('sd2',-20,820,90,.95,.14,40)+ob('sd1',880,880,58,1,.14,-50),
- st('parket',4,4,34,.2,-.1,-8)+st('ochotnici',68,4,26,.45,-.2,14)+st('kuks',40,24,30,.12,-.05,5)+st('mia',-6,38,38,.62,.05,-12)+st('super',70,42,34,.28,.05,8)+st('pony',26,56,23,.38,.15,-10)+st('home4',56,74,40,.8,.2,9)+st('fytona',4,72,30,.34,.15,-6)]
+ st('parket',4,4,34,.2,-.1,-8)+st('ochotnici',68,4,26,.45,-.2,14)+st('kuks',40,24,30,.12,-.05,5)+st('mia',-6,38,38,.62,.05,-12)+st('super',70,42,34,.28,.05,8)+st('pony',26,56,23,.38,.15,-10)+st('home4',56,74,40,.8,.2,9)+st('fytona',4,72,30,.34,.15,-6),
+ '<img class="grp" src="img/p/vc.webp" alt="Pět krabiček z limitované edice vánočních čajů" loading="lazy" decoding="async" draggable="false">']
 #      title lines            background  ink      title    pale   text index
-SL=[(('Vůně','zimy'),'#8C2F14','#ffffff','#F7B733','#F3DDD2',None),(('Ledové','čaje'),'#BDE5F7','#0B1D3A','#0077B8','#E2F3FB',1),(('Ovocné','čaje'),'#1F6B4A','#ffffff','#F7D774','#D5E8DD',0),(('AquaMare',),'#6FD6F6','#0B1D3A','#15268A','#D9F4FD',2),(('Bepella',),'#F8BDD4','#4A0E33','#B62F8F','#FCE4EE',3),(('…a voní','zdravím'),'#F28C28','#16202B','#16202B','#FCE0C5',4),(('Flema','2019'),'#532380','#ffffff','#A5D43F','#E4D8EF',5),(('Romština',),'#14204A','#ffffff','#FF4B3E','#D9DDEB',6),(('Zasaď','semínko'),'#FFE14D','#14351F','#1E7A36','#FFF6C9',7),(('Loga',),'#0062AE','#ffffff','#7FD0F7','#D3E6F5',8)]
+SL=[(('Vůně','zimy'),'#8C2F14','#ffffff','#F7B733','#F3DDD2',None),(('Ledové','čaje'),'#BDE5F7','#0B1D3A','#0077B8','#E2F3FB',1),(('Ovocné','čaje'),'#1F6B4A','#ffffff','#F7D774','#D5E8DD',0),(('AquaMare',),'#6FD6F6','#0B1D3A','#15268A','#D9F4FD',2),(('Bepella',),'#F8BDD4','#4A0E33','#B62F8F','#FCE4EE',3),(('…a voní','zdravím'),'#F28C28','#16202B','#16202B','#FCE0C5',4),(('Flema','2019'),'#532380','#ffffff','#A5D43F','#E4D8EF',5),(('Romština',),'#14204A','#ffffff','#FF4B3E','#D9DDEB',6),(('Zasaď','semínko'),'#FFE14D','#14351F','#1E7A36','#FFF6C9',7),(('Loga',),'#0062AE','#ffffff','#7FD0F7','#D3E6F5',8),(('Vánoční','čaje'),'#B3152B','#ffffff','#FFC9A3','#F7D5D3',None)]
+# the whole tea edition comes right after the single box
+ORD=[0,10]+list(range(1,10));SO=[SL[i] for i in ORD];TX={0:('Megafyt Pharma','Design obalu z limitované edice vánočních čajů.'),10:('Megafyt Pharma','Design obalů limitované edice čajů.')}
 def slide(i,s):
-    ti,bg,ink,tc,pale,k=s;who,txt=(WK[k][2],WK[k][3]) if k is not None else ('Megafyt Pharma','Krabička vánočního čaje. Chyťte ji a otočte.')
-    n=max(len(x) for x in ti);fs=min(92/(n*.66),21 if len(ti)>1 else 26)
+    ti,bg,ink,tc,pale,k=s;who,txt=(WK[k][2],WK[k][3]) if k is not None else TX[i]
+    n=max(len(x) for x in ti);fs=11.4 if i==10 else min(92/(n*.66),21 if len(ti)>1 else 26)
     return f'<article class="sl sl{i}" style="--bg:{bg};--fg:{ink};--tc:{tc};--fs:{fs:.1f};--vf:{36 if len(ti)>1 else 52}" data-ink="{ink}" data-pale="{pale}"><div class="gr"><h3 aria-label="{" ".join(ti)}">{"".join(f'<span aria-hidden="true">{ch(x)}</span> ' for x in ti)}</h3></div><div class="ob">{OB[i]}</div><p class="cap"><strong><span class="nm">{z(" ".join(ti))}, </span>{z(who)}</strong> <span>{z(txt)}</span></p></article>'
-slides=''.join(slide(i,s) for i,s in enumerate(SL))
-chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s[0])}"></button>' for s in SL)
+slides=''.join(slide(i,SL[i]) for i in ORD)
+chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s[0])}"></button>' for s in SO)
 # six cards for six letters: both kinds of printing share one, so that websites get their own
 assert SV[1][0]=='Digitální tisk' and SV[2][0]=='Ofsetový tisk'
 SV=[SV[0],('Tisk','','Digitální pro menší náklady, expresně i do druhého dne, do 300 g/m² a A3+. Ofsetový pro vyšší, s přímými barvami, lakem, laminem, výsekem a šitou i vázanou vazbou.',''),('Tvorba webů','','Web, který ladí s vaším logem i obaly, na počítači i v mobilu. Jak to může vypadat? Právě na jednom jste.','')]+list(SV[3:])
@@ -57,10 +61,10 @@ cl=' '.join(f'<li>{z(c)}{"," if i<len(CL)-1 else ""}</li>' for i,c in enumerate(
 def mf(n,x,y,w,dx=0,dy=0,q=0,p='p',f=0):return f'<img class="mf{" pd" if f else ""}" src="img/{p}/{n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:{x}%;top:{y}%;width:{w}%;--dx:{dx}px;--dy:{dy}px;--q:{q}deg">'
 exec(open('mcards.py').read())
 def mcard(i,s):
-    ti,bg,ink,tc,pale,k=s;who,txt=(WK[k][2],WK[k][3]) if k is not None else ('Megafyt Pharma','Krabička vánočního čaje. Od návrhu po výsek, který jde rovnou do tiskárny.')
+    ti,bg,ink,tc,pale,k=s;who,txt=(WK[k][2],WK[k][3]) if k is not None else TX[i]
     n=max(len(x) for x in ti);fs=min(92/(n*.66),17.5 if len(ti)>1 else 24);nm=' '.join(ti)
     return f'<li class="mc mc{i}" style="--bg:{bg};--fg:{ink};--tc:{tc};--fs:{fs:.1f};--tl:{len(ti)}" data-n="{nm}" data-w="{who}" data-t="{txt}"><h3>{"".join(f"<span>{z(x)}</span> " for x in ti)}</h3><div class="ma">{MC[i]}</div><p class="mw1"><strong>{z(who)}</strong> {z(txt.split(". ")[0].rstrip("."))}.</p></li>'
-mcards=''.join(mcard(i,s) for i,s in enumerate(SL))
+mcards=''.join(mcard(i,SL[i]) for i in ORD)
 deck=''.join(f'''<li style="--c:{fc[i]};--t:{t(i)}"><b aria-hidden="true">{L[i]}</b><h3>{z(s[0])}</h3><p>{z(s[2])}</p><span class="lks"><button type="button" class="mb mo">Zjistit více</button><a class="mb" href="mailto:marie@eskira.cz?subject={subj[i].replace(' ','%20')}">Napsat</a></span><i class="hole" aria-hidden="true"></i></li>''' for i,s in enumerate(SV))
 hv=len(CL)//2;tp=lambda c:''.join(f'<li>{z(x)}</li>' for x in c)
 tape=lambda c,k:f'<div class="tape {k}"><div class="tr"><ul>{tp(c)}</ul><ul aria-hidden="true">{tp(c)}</ul></div></div>'
@@ -85,7 +89,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="alternate" hreflang="cs" href="./"><link rel="alternate" hreflang="en" href="en.html"><link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?59">
+<link rel="stylesheet" href="style.css?60">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -125,7 +129,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?59" defer></script>
+<script src="app.js?60" defer></script>
 </body>
 </html>''')
 import re as _q
