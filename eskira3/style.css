@@ -383,3 +383,9 @@ footer{align-items:flex-end}footer .lang{margin:0 0 -13px;gap:22px;font-size:15p
 
 .cap{text-wrap:balance}
 .ob .grp{position:absolute;left:50%;top:11%;width:min(91vh,62vw);height:auto;max-width:none;transform:translateX(-50%)}.js[data-l=en] .sl10 h3{font-size:min(16.4vw,36vh)}.grpm .gi~.mf{z-index:2}.grpm .gi{position:relative;z-index:1;display:block;width:100%;height:auto}.grpm{position:absolute;left:50%;top:50%;width:min(88vw,150cqh);height:auto;max-width:none;transform:translate(-50%,-50%)}
+
+/* the headline of the portfolio, with a line under it (Marie, Jan 2027) */
+.tabs a[hidden]{display:none}
+.kin{row-gap:clamp(18px,3.4vh,34px)}.kin .hw{max-width:8.7em}.kin p{margin:0;max-width:33em;font-size:clamp(18px,1.7vw,25px);line-height:1.5;text-align:center;text-wrap:balance;opacity:0;transition:opacity .25s}.kin p.in{opacity:1;transition:opacity .5s .5s}
+@media(max-width:899px),(orientation:portrait){.mk{padding-top:44px}.mk p{margin:14px 0 0;max-width:30em;font-size:17.5px;line-height:1.45}}
+.lead,.mk p,.mw1{text-wrap:balance}

@@ -5,17 +5,20 @@ z=lambda s:re.sub(r'(?<![\wÀ-ž])([kvszouaiKVSZOUAI]) ',lambda m:m[1]+'\u00a0',
 L='ESKIRA'
 t=lambda i:'#0B1D3A' if i<2 else '#fff'
 logo='<svg viewBox="0 0 100 64" aria-hidden="true">'+''.join(f'<rect x="42" y="4" width="16" height="66" rx="2" fill="{c}" style="--i:{i-2.5}"/>' for i,c in enumerate(fc))+'</svg>'
-TABS=[('Portfolio','Energie, kterou je vidět.','prace'),('O nás','S nápadem od začátku až do konce.','onas'),('Služby','Kreativita, která dostává podobu.','sluzby'),('Náš přístup','Idea, čtyři kroky, hotovo.','pristup'),('Reference','Radost pracovat pro takové firmy.','reference'),('Kontakt','A společně dáme vašim nápadům podobu.','kontakt')]
+# menu name, headline, id, word on the card of the letter (Marie, 1 Jan 2027)
+TABS=[('Portfolio','Estetika s jasným cílem','prace','Estetika'),('Služby','S nápadem od začátku až do konce.','sluzby','Služby'),('Kreativita','Kreativita, která dostává podobu.','onas','Kreativita'),('Idea','Idea, čtyři kroky, hotovo.','pristup','Idea'),('Realizace','Radost pracovat pro takové firmy.','reference','Realizace'),('Kontakt','A společně dáme vašim nápadům podobu.','kontakt','Ateliér')]
+EST='Tvoříme vizuální řešení, která spojují kreativitu s funkčností. Prohlédněte si ukázky projektů…'
 ch=lambda w,k=0:''.join(f'<span class="ch" style="--k:{(k+j)%6}">{c}</span>' for j,c in enumerate(w))
 hw=lambda s,tag='h2',cls='':f'<{tag} class="hw {cls}" aria-label="{s}">'+' '.join(f'<span aria-hidden="true"><i style="--i:{i}">{ch(x,i)}</i></span>' for i,x in enumerate(z(s).replace('&amp;','&').split(' ')))+f'</{tag}>'
-bm=lambda k,tag='p':f'<{tag} class="bm" style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true"><i></i><u><em>{L[k]}</em></u></b><span>{TABS[k][0]}</span></{tag}>'
+bm=lambda k,tag='p':f'<{tag} class="bm" style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true"><i></i><u><em>{L[k]}</em></u></b><span>{TABS[k][3]}</span></{tag}>'
 sec=lambda k,cls='':bm(k)+hw(TABS[k][1],'h2',cls)
-tabs=''.join(f'<a href="#{i}" data-k="{k}" style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true">{L[k]}</b><span>{n}</span></a>' for k,(n,_,i) in enumerate(TABS))
+tab=lambda w:''.join(f'<a href="#{x[2]}" data-k="{k}" data-n="{x[3]}"{" hidden" if w==0 and k==3 else ""} style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true">{L[k]}</b><span>{x[w]}</span></a>' for k,x in enumerate(TABS))
+tabs=tab(0)
 roll=lambda n:''.join(f'<i style="--d:{c};--i:{j}"><s>{c}</s><b>0 1 2 3 4 5 6 7 8 9</b></i>' if c.isdigit() else f'<u>{c}</u>' for j,c in enumerate(n))
 stat=lambda n,d:f'<div><dt>{d}</dt><dd aria-label="{n}">{roll(n)}</dd></div>'
 import os
 LY={**json.load(open('layers.json')),**json.load(open('fruit.json'))}
-face=lambda i,k:f'<span class="f {k}"><img alt="" width="1400" height="980" {'src="img/a1.webp" srcset="img/m/a1.webp 820w, img/a1.webp 1400w" sizes="(max-width:760px) 270px, 1100px"' if k=="fa" else ""}><b>{L[i]}</b></span>'
+face=lambda i,k:f'<span class="f {k}"><img alt="" width="1400" height="980" {'src="img/h1.webp" srcset="img/m/h1.webp 1000w, img/h1.webp 1400w" sizes="(max-width:760px) 410px, 1400px"' if k=="fa" else ""}><b>{L[i]}</b></span>'
 strips=''.join(f'<span class="s" style="--i:{i-2.5};--n:{i};--c:{fc[i]};--t:{t(i)}"><span class="fl">{face(i,"fa")}{face(i,"fb")}</span></span>' for i in range(6))
 # one layer: file, x depth, y drift, turn. Place comes from the photo itself, so the photo is whole when the slide is centred
 def ly(n,d,dy=0,r=0,box=None):
@@ -29,8 +32,9 @@ fn=lambda n:('f_' if n in PH else 'o_')+n
 ob=lambda n,x,y,w,d,dy=0,r=0:pic(fn(n),x,y,w,d,dy,r)
 st=lambda n,x,y,w,d,dy,r:f'<img class="ly" src="img/l/s_{n}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="left:{x}%;top:{y}%;width:{w}%" data-m="{d},{dy},{r}">'
 ob2=lambda n,x,y,w,d,dy=0,r=0:pic('vz_'+n,x,y,w,d,dy,r)
+ld=lambda n,x,y,w,d,dy=0,r=0:pic('led_'+n,x,y,w,d,dy,r)
 OB=[ob2('org',820,50,190,.14,-.2,16)+ob2('ani',135,50,205,.1,-.16,-14)+pic('vz',185,165,760,.05,-.02)+ob2('sko',790,545,290,.42,.16,-10)+ob2('org',40,640,205,.62,.24,-22)+ob2('ani',1000,330,150,.7,-.1,20),
- pic('jah',610,40,400,.3,-.08,5)+pic('bez',110,330,400,.12,.04,-4)+ob('str',470,120,150,.6,-.22,-16)+ob('ice',930,640,170,.75,.16,50)+ob('mint2',40,110,130,.5,-.2,-20)+ob('str',640,730,190,.95,.2,18)+ob('ice',-60,560,140,.9,.12,-60)+ob('mint',1010,250,170,1.05,-.1,24),
+ ld('k3',-112,112,158,.12,-.2,-30)+ld('l2',74,146,116,.3,-.16,-16)+ld('j5',392,112,222,.1,-.14,-12)+ld('l3',1020,300,192,.16,-.12,16)+ld('jah',605,102,420,.3,-.08,3)+ld('mat',90,280,440,.12,.04,-3)+ld('k2',-74,600,172,.8,.12,-40)+ld('k1',950,700,192,.7,.16,40)+ld('j3',585,798,186,.95,.2,16),
  ob('pom1',-150,60,250,.1,-.1,-20)+ob('che2',1090,120,200,.16,-.16,12)+pr('teaR',.2,-.03,2)+pr('teaL',.34,.04,-2)+ob('pom2',1060,640,220,.62,.14,40)+ob('che',470,20,170,.5,-.24,-12)+ob('blu',-190,650,330,.7,.1,-8)+ob('lem',540,850,180,.95,.2,30),
  ob('shl',-120,150,200,.08,-.1,-30)+pr('aqA',.18,-.02,-2)+pic('aqC',545,222,540,.42,.05,3)+ob('star',470,40,190,.6,-.22,24)+ob('snl',1070,140,130,.7,-.12,30)+ob('star',-150,650,290,.8,.14,-16)+ob('shl',470,870,130,.95,.12,40)+ob('snl',1085,880,90,1.1,.1,-70),
  ob('ring',-120,60,190,.08,-.12,40)+pr('beB',.04,0,-2)+pr('beA',.2,-.03,2)+pr('beC',.42,.06,-5)+ob('bb',400,110,110,.6,-.2)+ob('bw',1070,520,190,.65,.08,60)+ob('bp',-60,760,130,.8,.12)+ob('bw',480,900,90,1,.14,-50)+ob('bb',1130,220,70,1.05,-.1),
@@ -47,6 +51,7 @@ OB=[ob2('org',820,50,190,.14,-.2,16)+ob2('ani',135,50,205,.1,-.16,-14)+pic('vz',
 #      title lines            background  ink      title    pale   text index
 SL=[(('Vůně','zimy'),'#8C2F14','#ffffff','#F7B733','#F3DDD2',None),(('Ledové','čaje'),'#BDE5F7','#0B1D3A','#0077B8','#E2F3FB',1),(('Ovocné','čaje'),'#1F6B4A','#ffffff','#F7D774','#D5E8DD',0),(('AquaMare',),'#6FD6F6','#0B1D3A','#15268A','#D9F4FD',2),(('Bepella',),'#F8BDD4','#4A0E33','#B62F8F','#FCE4EE',3),(('…a voní','zdravím'),'#F28C28','#16202B','#16202B','#FCE0C5',4),(('Flema','2019'),'#532380','#ffffff','#A5D43F','#E4D8EF',5),(('Romština',),'#14204A','#ffffff','#FF4B3E','#D9DDEB',6),(('Zasaď','semínko'),'#FFE14D','#14351F','#1E7A36','#FFF6C9',7),(('Loga',),'#0062AE','#ffffff','#7FD0F7','#D3E6F5',8),(('Vánoční','čaje'),'#B3152B','#ffffff','#FFC9A3','#F7D5D3',None)]
 # the whole tea edition comes right after the single box
+WK=[list(w) for w in WK];WK[1][3]='Akvarelové ilustrace, font, design obalů.'
 ORD=[0,10]+list(range(1,10));SO=[SL[i] for i in ORD];TX={0:('Megafyt Pharma','Design obalu z limitované edice vánočních čajů.'),10:('Megafyt Pharma','Design obalů limitované edice čajů.')}
 def slide(i,s):
     ti,bg,ink,tc,pale,k=s;who,txt=(WK[k][2],WK[k][3]) if k is not None else TX[i]
@@ -85,15 +90,15 @@ open('site/index.html','w').write(f'''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESKIRA</title>
 <meta name="description" content="Grafický ateliér z Prahy. Obaly, knihy, časopisy a loga od návrhu až po tisk.">
-<meta property="og:title" content="ESKIRA, od návrhu až po tisk"><meta property="og:type" content="website"><meta property="og:image" content="https://pepsonixxx.neocities.org/eskira3/img/og.jpg">
+<meta property="og:title" content="ESKIRA, od návrhu až po tisk"><meta property="og:type" content="website"><meta property="og:image" content="https://pepsonixxx.neocities.org/eskira3/img/og2.jpg">
 <meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Eskira"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="site.webmanifest">
 <link rel="alternate" hreflang="cs" href="./"><link rel="alternate" hreflang="en" href="en.html"><link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
-<link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
+<link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/h1.webp" imagesrcset="img/m/h1.webp 1000w, img/h1.webp 1400w" imagesizes="(max-width:760px) 410px, 1400px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?65">
+<link rel="stylesheet" href="style.css?67">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -103,17 +108,17 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="hero"><div class="ground" aria-hidden="true"></div>
 <div class="wheel"><div class="fan">{strips}<button class="riv" type="button" aria-label="Přetisknout vzorník"></button></div></div>
 <h1 aria-label="Od návrhu až po tisk"><span aria-hidden="true">{" ".join(f"<em>{ch(x,i)}</em>" for i,x in enumerate(("Od","návrhu")))}</span> <span aria-hidden="true">{" ".join(f"<em>{ch(x,i+2)}</em>" for i,x in enumerate(("až","po","tisk")))}</span></h1>
-<p class="un lead">{z('Grafický ateliér z Prahy. Kreslíme obaly, knihy, časopisy a loga.')}</p>
-<p class="pick" aria-hidden="true"><span>Vytáhněte kartu nebo posuňte dolů</span></p><div class="un go"><a class="btn" href="#kontakt" data-k="5"><span>Napsat nám</span></a><button class="cue" type="button"><i class="mouse" aria-hidden="true"></i>Posouvejte dolů</button></div></div>
-<div class="kin">{hw(TABS[0][1])}</div>
+<p class="un lead">{z('Grafický design, který posouvá vaše projekty.')}</p>
+<p class="pick" aria-hidden="true"><span>Vytáhněte kartu nebo posuňte dolů</span></p><div class="un go"><a class="btn" href="#kontakt" data-k="5"><span>Napište nám</span></a><button class="cue" type="button"><i class="mouse" aria-hidden="true"></i>Posouvejte dolů</button></div></div>
+<div class="kin">{hw(TABS[0][1])}<p>{z(EST)}</p></div>
 <div class="slides">{slides}</div>
 <nav class="chips" aria-label="Práce"><i class="mouse" aria-hidden="true"></i>{chips}</nav>
 </div></section>
-<section class="mk" id="prace">{sec(0)}</section>
+<section class="mk" id="prace">{hw(TABS[0][1])}<p>{z(EST)}</p></section>
 <section class="mw" aria-roledescription="carousel" aria-label="Práce"><div class="mg" aria-hidden="true">{"<i><b></b></i>"*len(SL)}</div><ul class="mt">{mcards}</ul><button type="button" class="mpz" aria-label="Zastavit posouvání" aria-pressed="false"><i></i></button><div class="mv"><button type="button" class="mprev" aria-label="Předchozí práce">{ico("M15 5l-7 7 7 7")}</button><button type="button" class="mdet" aria-haspopup="dialog">Detail</button><button type="button" class="mnext" aria-label="Další práce">{ico("M9 5l7 7-7 7")}</button><p class="mhint" aria-hidden="true">Podržte prst a obrázek se zvětší</p></div></section>
-<section class="why" id="onas"><div class="wl">{sec(1)}<dl>{stat("2004","rok, kdy jsme začali")}{stat("30+","firem, pro které jsme dělali")}{stat("4","lidé, se kterými mluvíte přímo")}</dl></div><ul>{"".join(f'<li class="rv" style="--c:{fc[(i+1)%6]}"><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(WHY))}</ul></section>
-<section class="ms" id="sluz">{sec(2)}<ul class="deck">{deck}</ul><div class="dn"><button type="button" class="dprev" aria-label="Předchozí služba">{ico("M15 5l-7 7 7 7")}</button><p aria-live="polite"><b>1</b> z 6</p><button type="button" class="dnext" aria-label="Další služba">{ico("M9 5l7 7-7 7")}</button></div></section>
-<section class="serv" id="sluzby"><div class="pin2">{bm(2)}{hw(TABS[2][1])}<button class="cue" type="button"><i class="mouse" aria-hidden="true"></i><span><b>1</b> z 6, posouvejte dolů</span></button><ul>{sv}</ul></div></section>
+<section class="ms" id="sluz">{sec(1)}<ul class="deck">{deck}</ul><div class="dn"><button type="button" class="dprev" aria-label="Předchozí služba">{ico("M15 5l-7 7 7 7")}</button><p aria-live="polite"><b>1</b> z 6</p><button type="button" class="dnext" aria-label="Další služba">{ico("M9 5l7 7-7 7")}</button></div></section>
+<section class="serv" id="sluzby"><div class="pin2">{bm(1)}{hw(TABS[1][1])}<button class="cue" type="button"><i class="mouse" aria-hidden="true"></i><span><b>1</b> z 6, posouvejte dolů</span></button><ul>{sv}</ul></div></section>
+<section class="why" id="onas"><div class="wl">{sec(2)}<dl>{stat("2004","rok, kdy jsme začali")}{stat("30+","firem, pro které jsme dělali")}{stat("4","lidé, se kterými mluvíte přímo")}</dl></div><ul>{"".join(f'<li class="rv" style="--c:{fc[(i+1)%6]}"><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(WHY))}</ul></section>
 <section class="how" id="pristup">{sec(3)}<ol>{"".join(f'<li class="rv"><b aria-hidden="true">{i+1}</b><h3>{z(a)}</h3><p>{z(b)}</p></li>' for i,(a,b) in enumerate(HOW))}</ol></section>
 <section class="cli" id="reference">{sec(4)}{tape(CL[:hv],"ta")}{tape(CL[hv:],"tb")}</section>
 <section class="con" id="kontakt"><div class="cg" aria-hidden="true"></div>{sec(5)}
@@ -125,7 +130,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="end" aria-hidden="true">{''.join(f'<span data-k="{i}" style="--i:{i-2.5};--c:{c};--t:{t(i)}">{L[i]}</span>' for i,c in enumerate(fc))}</div></section>
 </main>
 <div class="mh"><a class="logo" href="#top" aria-label="ESKIRA, nahoru">{logo}<span>ESKIRA</span></a><a class="call" href="tel:+420284681628">{ico("M6.600 3.500 9.800 3l1.700 4.400-2 1.700a13 13 0 0 0 5.400 5.400l1.700-2 4.400 1.700-.5 3.200c-.2 1.400-1.400 2.300-2.800 2.200C10 19.100 4.900 14 4.400 6.300c-.1-1.400.8-2.600 2.200-2.800Z")}Zavolat</a><div class="bar" aria-hidden="true"><i></i></div></div>
-<nav class="dock" aria-label="Hlavní">{tabs.replace("Náš přístup","Přístup")}<i class="ds" aria-hidden="true"></i></nav>
+<nav class="dock" aria-label="Hlavní">{tab(3)}<i class="ds" aria-hidden="true"></i></nav>
 <div class="cover" aria-hidden="true"><b></b><span></span></div>
 {det}
 <div class="cur" aria-hidden="true"><svg class="ca" viewBox="0 0 24 24"><path d="M3.200 2.900 20.600 10.200a1 1 0 0 1-.1 1.900l-6.700 1.900-2 6.700a1 1 0 0 1-1.900.1L2.500 3.600a.6.600 0 0 1 .7-.7Z"/></svg><i class="ct"></i><svg class="cd" viewBox="0 0 44 24"><path d="M12 4 4 12l8 8M32 4l8 8-8 8"/></svg><svg class="cr" viewBox="0 0 32 32"><path d="M27 16a11 5.500 0 1 1-5-4.600M22 6.500v5.200h-5.200"/></svg><b class="co"></b></div>
@@ -133,7 +138,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?60" defer></script>
+<script src="app.js?67" defer></script>
 </body>
 </html>''')
 import re as _q
