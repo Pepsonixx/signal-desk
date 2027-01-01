@@ -46,7 +46,7 @@ SL=[(('Vůně','zimy'),'#8C2F14','#ffffff','#F7B733','#F3DDD2',None),(('Ledové'
 ORD=[0,10]+list(range(1,10));SO=[SL[i] for i in ORD];TX={0:('Megafyt Pharma','Design obalu z limitované edice vánočních čajů.'),10:('Megafyt Pharma','Design obalů limitované edice čajů.')}
 def slide(i,s):
     ti,bg,ink,tc,pale,k=s;who,txt=(WK[k][2],WK[k][3]) if k is not None else TX[i]
-    n=max(len(x) for x in ti);fs=11.4 if i==10 else min(92/(n*.66),21 if len(ti)>1 else 26)
+    n=max(len(x) for x in ti);fs=13.8 if i==10 else min(92/(n*.66),21 if len(ti)>1 else 26)
     return f'<article class="sl sl{i}" style="--bg:{bg};--fg:{ink};--tc:{tc};--fs:{fs:.1f};--vf:{36 if len(ti)>1 else 52}" data-ink="{ink}" data-pale="{pale}"><div class="gr"><h3 aria-label="{" ".join(ti)}">{"".join(f'<span aria-hidden="true">{ch(x)}</span> ' for x in ti)}</h3></div><div class="ob">{OB[i]}</div><p class="cap"><strong><span class="nm">{z(" ".join(ti))}, </span>{z(who)}</strong> <span>{z(txt)}</span></p></article>'
 slides=''.join(slide(i,SL[i]) for i in ORD)
 chips=''.join(f'<button type="button" style="--c:{s[1]}" aria-label="{" ".join(s[0])}"></button>' for s in SO)
@@ -89,7 +89,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="alternate" hreflang="cs" href="./"><link rel="alternate" hreflang="en" href="en.html"><link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?60">
+<link rel="stylesheet" href="style.css?61">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
