@@ -8,7 +8,7 @@ logo='<svg viewBox="0 0 100 64" aria-hidden="true">'+''.join(f'<rect x="42" y="4
 TABS=[('Portfolio','Energie, kterou je vidět.','prace'),('O nás','S nápadem od začátku až do konce.','onas'),('Služby','Kreativita, která dostává podobu.','sluzby'),('Náš přístup','Idea, čtyři kroky, hotovo.','pristup'),('Reference','Radost pracovat pro takové firmy.','reference'),('Kontakt','A společně dáme vašim nápadům podobu.','kontakt')]
 ch=lambda w,k=0:''.join(f'<span class="ch" style="--k:{(k+j)%6}">{c}</span>' for j,c in enumerate(w))
 hw=lambda s,tag='h2',cls='':f'<{tag} class="hw {cls}" aria-label="{s}">'+' '.join(f'<span aria-hidden="true"><i style="--i:{i}">{ch(x,i)}</i></span>' for i,x in enumerate(z(s).replace('&amp;','&').split(' ')))+f'</{tag}>'
-bm=lambda k,tag='p':f'<{tag} class="bm" style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true">{L[k]}</b><span>{TABS[k][0]}</span></{tag}>'
+bm=lambda k,tag='p':f'<{tag} class="bm" style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true"><i></i><u><em>{L[k]}</em></u></b><span>{TABS[k][0]}</span></{tag}>'
 sec=lambda k,cls='':bm(k)+hw(TABS[k][1],'h2',cls)
 tabs=''.join(f'<a href="#{i}" data-k="{k}" style="--c:{fc[k]};--t:{t(k)}"><b aria-hidden="true">{L[k]}</b><span>{n}</span></a>' for k,(n,_,i) in enumerate(TABS))
 roll=lambda n:''.join(f'<i style="--d:{c};--i:{j}"><s>{c}</s><b>0 1 2 3 4 5 6 7 8 9</b></i>' if c.isdigit() else f'<u>{c}</u>' for j,c in enumerate(n))
@@ -85,7 +85,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <link rel="alternate" hreflang="cs" href="./"><link rel="alternate" hreflang="en" href="en.html"><link rel="icon" href="favicon.svg" type="image/svg+xml" id="fav"><link rel="icon" href="img/icon-t.png" type="image/png" sizes="96x96">
 <link rel="preload" href="fonts/any.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/out.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" as="image" href="img/a1.webp" imagesrcset="img/m/a1.webp 820w, img/a1.webp 1400w" imagesizes="(max-width:760px) 270px, 1100px" fetchpriority="high">
 <script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion:reduce)").matches?"calm":"js")</script>
-<link rel="stylesheet" href="style.css?56">
+<link rel="stylesheet" href="style.css?57">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
@@ -125,7 +125,7 @@ open('site/index.html','w').write(f'''<!doctype html>
 <div class="s-work"><h3></h3><p class="who"></p><p class="tx"></p><a class="btn" href="#"><span>Chci něco podobného</span></a></div></div></dialog>
 <p class="tag" aria-hidden="true"></p>
 <p class="sr" role="status" id="say"></p>
-<script src="app.js?57" defer></script>
+<script src="app.js?58" defer></script>
 </body>
 </html>''')
 import re as _q

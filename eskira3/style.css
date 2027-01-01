@@ -112,6 +112,21 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;p
 .sl h3{--sel:var(--tc);--selt:var(--bg)}.js .sl h3 .ch{--lc:var(--tc);--lc:color-mix(in srgb,var(--tc) 70%,var(--bg));transition:color .9s}.js .sl h3 .ch:hover{transform:none!important;transition-duration:.25s}.js .sl h3 .ch:active{text-shadow:none}
 /* the bookmark of each section */
 .bm{position:absolute;z-index:2;left:var(--g);top:0;display:flex;align-items:flex-end;gap:14px;font-weight:650;font-size:19px;line-height:1;clip-path:inset(0 -200px -24px -20px)}.bm b{width:62px;height:104px;display:grid;place-items:end center;padding-bottom:19px;border-radius:0 0 31px 31px;background:var(--c);color:var(--t);box-shadow:0 -40px 0 var(--c);font:800 34px/1 Outfit,sans-serif}.bm span{padding-bottom:24px}.js .bm b{transform:translateY(-102%);transition:transform .8s var(--spring)}.js .bm.in b{transform:none}.js .bm span{opacity:0;transform:translateX(-14px);transition:opacity .3s .25s,transform .5s cubic-bezier(.2,.8,.2,1) .25s}.js .bm.in span{opacity:1;transform:none}.con>.bm{position:absolute!important;grid-area:auto!important}
+.bm b i{display:none}.bm b u,.bm b em{text-decoration:none;font-style:normal}
+/* on a computer the tab is a strip of paper folded in half: it drops out, opens, shows the letter, then the name. The way back is the other way round */
+.js:not(.ph):not(.calm) .bm.dry{opacity:0}
+.js:not(.ph):not(.calm) .bm{transition:opacity .1s;perspective:620px;clip-path:inset(0 -260px -60px -60px)}
+.js:not(.ph):not(.calm) .bm b{--h:52px;display:block;position:relative;padding:0;background:none;box-shadow:none;transform-style:preserve-3d;transform:translateY(-56px);transition:transform .26s cubic-bezier(.5,0,.9,.5) .36s}
+.js:not(.ph):not(.calm) .bm b i{display:block;position:absolute;inset:0 0 var(--h);background:var(--c);box-shadow:0 -40px 0 var(--c)}
+.js:not(.ph):not(.calm) .bm b u{position:absolute;left:0;right:0;top:calc(var(--h) - .5px);height:var(--h);display:grid;place-items:end center;padding-bottom:19px;box-sizing:border-box;border-radius:0 0 31px 31px;background:var(--c);transform-origin:50% 0;transform:translateZ(1px) rotateX(180deg);transition:transform .3s cubic-bezier(.5,0,.8,.6) .1s}
+.js:not(.ph):not(.calm) .bm b u::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.14));transition:opacity .26s .12s}
+.js:not(.ph):not(.calm) .bm b em{position:relative;opacity:0;transform:translateY(-9px);transition:opacity .1s .06s,transform .2s .04s}
+.js:not(.ph):not(.calm) .bm span{opacity:0;transform:translateX(-22px);transition:opacity .14s,transform .2s cubic-bezier(.5,0,.9,.5)}
+.js:not(.ph):not(.calm) .bm.in b{transform:none;transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+.js:not(.ph):not(.calm) .bm.in b u{transform:translateZ(1px) rotateX(0deg);transition:transform .66s cubic-bezier(.34,1.5,.5,1) .2s}
+.js:not(.ph):not(.calm) .bm.in b u::before{opacity:0;transition:opacity .3s .3s}
+.js:not(.ph):not(.calm) .bm.in b em{opacity:1;transform:none;transition:opacity .16s .36s,transform .5s cubic-bezier(.2,.8,.2,1) .36s}
+.js:not(.ph):not(.calm) .bm.in span{opacity:1;transform:none;transition:opacity .3s .5s,transform .55s cubic-bezier(.2,.8,.2,1) .5s}
 .why,.how,.cli{position:relative}
 /* the headline that waits behind the wheel */
 .kin{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;padding:60px var(--g) 0;color:var(--ink);visibility:hidden;pointer-events:none}.kin .hw{font-size:min(9.4vw,17vh);line-height:.98;max-width:9.6em;text-align:center;margin:0;letter-spacing:-.04em}
