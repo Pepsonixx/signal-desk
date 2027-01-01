@@ -380,7 +380,7 @@ footer{align-items:flex-end}footer .lang{margin:0 0 -13px;gap:22px;font-size:15p
 .ph:not(.calm) .tape .tr{animation:ptl linear both;animation-timeline:--cli}.ph:not(.calm) .tb .tr{animation-name:ptr}
 @keyframes ptl{from{translate:0 0}to{translate:-70vw 0}}@keyframes ptr{from{translate:-70vw 0}to{translate:0 0}}
 .ph:not(.calm) .cg{display:block;position:absolute;inset:0;background:#0062AE;clip-path:none;animation:pcg linear both;animation-timeline:--con;animation-range:cover var(--db) cover 72svh}
-@keyframes pcg{0%{clip-path:circle(0px at 50% 0)}60%{clip-path:circle(72vw at 50% 0)}100%{clip-path:circle(260vh at 50% 0)}}
+@keyframes pcg{0%{clip-path:circle(0px at 50% 0)}60%{clip-path:circle(72vw at 50% 0)}100%{clip-path:circle(260% at 50% 0)}}
 .ph:not(.calm) .con>.bm b{animation:pbm linear both;animation-timeline:--con;animation-range:cover 47svh cover 58svh}.ph:not(.calm) .con>.bm span{animation:pbs linear both;animation-timeline:--con;animation-range:cover 54svh cover 62svh}
 @keyframes pbm{from{translate:0 -150%}}@keyframes pbs{from{opacity:0;translate:-14px 0}}
 }
