@@ -43,7 +43,7 @@ OB=[ob2('org',820,50,190,.14,-.2,16)+ob2('ani',135,50,205,.1,-.16,-14)+pic('vz',
  ob('wheel',-130,90,270,.1,-.1,-120)+pic('book',150,40,827,.22,-.04,10)+ob('dn',1010,120,150,.6,-.18,60)+ob('dr',-40,730,170,.7,.12,-60)+ob('dr',1040,760,100,.95,.12,50)+ob('dn',420,-10,80,.8,-.2,40),
  pic('hands',30,120,330,.05,-.05,-12)+pic('let',400,50,410,.16,.03,6)+pic('f_peg',860,110,232,.4,-.7,-16)+ob('leaf',-100,40,130,.5,-.2,-22)+ob('sd1',330,850,64,.8,.2,40)+ob('leaf',1090,520,150,.7,.12,26)+ob('sd2',770,30,80,.7,-.2,-40)+ob('sd2',-20,820,90,.95,.14,40)+ob('sd1',880,880,58,1,.14,-50),
  st('parket',4,4,34,.2,-.1,-8)+st('ochotnici',68,4,26,.45,-.2,14)+st('kuks',40,24,30,.12,-.05,5)+st('mia',-6,38,38,.62,.05,-12)+st('super',70,42,34,.28,.05,8)+st('pony',26,56,23,.38,.15,-10)+st('home4',56,74,40,.8,.2,9)+st('fytona',4,72,30,.34,.15,-6),
- ob2('ani',475,46,140,.12,-.16,20)+'<img class="grp" src="img/p/vc.webp" alt="Pět krabiček z limitované edice vánočních čajů" loading="lazy" decoding="async" draggable="false">'+ob2('org',20,214,205,.3,-.14,-20)+ob2('ani',912,210,180,.36,-.12,16)+pic('vz_sko',-190,565,265,.5,.14,10,fl=1)+ob2('org',1045,605,205,.6,.16,20)]
+ ob2('ani',475,46,140,.12,-.16,20)+'<img class="grp" src="img/p/vc.webp" alt="Pět krabiček z limitované edice vánočních čajů" loading="lazy" decoding="async" draggable="false">'+ob2('org',20,214,205,.3,-.14,-20)+ob2('ani',912,210,180,.36,-.12,16)+pic('vz_sko2',-190,565,265,.3,.14,-10)+ob2('org',1045,605,205,.6,.16,20)]
 # RULES every work follows (look at all of them side by side with all.py before changing one):
 #  - title: default size and place, two lines centred on the screen, behind the product; no own rules for one slide
 #  - product: in the middle, about half the width, letters show on both sides
